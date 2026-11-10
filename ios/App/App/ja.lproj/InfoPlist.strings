@@ -1,0 +1,3 @@
+/* にほんご の とき の ホーム がめん の なまえ と、Face ID の せつめい（Info.plist と おなじ） */
+"CFBundleDisplayName" = "けいさん れんしゅう";
+"NSFaceIDUsageDescription" = "保護者の確認（「おうちのかたへ」を開くとき）に Face ID を使います。";

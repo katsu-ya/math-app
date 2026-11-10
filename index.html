@@ -525,6 +525,8 @@
   .plan-terms { font-size: 13px; color: #666; margin: 4px 0 0; }
   .plan-early { font-size: 13px; color: #666; margin: 6px 0 8px; }
   .st-card button.plan-sub { font-size: 14px; padding: 6px 14px; }
+  .st-card .lang-choices button.selected { background: var(--main); color: var(--on-main, #4a2500); box-shadow: 0 3px 0 var(--sh-main); }
+  .st-card .lang-choices button.selected::after { content: " ✓"; }
   /* この 30にちかん の ふりかえり */
   .review-card { border: 3px solid #ffd8a8; }
   .review-card h4 { margin: 14px 0 6px; font-size: 16px; color: var(--main-text); }
@@ -1908,6 +1910,15 @@
       <button id="guideOpen">▶ はじめてガイドを見る</button>
     </div>
 
+    <!-- ことば（どちら の ことば で ひらいて いても わかる ように、みだし は 2つ の ことば で かく） -->
+    <div class="rp-card st-card">
+      <h3>言語 / Language</h3>
+      <p data-i18n="parent.langNote">「自動」では、iPhone・iPad の言語が日本語のときは日本語、それ以外のときは英語で表示します。切りかえると、はじめの画面にもどります。</p>
+      <div class="lang-choices" id="langChoices">
+        <button data-v="auto" data-i18n="parent.langAuto">自動</button><button data-v="ja" lang="ja">日本語</button><button data-v="en" lang="en">English</button>
+      </div>
+    </div>
+
     <div class="rp-card st-card">
       <h3>プライバシーポリシー</h3>
       <p>このアプリは、お子さまの情報を集めません。記録や名前はこの端末の中だけに保存し、外部に送りません。広告・解析ツールも使っていません。</p>
@@ -2113,6 +2124,9 @@
 })();
 </script>
 
+<!-- えいご の もじ（にほんご の とき は つかわない） -->
+<script src="lang-en.js"></script>
+
 <script>
 (() => {
   const TOTAL = 10;
@@ -2145,6 +2159,83 @@
   const $ = (id) => document.getElementById(id);
   // ストア版（Capacitor の アプリ）の とき true。Web 版 むけ の あんない や しくみ は だささない
   const isNativeApp = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+
+  // ---- ことば（にほんご / えいご）----
+  // settings.lang は "auto"（たんまつ の ことば に あわせる）・"ja"・"en"。
+  // 1.2 で はじめて ひらいた とき に きめて ほぞん する：まえ から つかって いる かてい（keisan-renshu- の きろく が ある）は "ja"、
+  // あたらしく いれた かてい は "auto"。iPhone を えいご に して つかって いる にほん の かてい で、きゅう に えいご に ならない ように
+  const LANG_KEY_SETTINGS = "keisan-renshu-settings";
+  (() => {
+    try {
+      let s = JSON.parse(localStorage.getItem(LANG_KEY_SETTINGS));
+      if (!s || typeof s !== "object" || Array.isArray(s)) s = null;
+      if (s && ["auto", "ja", "en"].includes(s.lang)) return;
+      let had = false;
+      for (let i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").startsWith("keisan-renshu-")) had = true;
+      localStorage.setItem(LANG_KEY_SETTINGS, JSON.stringify({ ...(s || {}), lang: had ? "ja" : "auto" }));
+    } catch (e) { /* ほぞん できなくても つづける（その とき は "auto"） */ }
+  })();
+  // かいはつ よう：URL に ?lang=en・en-GB・en-AU・ja など を つけると、その ことば と くに で ひらく。
+  // ?lang=off で もどす。この タブ の あいだ だけ おぼえる（せってい は かえない）
+  const DEV_LANG = "keisan-dev-lang";
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "off") sessionStorage.removeItem(DEV_LANG);
+    else if (q && /^(ja|en)(-[A-Za-z]{2})?$/.test(q)) sessionStorage.setItem(DEV_LANG, q);
+  } catch (e) { /* ためせない */ }
+  // つかう ことば の なまえ（"ja-JP"・"en-GB" など）を ならべる。さいしょ が いちばん つかいたい ことば
+  const localeList = () => {
+    let dev = "";
+    try { dev = sessionStorage.getItem(DEV_LANG) || ""; } catch (e) { /* ためせない */ }
+    let intl = "";
+    try { intl = Intl.DateTimeFormat().resolvedOptions().locale; } catch (e) { /* ふるい たんまつ */ }
+    return [dev, ...(navigator.languages || []), navigator.language, intl].filter(Boolean);
+  };
+  const langSetting = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem(LANG_KEY_SETTINGS));
+      return s && ["auto", "ja", "en"].includes(s.lang) ? s.lang : "auto";
+    } catch (e) { return "auto"; }
+  };
+  // "ja" か "en"。iPhone・iPad の ことば が にほんご なら にほんご、それ いがい は えいご
+  const LANG = (() => {
+    let dev = "";
+    try { dev = sessionStorage.getItem(DEV_LANG) || ""; } catch (e) { /* ためせない */ }
+    if (dev) return dev.slice(0, 2).toLowerCase();
+    const s = langSetting();
+    if (s !== "auto") return s;
+    return /^ja\b/i.test(localeList()[0] || "ja") ? "ja" : "en";
+  })();
+  // えいご の とき の くに（"US"・"GB"・"CA"・"AU"）。おかね・とけい の いいかた・こえ・しゅう の はじまり だけ を かえる。
+  // わから ない とき は "US"。ねだん や とくしょうほう は ことば では なく ストア の くに で きめる（ここ では つかわない）
+  const REGION = (() => {
+    for (const l of localeList()) {
+      const m = String(l).match(/^en[-_]([A-Za-z]{2})\b/i);
+      if (m) { const r = m[1].toUpperCase(); return ["US", "GB", "CA", "AU"].includes(r) ? r : r === "NZ" || r === "IE" ? "GB" : "US"; }
+    }
+    return "US";
+  })();
+  const EN = LANG === "en" ? (window.KEISAN_EN || {}) : {};
+  // ことば を えらぶ。ja は その ばしょ に かいた にほんご（いま まで の もじ を そのまま つかう）、
+  // en は lang-en.js の key。{n} の ように かいた ところ は vars で いれかえる。en が かんすう なら vars を わたして よぶ
+  function t(key, ja, vars) {
+    let s = ja;
+    if (LANG === "en") {
+      const e = EN[key];
+      if (e == null) console.warn("えいご が ない：" + key);
+      else s = typeof e === "function" ? e(vars || {}) : e;
+    }
+    return vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s;
+  }
+  // HTML に かいた もじ を えいご に する（にほんご の とき は なにも しない）。
+  // data-i18n="key" は なかみ（HTML）、data-i18n-aria="key" は aria-label を いれかえる
+  function applyI18n(root) {
+    document.documentElement.lang = LANG;
+    if (LANG !== "en") return;
+    (root || document).querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n, el.innerHTML); });
+    (root || document).querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria, el.getAttribute("aria-label"))); });
+  }
+  applyI18n();
 
   // ---- えらぶ ボタン ----
   function setupChoices(containerId, onPick) {
@@ -3624,7 +3715,7 @@
     if (id === "finish" || id === "dan") renderAccessGate();
     if (id === "dan") renderDan();
     if (id === "badges") renderBadges();
-    if (id === "parent") { renderPlan(); renderReview(); renderReport(); renderStorage(); renderBackup(); renderBio(); }
+    if (id === "parent") { renderPlan(); renderReview(); renderReport(); renderStorage(); renderBackup(); renderBio(); renderLang(); }
     if (id === "settings") renderSettings();
     if (id === "pin") renderPin();
     if (id === "start") renderGreet();
@@ -5656,6 +5747,22 @@
       return;
     }
     location.reload();
+  });
+
+  // ---- ことば の せってい（おうちのかたへ の なか）----
+  function renderLang() {
+    $("langChoices").querySelectorAll("button").forEach((b) => b.classList.toggle("selected", b.dataset.v === (settings.lang || "auto")));
+  }
+  $("langChoices").addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn || btn.dataset.v === (settings.lang || "auto")) return;
+    settings.lang = btn.dataset.v;
+    saveSettings();
+    // がめん の もじ を ぜんぶ つくりなおす ため に ひらきなおす（かいはつ よう の ?lang= は けす）
+    try { sessionStorage.removeItem(DEV_LANG); } catch (err) { /* ためせない */ }
+    const u = new URL(location.href);
+    u.searchParams.delete("lang");
+    location.replace(u.href);
   });
 
   // ---- おうちのかた の あんしょうばんごう ----

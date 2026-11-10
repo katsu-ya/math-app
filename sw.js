@@ -7,6 +7,7 @@ const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./lang-en.js",             // えいご の もじ
   "./legal/privacy.html",     // おうちのかたへ の なか で よむ
   "./legal/tokushoho.html",   // おうちのかたへ の なか で よむ（アプリ だけ）
   "./icons/icon.svg",
