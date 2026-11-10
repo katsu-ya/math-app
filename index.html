@@ -77,6 +77,9 @@
     /* うえ の じこく・でんち、した の ホームバー と ボタン が かさならない ように */
     padding: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l);
   }
+  /* えいご の とき は たんまつ の まるい フォント（iPhone・iPad・Mac の SF Rounded）。そと から は よみこまない */
+  html:lang(en) body { font-family: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", sans-serif; }
+
   .wrap {
     max-width: 560px;
     margin: 0 auto;
@@ -1137,6 +1140,7 @@
   .gd-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
   .gd-btns .big-btn { margin-top: 14px; font-size: 22px; }
   .gd-btns .big-btn:disabled { opacity: .4; }
+  html:lang(en) .gd-btns .big-btn { white-space: nowrap; padding-left: 8px; padding-right: 8px; } /* えいご の「◀ Back」を 2ぎょう に しない */
   .gd-speak { display: block; margin: 10px auto 0; background: var(--minus); color: var(--on-minus); font-size: 16px; padding: 6px 16px; border-radius: 12px; box-shadow: 0 3px 0 var(--sh-minus); }
   .gd-speak.speaking { background: #fa5252; box-shadow: 0 3px 0 #c92a2a; }
   .gd-speak[hidden] { display: none; }
@@ -1337,6 +1341,8 @@
     /* はじめ がめん：けいさん / ぶんしょうだい / とけい の きりかえ は ① の うえ に 1れつ で ならべる */
     .mode-switch { margin-top: 0; padding: 3px; }
     .mode-switch button { font-size: 14px; padding: 6px 4px; }
+    /* えいご は「Word Problems」が ながい ので、もじ の ながさ で はば を わけて 1ぎょう に する */
+    html:lang(en) .mode-switch button { flex: 1 1 auto; white-space: nowrap; padding: 6px 2px; }
 
     /* ぶんしょうだい：ひだり に もんだい と こたえ、みぎ に しき と すうじ ボタン */
     body.on-story .wrap { max-width: 1080px; }
@@ -1571,7 +1577,7 @@
 
   <!-- はじめ がめん -->
   <section id="start" class="screen active">
-    <h1>🧮 けいさん れんしゅう</h1>
+    <h1 data-i18n="start.title">🧮 けいさん れんしゅう</h1>
     <p class="greet" id="greet" hidden></p>
 
     <div class="start-layout">
@@ -1582,43 +1588,43 @@
       <div class="rest-pic" id="restPic" aria-hidden="true"></div>
       <p class="rest-bubble" id="restText"></p>
       <!-- おすと ほごしゃ の かくにん → おうちのかたへ（いちばん うえ が プラン の らん） -->
-      <button class="rest-ask" id="restAsk">🏠 おうちのかたに きいてね</button>
-      <p class="rest-note">カレンダー や バッジ は いつでも みられるよ 🌟</p>
+      <button class="rest-ask" id="restAsk" data-i18n="start.ask">🏠 おうちのかたに きいてね</button>
+      <p class="rest-note" data-i18n="start.restNote">カレンダー や バッジ は いつでも みられるよ 🌟</p>
     </div>
-    <p class="taste-note" id="tasteNote" hidden>🎁 はじめての 1かい、やって みよう！</p>
+    <p class="taste-note" id="tasteNote" data-i18n="start.taste" hidden>🎁 はじめての 1かい、やって みよう！</p>
     <div class="mode-row">
       <div class="mode-switch" id="modeChoices">
-        <button class="selected" data-mode="calc"><span class="mode-ico">🔢</span> けいさん</button>
-        <button data-mode="story"><span class="mode-ico">📖</span> ぶんしょう<wbr>だい</button>
-        <button data-mode="hissan"><span class="mode-ico">✏️</span> ひっさん</button>
-        <button data-mode="clock"><span class="mode-ico">🕐</span> とけい</button>
+        <button class="selected" data-mode="calc" data-i18n="mode.calc"><span class="mode-ico">🔢</span> けいさん</button>
+        <button data-mode="story" data-i18n="mode.story"><span class="mode-ico">📖</span> ぶんしょう<wbr>だい</button>
+        <button data-mode="hissan" data-i18n="mode.hissan"><span class="mode-ico">✏️</span> ひっさん</button>
+        <button data-mode="clock" data-i18n="mode.clock"><span class="mode-ico">🕐</span> とけい</button>
       </div>
-      <h2 id="step1Title">① どの けいさん を する？</h2>
+      <h2 id="step1Title" data-i18n="step1.calc">① どの けいさん を する？</h2>
     </div>
     <div class="grid grid-2" id="opChoices">
-      <button class="choice c-plus selected" data-op="+"><span class="mark">＋</span>たしざん</button>
-      <button class="choice c-minus" data-op="-"><span class="mark">－</span>ひきざん</button>
-      <button class="choice c-times" data-op="×"><span class="mark">×</span>かけざん</button>
-      <button class="choice c-divide" data-op="÷"><span class="mark">÷</span>わりざん</button>
+      <button class="choice c-plus selected" data-op="+" data-i18n="op.plus"><span class="mark">＋</span>たしざん</button>
+      <button class="choice c-minus" data-op="-" data-i18n="op.minus"><span class="mark">－</span>ひきざん</button>
+      <button class="choice c-times" data-op="×" data-i18n="op.times"><span class="mark">×</span>かけざん</button>
+      <button class="choice c-divide" data-op="÷" data-i18n="op.divide"><span class="mark">÷</span>わりざん</button>
     </div>
     <div class="grid grid-2" id="hsOpChoices" hidden>
-      <button class="choice c-plus selected" data-hop="+"><span class="mark">＋</span>たしざん</button>
-      <button class="choice c-minus" data-hop="-"><span class="mark">－</span>ひきざん</button>
-      <button class="choice c-times" data-hop="×"><span class="mark">×</span>かけざん</button>
+      <button class="choice c-plus selected" data-hop="+" data-i18n="op.plus"><span class="mark">＋</span>たしざん</button>
+      <button class="choice c-minus" data-hop="-" data-i18n="op.minus"><span class="mark">－</span>ひきざん</button>
+      <button class="choice c-times" data-hop="×" data-i18n="op.times"><span class="mark">×</span>かけざん</button>
     </div>
     <div class="grid grid-2" id="clockKindChoices" hidden>
-      <button class="choice c-plus selected" data-kind="choose"><span class="mark">👉</span>えらぶ<small>4つ から</small></button>
-      <button class="choice c-minus" data-kind="input"><span class="mark">🔢</span>いれる<small>じ と ふん</small></button>
-      <button class="choice c-times" data-kind="set"><span class="mark">🕐</span>あわせる<small>はり を うごかす</small></button>
-      <button class="choice c-divide" data-kind="mix"><span class="mark">🎲</span>まぜる<small>いろいろ</small></button>
+      <button class="choice c-plus selected" data-kind="choose" data-i18n="clockKind.choose"><span class="mark">👉</span>えらぶ<small>4つ から</small></button>
+      <button class="choice c-minus" data-kind="input" data-i18n="clockKind.input"><span class="mark">🔢</span>いれる<small>じ と ふん</small></button>
+      <button class="choice c-times" data-kind="set" data-i18n="clockKind.set"><span class="mark">🕐</span>あわせる<small>はり を うごかす</small></button>
+      <button class="choice c-divide" data-kind="mix" data-i18n="clockKind.mix"><span class="mark">🎲</span>まぜる<small>いろいろ</small></button>
     </div>
 
-    <h2>② むずかしさ は？</h2>
+    <h2 data-i18n="step2">② むずかしさ は？</h2>
     <div class="grid grid-2" id="levelChoices">
-      <button class="choice c-level selected" data-level="1e"><span class="stars">⭐</span>1けた<small>やさしい</small></button>
-      <button class="choice c-level" data-level="1h"><span class="stars">⭐⭐</span>1けた<small>むずかしい</small></button>
-      <button class="choice c-level c-level2" data-level="2e"><span class="stars">⭐⭐⭐</span>2けた<small>やさしい</small></button>
-      <button class="choice c-level c-level2" data-level="2h"><span class="stars">⭐⭐⭐⭐</span>2けた<small>むずかしい</small></button>
+      <button class="choice c-level selected" data-level="1e" data-i18n="level.1e"><span class="stars">⭐</span>1けた<small>やさしい</small></button>
+      <button class="choice c-level" data-level="1h" data-i18n="level.1h"><span class="stars">⭐⭐</span>1けた<small>むずかしい</small></button>
+      <button class="choice c-level c-level2" data-level="2e" data-i18n="level.2e"><span class="stars">⭐⭐⭐</span>2けた<small>やさしい</small></button>
+      <button class="choice c-level c-level2" data-level="2h" data-i18n="level.2h"><span class="stars">⭐⭐⭐⭐</span>2けた<small>むずかしい</small></button>
     </div>
     <div class="grid grid-2" id="hsLevelChoices" hidden>
       <button class="choice c-level selected" data-hlv="1"><span class="stars">⭐</span><span class="hl-a"></span><small class="hl-b"></small></button>
@@ -1627,35 +1633,35 @@
       <button class="choice c-level c-level2" data-hlv="4"><span class="stars">⭐⭐⭐⭐</span><span class="hl-a"></span><small class="hl-b"></small></button>
     </div>
     <div class="grid grid-2" id="clockLevelChoices" hidden>
-      <button class="choice c-level selected" data-clv="1"><span class="stars">⭐</span>ちょうど<small>はん</small></button>
-      <button class="choice c-level" data-clv="2"><span class="stars">⭐⭐</span>5ふん<small>きざみ</small></button>
-      <button class="choice c-level c-level2" data-clv="3"><span class="stars">⭐⭐⭐</span>1ぷん<small>きざみ</small></button>
-      <button class="choice c-level c-level2" data-clv="4"><span class="stars">⭐⭐⭐⭐</span>なんぷんご<small>なんぷんまえ</small></button>
+      <button class="choice c-level selected" data-clv="1" data-i18n="clockLevel.1"><span class="stars">⭐</span>ちょうど<small>はん</small></button>
+      <button class="choice c-level" data-clv="2" data-i18n="clockLevel.2"><span class="stars">⭐⭐</span>5ふん<small>きざみ</small></button>
+      <button class="choice c-level c-level2" data-clv="3" data-i18n="clockLevel.3"><span class="stars">⭐⭐⭐</span>1ぷん<small>きざみ</small></button>
+      <button class="choice c-level c-level2" data-clv="4" data-i18n="clockLevel.4"><span class="stars">⭐⭐⭐⭐</span>なんぷんご<small>なんぷんまえ</small></button>
     </div>
 
-    <button class="big-btn" id="startBtn">スタート！</button>
+    <button class="big-btn" id="startBtn" data-i18n="start.go">スタート！</button>
     </div>
 
     <div class="start-side">
     <!-- そだつ なかま -->
     <div class="buddy">
-      <div class="buddy-pic" id="buddyPic" role="img" aria-label="そだつ なかま"></div>
+      <div class="buddy-pic" id="buddyPic" role="img" aria-label="そだつ なかま" data-i18n-aria="start.buddyAria"></div>
       <div class="buddy-info">
         <div class="buddy-name"><span class="buddy-lv" id="buddyLv">Lv.1</span><span id="buddyName"></span></div>
         <div class="xp-bar"><div id="xpBar"></div></div>
         <div class="buddy-next" id="buddyNext"></div>
       </div>
-      <button class="badge-btn" id="badgeBtn" aria-label="バッジ を みる">🏅<small>バッジ</small><b id="badgeCount"></b></button>
+      <button class="badge-btn" id="badgeBtn" aria-label="バッジ を みる" data-i18n-aria="start.badgeAria">🏅<small data-i18n="start.badge">バッジ</small><b id="badgeCount"></b></button>
     </div>
 
     <!-- カレンダー -->
     <div class="calendar">
       <div class="cal-head">
-        <button class="cal-nav" id="calPrev" aria-label="まえ の つき">◀</button>
+        <button class="cal-nav" id="calPrev" aria-label="まえ の つき" data-i18n-aria="cal.prev">◀</button>
         <div class="cal-title" id="calTitle"></div>
-        <button class="cal-nav" id="calNext" aria-label="つぎ の つき">▶</button>
+        <button class="cal-nav" id="calNext" aria-label="つぎ の つき" data-i18n-aria="cal.next">▶</button>
       </div>
-      <div class="cal-grid cal-week" aria-hidden="true">
+      <div class="cal-grid cal-week" id="calWeek" aria-hidden="true">
         <span class="sun">にち</span><span>げつ</span><span>か</span><span>すい</span><span>もく</span><span>きん</span><span class="sat">ど</span>
       </div>
       <div class="cal-grid" id="calDays"></div>
@@ -1666,50 +1672,50 @@
     </div>
 
     <div class="start-links">
-      <button class="parent-link" id="settingsBtn">⚙️ せってい</button>
-      <button class="parent-link" id="parentBtn">おうちのかたへ</button>
+      <button class="parent-link" id="settingsBtn" data-i18n="start.settings">⚙️ せってい</button>
+      <button class="parent-link" id="parentBtn" data-i18n="start.parent">おうちのかたへ</button>
     </div>
     <p class="dev-access" id="devAccess" hidden></p>
   </section>
 
   <!-- かけざん：なんの だん？ -->
   <section id="dan" class="screen">
-    <h1>✖️ なんの だん？</h1>
-    <p class="dan-lead">1つ えらんでね</p>
+    <h1 data-i18n="dan.title">✖️ なんの だん？</h1>
+    <p class="dan-lead" data-i18n="dan.lead">1つ えらんでね</p>
     <div class="dan-grid" id="danChoices">
-      <button data-dan="1"><b>1</b>のだん</button>
-      <button data-dan="2"><b>2</b>のだん</button>
-      <button data-dan="3"><b>3</b>のだん</button>
-      <button data-dan="4"><b>4</b>のだん</button>
-      <button data-dan="5"><b>5</b>のだん</button>
-      <button data-dan="6"><b>6</b>のだん</button>
-      <button data-dan="7"><b>7</b>のだん</button>
-      <button data-dan="8"><b>8</b>のだん</button>
-      <button data-dan="9"><b>9</b>のだん</button>
-      <button data-dan="all" class="dan-all"><b>🌈</b>ぜんぶ</button>
+      <button data-dan="1" data-i18n="dan.btn" data-i18n-d="1"><b>1</b>のだん</button>
+      <button data-dan="2" data-i18n="dan.btn" data-i18n-d="2"><b>2</b>のだん</button>
+      <button data-dan="3" data-i18n="dan.btn" data-i18n-d="3"><b>3</b>のだん</button>
+      <button data-dan="4" data-i18n="dan.btn" data-i18n-d="4"><b>4</b>のだん</button>
+      <button data-dan="5" data-i18n="dan.btn" data-i18n-d="5"><b>5</b>のだん</button>
+      <button data-dan="6" data-i18n="dan.btn" data-i18n-d="6"><b>6</b>のだん</button>
+      <button data-dan="7" data-i18n="dan.btn" data-i18n-d="7"><b>7</b>のだん</button>
+      <button data-dan="8" data-i18n="dan.btn" data-i18n-d="8"><b>8</b>のだん</button>
+      <button data-dan="9" data-i18n="dan.btn" data-i18n-d="9"><b>9</b>のだん</button>
+      <button data-dan="all" class="dan-all" data-i18n="dan.all"><b>🌈</b>ぜんぶ</button>
     </div>
 
-    <h2>だしかた は？</h2>
+    <h2 data-i18n="dan.order">だしかた は？</h2>
     <div class="grid grid-2" id="orderChoices">
-      <button class="choice c-order selected" data-order="seq"><span class="mark">🔢</span>じゅんばん<small id="seqExample">3×1、3×2…</small></button>
-      <button class="choice c-order" data-order="rand"><span class="mark">🔀</span>ばらばら<small>まぜて でる</small></button>
+      <button class="choice c-order selected" data-order="seq" data-i18n="dan.seq"><span class="mark">🔢</span>じゅんばん<small id="seqExample">3×1、3×2…</small></button>
+      <button class="choice c-order" data-order="rand" data-i18n="dan.rand"><span class="mark">🔀</span>ばらばら<small>まぜて でる</small></button>
     </div>
 
     <div class="dan-info" id="danInfo"></div>
     <div class="finish-btns">
-      <button class="big-btn" id="danStart">スタート！</button>
-      <button class="big-btn home-btn" id="danBack">もどる</button>
+      <button class="big-btn" id="danStart" data-i18n="dan.start">スタート！</button>
+      <button class="big-btn home-btn" id="danBack" data-i18n="dan.back">もどる</button>
     </div>
-    <p class="dan-foot">2けた の かけざん は「もどる」で むずかしさ を えらんでね</p>
+    <p class="dan-foot" data-i18n="dan.foot">2けた の かけざん は「もどる」で むずかしさ を えらんでね</p>
   </section>
 
   <!-- なまえ（この たんまつ の なか だけ に ほぞん） -->
   <section id="name" class="screen">
-    <h1>なまえを おしえてね</h1>
+    <h1 data-i18n="name.title">なまえを おしえてね</h1>
     <div class="rp-card">
-      <label class="name-label" for="nameInput">なまえ（ひらがな が おすすめ）</label>
-      <input class="name-input" id="nameInput" type="text" maxlength="10" autocomplete="off" enterkeyhint="done" placeholder="れい：ゆう">
-      <p class="name-label second">よびかた</p>
+      <label class="name-label" for="nameInput" data-i18n="name.label">なまえ（ひらがな が おすすめ）</label>
+      <input class="name-input" id="nameInput" type="text" maxlength="10" autocomplete="off" enterkeyhint="done" placeholder="れい：ゆう" data-i18n-ph="name.ph">
+      <p class="name-label second" id="honorLabel">よびかた</p>
       <div class="honor" id="honorChoices">
         <button data-honor="さん">さん</button>
         <button data-honor="くん">くん</button>
@@ -1719,10 +1725,10 @@
       <div class="name-preview" id="namePreview"></div>
     </div>
     <div class="finish-btns">
-      <button class="big-btn" id="nameOk">けってい！</button>
+      <button class="big-btn" id="nameOk" data-i18n="name.ok">けってい！</button>
       <button class="big-btn home-btn" id="nameSkip">あとで</button>
     </div>
-    <p class="name-foot">なまえ は この たんまつ の なか だけ に ほぞん して、そと には おくらないよ</p>
+    <p class="name-foot" data-i18n="name.foot">なまえ は この たんまつ の なか だけ に ほぞん して、そと には おくらないよ</p>
   </section>
 
   <!-- はじめて ガイド（はじめて ひらいた とき と、おうちのかたへ から） -->
@@ -1732,12 +1738,12 @@
       <div class="gd-pic" id="guidePic"></div>
       <div class="gd-bubble" id="guideText"></div>
     </div>
-    <button class="gd-speak" id="guideSpeak">🔊 よんで もらう</button>
+    <button class="gd-speak" id="guideSpeak" data-i18n="guide.speak">🔊 よんで もらう</button>
     <div class="gd-show" id="guideShow" aria-hidden="true"></div>
     <p class="gd-parent" id="guideParent"></p>
     <div class="gd-dots" id="guideDots"></div>
     <div class="gd-btns">
-      <button class="big-btn home-btn" id="guidePrev">◀ まえ</button>
+      <button class="big-btn home-btn" id="guidePrev" data-i18n="guide.prev">◀ まえ</button>
       <button class="big-btn" id="guideNext">つぎ ▶</button>
     </div>
   </section>
@@ -1764,29 +1770,29 @@
 
   <!-- せってい -->
   <section id="settings" class="screen">
-    <h1>⚙️ せってい</h1>
+    <h1 data-i18n="set.title">⚙️ せってい</h1>
     <div class="set-layout">
     <div>
     <div class="rp-card set-card">
-      <h3>なまえ</h3>
+      <h3 data-i18n="set.name">なまえ</h3>
       <div class="set-name-row">
         <div class="set-name" id="setName"></div>
-        <button class="set-try" id="nameChange">✏️ なまえを かえる</button>
+        <button class="set-try" id="nameChange" data-i18n="set.nameChange">✏️ なまえを かえる</button>
       </div>
     </div>
     <div class="rp-card set-card">
-      <h3>おと と もじ</h3>
+      <h3 data-i18n="set.soundText">おと と もじ</h3>
       <div class="set-row">
-        <span>🔔 こうかおん</span>
-        <div class="seg" id="soundChoices"><button data-v="on">オン</button><button data-v="off">オフ</button></div>
+        <span data-i18n="set.sound">🔔 こうかおん</span>
+        <div class="seg" id="soundChoices"><button data-v="on" data-i18n="set.on">オン</button><button data-v="off" data-i18n="set.off">オフ</button></div>
       </div>
       <div class="set-row" id="speechRow">
-        <span>🔊 よみあげ</span>
-        <div class="seg" id="speechChoices"><button data-v="on">オン</button><button data-v="off">オフ</button></div>
+        <span data-i18n="set.speech">🔊 よみあげ</span>
+        <div class="seg" id="speechChoices"><button data-v="on" data-i18n="set.on">オン</button><button data-v="off" data-i18n="set.off">オフ</button></div>
       </div>
       <div class="set-row">
-        <span>🔤 もじ の おおきさ</span>
-        <div class="seg" id="sizeChoices"><button data-v="normal">ふつう</button><button data-v="big" class="big-a">おおきい</button></div>
+        <span data-i18n="set.size">🔤 もじ の おおきさ</span>
+        <div class="seg" id="sizeChoices"><button data-v="normal" data-i18n="set.normal">ふつう</button><button data-v="big" class="big-a" data-i18n="set.big">おおきい</button></div>
       </div>
     </div>
     </div>
@@ -1797,7 +1803,7 @@
       <p class="set-note" id="voiceNote"></p>
     </div>
     </div>
-    <button class="big-btn home-btn" id="settingsBack">もどる</button>
+    <button class="big-btn home-btn" id="settingsBack" data-i18n="set.back">もどる</button>
   </section>
 
   <!-- おうちのかた の あんしょうばんごう -->
@@ -1825,26 +1831,26 @@
   <!-- バッジ いちらん -->
   <section id="badges" class="screen">
     <div class="badge-top">
-      <h1>🏅 バッジ</h1>
+      <h1 data-i18n="badges.title">🏅 バッジ</h1>
       <div class="badge-head">
         <div class="badge-tabs" id="badgeTabs">
-          <button data-tab="1">ステージ1 <small id="tab1Count"></small></button>
-          <button data-tab="3" class="u">🕐 とけい・✏️ ひっさん <small id="tab3Count"></small></button>
-          <button data-tab="2" class="s2" id="tab2Btn">✨ ステージ2 <small id="tab2Count"></small></button>
+          <button data-tab="1"><span data-i18n="badges.tab1">ステージ1</span> <small id="tab1Count"></small></button>
+          <button data-tab="3" class="u"><span data-i18n="badges.tab3">🕐 とけい・✏️ ひっさん</span> <small id="tab3Count"></small></button>
+          <button data-tab="2" class="s2" id="tab2Btn"><span data-i18n="badges.tab2">✨ ステージ2</span> <small id="tab2Count"></small></button>
         </div>
-        <div class="badge-secret" id="badgeSecret">？？？ ひみつの バッジが あるかも…</div>
+        <div class="badge-secret" id="badgeSecret" data-i18n="badges.secret">？？？ ひみつの バッジが あるかも…</div>
       </div>
     </div>
     <div id="stage1Box">
       <div class="badge-grid" id="badgeGrid"></div>
       <div class="dan-badges">
-        <div class="dan-badges-title">✖️ だん マスター<small>その だん の 9もん を ぜんぶ せいかい で ゲット</small></div>
+        <div class="dan-badges-title" data-i18n="badges.dan">✖️ だん マスター<small>その だん の 9もん を ぜんぶ せいかい で ゲット</small></div>
         <div class="dan-badge-grid" id="danBadgeGrid"></div>
       </div>
     </div>
     <div class="badge-grid s2-grid" id="badge2Grid" hidden></div>
     <div class="badge-grid u-grid" id="unitGrid" hidden></div>
-    <button class="big-btn home-btn" id="badgesBack">もどる</button>
+    <button class="big-btn home-btn" id="badgesBack" data-i18n="badges.back">もどる</button>
   </section>
 
   <!-- おうちのかたへ（がくしゅう レポート） -->
@@ -1948,7 +1954,7 @@
     <div class="topbar">
       <span id="qNum">1もんめ / 10</span>
       <span id="timer">⏱ 0びょう</span>
-      <button class="quit" id="quitBtn">やめる</button>
+      <button class="quit" id="quitBtn" data-i18n="quiz.quit">やめる</button>
     </div>
     <div class="progress"><div id="bar"></div></div>
 
@@ -1956,7 +1962,7 @@
     <div class="quiz-main">
       <!-- ぶんしょうだい の もんだいぶん と え -->
       <div class="story-card" id="storyCard" hidden>
-        <button class="speak" id="speakBtn" aria-label="よみあげる">🔊</button>
+        <button class="speak" id="speakBtn" aria-label="よみあげる" data-i18n-aria="quiz.speak">🔊</button>
         <p class="story-text" id="storyText"></p>
         <div class="story-pic" id="storyPic"></div>
       </div>
@@ -1983,7 +1989,7 @@
     <div class="quiz-pad">
     <!-- とけい の もんだい と こたえかた -->
     <div class="clock-pad" id="clockPad" hidden>
-      <div class="clock-q"><p id="clockQ"></p><button class="speak" id="clockSpeak" aria-label="よみあげる">🔊</button></div>
+      <div class="clock-q"><p id="clockQ"></p><button class="speak" id="clockSpeak" aria-label="よみあげる" data-i18n-aria="quiz.speak">🔊</button></div>
       <div class="clock-choices" id="clockChoices"></div>
       <div class="clock-input" id="clockInput">
         <button class="ci-box" data-f="h" id="ciH" aria-label="じ">？</button><span>じ</span>
@@ -2006,19 +2012,19 @@
       <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
       <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
       <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
-      <button data-key="clear" class="k-del">ぜんぶ<br>けす</button>
+      <button data-key="clear" class="k-del" data-i18n="quiz.clearAll">ぜんぶ<br>けす</button>
       <button data-key="0">0</button>
-      <button data-key="back" class="k-del">1つ<br>けす</button>
+      <button data-key="back" class="k-del" data-i18n="quiz.clearOne">1つ<br>けす</button>
     </div>
 
-    <button class="action" id="checkBtn" disabled>こたえあわせ</button>
+    <button class="action" id="checkBtn" data-i18n="quiz.check" disabled>こたえあわせ</button>
     </div>
     </div>
   </section>
 
   <!-- けっか がめん -->
   <section id="finish" class="screen">
-    <h1>🎉 おつかれさま！</h1>
+    <h1 data-i18n="fin.title">🎉 おつかれさま！</h1>
     <div class="card">
       <div class="praise" id="praise"></div>
       <div class="score" id="score"></div>
@@ -2030,8 +2036,8 @@
       <p class="dan-miss" id="danMiss" hidden></p>
     </div>
     <div class="finish-btns">
-      <button class="big-btn" id="retryBtn">もういちど</button>
-      <button class="big-btn home-btn" id="homeBtn">さいしょに もどる</button>
+      <button class="big-btn" id="retryBtn" data-i18n="fin.retry">もういちど</button>
+      <button class="big-btn home-btn" id="homeBtn" data-i18n="fin.home">さいしょに もどる</button>
     </div>
   </section>
 
@@ -2054,11 +2060,11 @@
   <div class="cele-box" id="celeBox">
     <div class="cele-title" id="celeTitle"></div>
     <div id="celeBody"></div>
-    <button class="big-btn" id="celeOk">やったー！</button>
+    <button class="big-btn" id="celeOk" data-i18n="cele.ok">やったー！</button>
   </div>
 </div>
 
-<button class="update-bar" id="updateBar" hidden>✨ あたらしい バージョン が あります<small>タップ で こうしん</small></button>
+<button class="update-bar" id="updateBar" data-i18n="update" hidden>✨ あたらしい バージョン が あります<small>タップ で こうしん</small></button>
 
 <script>
 // ---- ストア版：きろく を Preferences（iOS は UserDefaults）にも うつす ----
@@ -2232,7 +2238,10 @@
   function applyI18n(root) {
     document.documentElement.lang = LANG;
     if (LANG !== "en") return;
-    (root || document).querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n, el.innerHTML); });
+    (root || document).querySelectorAll("[data-i18n]").forEach((el) => {
+      el.innerHTML = t(el.dataset.i18n, el.innerHTML, el.dataset.i18nD ? { d: el.dataset.i18nD } : undefined);
+    });
+    (root || document).querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh, el.placeholder); });
     (root || document).querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria, el.getAttribute("aria-label"))); });
   }
   applyI18n();
@@ -2266,7 +2275,7 @@
       $("opChoices").hidden = $("levelChoices").hidden = clock || hissan;
       $("clockKindChoices").hidden = $("clockLevelChoices").hidden = !clock;
       $("hsOpChoices").hidden = $("hsLevelChoices").hidden = !hissan;
-      $("step1Title").textContent = clock ? "① どう こたえる？" : "① どの けいさん を する？";
+      $("step1Title").textContent = clock ? t("step1.clock", "① どう こたえる？") : t("step1.calc", "① どの けいさん を する？");
     });
   });
 
@@ -2517,9 +2526,10 @@
     "×": [["2けた×1けた", "くりあがり なし"], ["2けた×1けた", "くりあがり あり"], ["3けた×1けた", "くりあがり すこし"], ["3けた×1けた", "くりあがり あり"]],
   };
   function renderHsLevels() {
+    const L = LANG === "en" ? EN.hsLevels : HS_LEVELS;
     $("hsLevelChoices").querySelectorAll(".choice").forEach((b, i) => {
-      b.querySelector(".hl-a").textContent = HS_LEVELS[hsOp][i][0];
-      b.querySelector(".hl-b").textContent = HS_LEVELS[hsOp][i][1];
+      b.querySelector(".hl-a").textContent = L[hsOp][i][0];
+      b.querySelector(".hl-b").textContent = L[hsOp][i][1];
     });
   }
   renderHsLevels();
@@ -2909,6 +2919,8 @@
   const markOf = (n) => n >= HANAMARU_COUNT ? HANAMARU_SVG : n >= MARU_COUNT ? MARU_SVG : "";
 
   let calYear, calMonth, calPicked = null;
+  // しゅう の はじまり（0：にちようび、1：げつようび）。イギリス・オーストラリア の えいご は げつようび から
+  const WEEK_START = LANG === "en" && (REGION === "GB" || REGION === "AU") ? 1 : 0;
 
   function resetCalendar() {
     const now = new Date();
@@ -2921,6 +2933,7 @@
   // よみあげ ソフト むけ：「10がつ 20にち、10もん、はなまる」
   function calLabel(key, m, d, todayKey) {
     const n = countOf(key);
+    if (LANG === "en") return t("cal.label", "", { m, d, n, today: key === todayKey, future: key > todayKey, mark: n >= HANAMARU_COUNT ? 2 : n >= MARU_COUNT ? 1 : 0 });
     const day = `${m}がつ ${d}にち` + (key === todayKey ? "（きょう）" : "");
     if (key > todayKey) return `${day}、まだ`;
     return `${day}、${n}もん` + (n >= HANAMARU_COUNT ? "、はなまる" : n >= MARU_COUNT ? "、まる" : "");
@@ -2928,14 +2941,15 @@
 
   function renderCalendar() {
     const todayKey = dateKey(new Date());
-    $("calTitle").textContent = `${calYear}ねん ${calMonth + 1}がつ`;
-    const first = new Date(calYear, calMonth, 1).getDay();
+    $("calTitle").textContent = t("cal.title", `${calYear}ねん ${calMonth + 1}がつ`, { y: calYear, m: calMonth + 1 });
+    // WEEK_START が 1 の とき は げつようび から ならべる
+    const first = (new Date(calYear, calMonth, 1).getDay() - WEEK_START + 7) % 7;
     const days = new Date(calYear, calMonth + 1, 0).getDate();
     let html = "";
     for (let i = 0; i < first; i++) html += "<div></div>";
     for (let d = 1; d <= days; d++) {
       const key = `${calYear}-${pad2(calMonth + 1)}-${pad2(d)}`;
-      const wd = (first + d - 1) % 7;
+      const wd = (first + d - 1 + WEEK_START) % 7;
       const cls = ["cal-day",
         wd === 0 ? "sun" : wd === 6 ? "sat" : "",
         key === todayKey ? "today" : "",
@@ -2954,19 +2968,28 @@
     const n = countOf(key);
     let text;
     if (key === todayKey) {
-      text = n >= HANAMARU_COUNT ? `きょう は ${n}もん！ はなまる 🎉`
-           : n >= MARU_COUNT ? `きょう は ${n}もん！ あと ${HANAMARU_COUNT - n}もん で はなまる`
-           : `きょう は ${n}もん。あと ${MARU_COUNT - n}もん で ○`;
+      text = n >= HANAMARU_COUNT ? t("cal.today2", `きょう は ${n}もん！ はなまる 🎉`, { n })
+           : n >= MARU_COUNT ? t("cal.today1", `きょう は ${n}もん！ あと ${HANAMARU_COUNT - n}もん で はなまる`, { n, left: HANAMARU_COUNT - n })
+           : t("cal.today0", `きょう は ${n}もん。あと ${MARU_COUNT - n}もん で ○`, { n, left: MARU_COUNT - n });
     } else {
       const [, m, d] = key.split("-").map(Number);
-      text = key > todayKey ? `${m}がつ ${d}にち は まだ だよ`
-           : `${m}がつ ${d}にち は ${n}もん` + (n >= HANAMARU_COUNT ? " はなまる" : n >= MARU_COUNT ? " ○" : "");
+      text = key > todayKey ? t("cal.future", `${m}がつ ${d}にち は まだ だよ`, { m, d })
+           : t("cal.day", `${m}がつ ${d}にち は ${n}もん` + (n >= HANAMARU_COUNT ? " はなまる" : n >= MARU_COUNT ? " ○" : ""),
+             { m, d, n, mark: n >= HANAMARU_COUNT ? 2 : n >= MARU_COUNT ? 1 : 0 });
     }
     $("calInfo").textContent = text;
   }
 
-  $("calLegend").innerHTML =
-    `<span>${MARU_SVG}<span class="sr-only">まる、</span> ${MARU_COUNT}もん いじょう</span><span>${HANAMARU_SVG}<span class="sr-only">はなまる、</span> ${HANAMARU_COUNT}もん いじょう</span>`;
+  $("calLegend").innerHTML = t("cal.legend",
+    `<span>${MARU_SVG}<span class="sr-only">まる、</span> ${MARU_COUNT}もん いじょう</span><span>${HANAMARU_SVG}<span class="sr-only">はなまる、</span> ${HANAMARU_COUNT}もん いじょう</span>`,
+    { maru: MARU_COUNT, hana: HANAMARU_COUNT, MARU: MARU_SVG, HANA: HANAMARU_SVG });
+  // えいご の とき は ようび の みだし を つくりなおす（にほんご は HTML の まま）
+  if (LANG === "en") {
+    $("calWeek").innerHTML = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const wd = (i + WEEK_START) % 7;
+      return `<span${wd === 0 ? ' class="sun"' : wd === 6 ? ' class="sat"' : ""}>${EN.weekdays[wd]}</span>`;
+    }).join("");
+  }
   $("calPrev").addEventListener("click", () => {
     if (--calMonth < 0) { calMonth = 11; calYear--; }
     renderCalendar();
@@ -3299,6 +3322,7 @@
     { xp: 1000, name: "げんきな ひよこ" },
     { xp: 2000, name: "にわとり" },
   ];
+  if (LANG === "en") STAGES.forEach((st, i) => { st.name = EN.stages[i]; });
   const stageOf = (xp) => STAGES.reduce((s, st, i) => (xp >= st.xp ? i : s), 0);
 
   function loadGrowth() {
@@ -3467,6 +3491,15 @@
     { s2: 1, id: "legend",     icon: "💎", name: "でんせつ の けいさん はかせ", desc: "ステージ2 の ほか の バッジ を ぜんぶ ゲット",
       goal: (s) => [s.s2got, STAGE2.length - 1] },
   ];
+  // えいご の とき は なまえ と せつめい を lang-en.js の もの に する（id・じょうけん は おなじ）
+  if (LANG === "en") {
+    const vars = { TOTAL, HANA: HANAMARU_COUNT, LAST: STAGES[STAGES.length - 1].name };
+    BADGES.forEach((b) => {
+      const e = b.dan ? EN["badge.dan"]({ d: b.dan }) : EN["badge." + b.id] && EN["badge." + b.id](vars);
+      if (e) [b.name, b.desc] = e;
+      else console.warn("えいご が ない：badge." + b.id);
+    });
+  }
   const STAGE1 = BADGES.filter((b) => !b.s2 && !b.u);
   const STAGE2 = BADGES.filter((b) => b.s2);
   const UNIT = BADGES.filter((b) => b.u);
@@ -3566,7 +3599,7 @@
     $("buddyLv").textContent = `Lv.${st + 1}`;
     $("buddyName").textContent = STAGES[st].name;
     $("xpBar").style.width = next ? `${((g.xp - STAGES[st].xp) / (next.xp - STAGES[st].xp)) * 100}%` : "100%";
-    $("buddyNext").textContent = next ? `あと ${next.xp - g.xp} で レベルアップ` : `けいけんち ${g.xp}・さいこう レベル！`;
+    $("buddyNext").textContent = next ? t("buddy.next", `あと ${next.xp - g.xp} で レベルアップ`, { n: next.xp - g.xp }) : t("buddy.max", `けいけんち ${g.xp}・さいこう レベル！`, { xp: g.xp });
     // ステージ2 が でる まで は ステージ1 と たんげん の かず だけ
     const list = openBadges(g);
     $("badgeCount").textContent = `${list.filter((b) => g.badges[b.id]).length}/${list.length}`;
@@ -3590,7 +3623,7 @@
     $("badge2Grid").hidden = badgeTab !== 2;
     $("unitGrid").hidden = badgeTab !== 3;
 
-    const gotOn = (when) => { const [, m, d] = when.split("-").map(Number); return `${m}/${d} ゲット`; };
+    const gotOn = (when) => { const [, m, d] = when.split("-").map(Number); return t("badges.got", `${m}/${d} ゲット`, { m, d }); };
     const card = (b) => {
       const when = g.badges[b.id];
       let sub = "";
@@ -3602,7 +3635,7 @@
       }
       return `<div class="badge-card${b.s2 ? " s2" : ""}${when ? "" : " locked"}">${medal(b, !!when)}` +
         `<div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div><div class="badge-prog">${sub}</div>` +
-        (when ? "" : '<span class="sr-only">まだ もって いない</span>') + "</div>";
+        (when ? "" : `<span class="sr-only">${t("badges.locked", "まだ もって いない")}</span>`) + "</div>";
     };
     $("badgeGrid").innerHTML = STAGE1.filter((b) => !b.dan).map(card).join("");
     $("badge2Grid").innerHTML = g.stage2 ? STAGE2.map(card).join("") : "";
@@ -3610,8 +3643,8 @@
     // だん マスター は 1れつ に ちいさく ならべる
     $("danBadgeGrid").innerHTML = BADGES.filter((b) => b.dan).map((b) => {
       const when = g.badges[b.id];
-      return `<div class="dan-badge${when ? "" : " locked"}" title="${b.name}" role="img" aria-label="${b.dan}のだん マスター、${when ? gotOn(when) : "まだ"}">${medal(b, !!when)}` +
-        `<div class="badge-name">${b.dan}のだん</div><div class="badge-prog">${when ? gotOn(when) : ""}</div></div>`;
+      return `<div class="dan-badge${when ? "" : " locked"}" title="${b.name}" role="img" aria-label="${t("badges.danAria", `${b.dan}のだん マスター、${when ? gotOn(when) : "まだ"}`, { d: b.dan, got: when ? gotOn(when) : t("badges.notYet", "まだ") })}">${medal(b, !!when)}` +
+        `<div class="badge-name">${t("dan.name", `${b.dan}のだん`, { d: b.dan })}</div><div class="badge-prog">${when ? gotOn(when) : ""}</div></div>`;
     }).join("");
   }
 
@@ -3637,23 +3670,23 @@
     $("celeBox").classList.toggle("gold", gold);
     if (gold) {
       // ステージ1 を ぜんぶ あつめた ときだけ の とくべつ な おいわい
-      $("celeTitle").innerHTML = "あたらしい バッジ が<br>あらわれた！";
-      $("celeBody").innerHTML = (who ? `<div class="cele-name">${who}、すごすぎる！</div>` : "") +
+      $("celeTitle").innerHTML = t("cele.s2Title", "あたらしい バッジ が<br>あらわれた！");
+      $("celeBody").innerHTML = (who ? `<div class="cele-name">${t("cele.s2Name", `${who}、すごすぎる！`, { who })}</div>` : "") +
         `<div class="s2-reveal">${[0, 1, 2, 3, 4].map((i) =>
           `<div class="medal s2" style="animation-delay:${0.3 + i * 0.15}s"><span>？</span></div>`).join("")}</div>` +
-        `<div class="cele-text">ひみつ の バッジ が ${STAGE2.length}こ でて きたよ！</div>` +
-        `<div class="badge-desc">バッジ の がめん の「ステージ2」で みて みよう</div>`;
+        `<div class="cele-text">${t("cele.s2Text", `ひみつ の バッジ が ${STAGE2.length}こ でて きたよ！`, { n: STAGE2.length })}</div>` +
+        `<div class="badge-desc">${t("cele.s2Sub", "バッジ の がめん の「ステージ2」で みて みよう")}</div>`;
       playStage2();
     } else if (c.type === "level") {
-      $("celeTitle").textContent = "レベルアップ！";
-      $("celeBody").innerHTML = (who ? `<div class="cele-name">${who}、すごい！</div>` : "") +
+      $("celeTitle").textContent = t("cele.levelTitle", "レベルアップ！");
+      $("celeBody").innerHTML = (who ? `<div class="cele-name">${t("cele.levelName", `${who}、すごい！`, { who })}</div>` : "") +
         `<div class="cele-pic">${buddySvg(c.stage)}</div>` +
-        `<div class="cele-text">Lv.${c.stage + 1}「${STAGES[c.stage].name}」に なったよ！</div>`;
+        `<div class="cele-text">${t("cele.levelText", `Lv.${c.stage + 1}「${STAGES[c.stage].name}」に なったよ！`, { lv: c.stage + 1, name: STAGES[c.stage].name })}</div>`;
       playFanfare();
     } else {
       const list = c.ids.map((id) => BADGES.find((b) => b.id === id));
-      $("celeTitle").textContent = "バッジ ゲット！";
-      $("celeBody").innerHTML = (who ? `<div class="cele-name">${who}、おめでとう！</div>` : "") +
+      $("celeTitle").textContent = t("cele.badgeTitle", "バッジ ゲット！");
+      $("celeBody").innerHTML = (who ? `<div class="cele-name">${t("cele.badgeName", `${who}、おめでとう！`, { who })}</div>` : "") +
         `<div class="cele-badges${list.length === 1 ? " one" : ""}">` +
         list.map((b) => `<div class="cele-badge">${medal(b, true)}<div class="cele-text">${b.name}</div><div class="badge-desc">${b.desc}</div></div>`).join("") +
         "</div>";
@@ -3674,7 +3707,7 @@
   // ---- かくにん の まど（ブラウザ の confirm・alert は アプリ の なか で うく ので つかわない）----
   // ok を おしたら true、cancel を おしたら false。cancel が "" なら ボタン は 1つ
   let dialogDone = null;
-  function askDialog(text, { sub = "", ok = "OK", cancel = "キャンセル" } = {}) {
+  function askDialog(text, { sub = "", ok = "OK", cancel = t("dialog.cancel", "キャンセル") } = {}) {
     if (dialogDone) dialogDone(false);
     $("dialogText").textContent = text;
     $("dialogSub").textContent = sub;
@@ -3814,11 +3847,11 @@
     const sec = Math.floor(ms / 1000);
     const m = Math.floor(sec / 60);
     const s = sec % 60;
-    return m > 0 ? `${m}ぷん ${s}びょう` : `${s}びょう`;
+    return t("time", m > 0 ? `${m}ぷん ${s}びょう` : `${s}びょう`, { m, s });
   }
   function startTimer() {
     startTime = Date.now();
-    $("timer").textContent = "⏱ 0びょう";
+    $("timer").textContent = "⏱ " + formatTime(0);
     clearInterval(timerId);
     timerId = setInterval(() => {
       $("timer").textContent = "⏱ " + formatTime(Date.now() - startTime);
@@ -3866,11 +3899,11 @@
     pickedOp = null;
     waitingNext = false;
     stopSpeech();
-    $("qNum").textContent = `${index + 1}もんめ / ${problems.length}`;
+    $("qNum").textContent = t("quiz.num", `${index + 1}もんめ / ${problems.length}`, { n: index + 1, total: problems.length });
     $("bar").style.width = `${(index / problems.length) * 100}%`;
     $("result").textContent = "";
     $("result").className = "result";
-    $("checkBtn").textContent = "こたえあわせ";
+    $("checkBtn").textContent = t("quiz.check", "こたえあわせ");
     $("checkBtn").className = "action";
     $("keypad").hidden = p.clock && p.kind !== "input";
     $("checkBtn").hidden = p.clock && p.kind === "choose"; // えらぶ もんだい は おした とき に こたえあわせ
@@ -3957,8 +3990,19 @@
   }
 
   // せいかい・まちがい の しるし（いろ だけ で なく かたち でも わかる ように）
-  const MARK_OK = '<span class="mk ok" role="img" aria-label="せいかい">◯</span>';
-  const MARK_NG = '<span class="mk ng" role="img" aria-label="まちがい">✕</span>';
+  const MARK_OK = `<span class="mk ok" role="img" aria-label="${t("quiz.ok", "せいかい")}">◯</span>`;
+  const MARK_NG = `<span class="mk ng" role="img" aria-label="${t("quiz.ng", "まちがい")}">✕</span>`;
+  // せいかい の ことば（にがて を こくふく した とき と、なまえ が ある とき）
+  const okWord = (p, c, praise = true) => {
+    if (p.weak) return c ? t("quiz.weakName", `${c}、にがて を こくふく！💪`, { c }) : t("quiz.weak", "せいかい！ にがて を こくふく！💪");
+    if (!c) return t("quiz.right", "せいかい！");
+    if (!praise) return t("quiz.rightName", `${c}、せいかい！`, { c });
+    const list = LANG === "en" ? EN.praises : ["すごい！", "せいかい！", "やったね！", "さすが！"];
+    const w = list[rand(0, list.length - 1)];
+    return t("quiz.praiseName", `${c}、${w}`, { c, p: w });
+  };
+  const NG_WORD = () => t("quiz.wrong", "ざんねん…");
+  const ANS_IS = () => t("quiz.answerIs", "こたえ は");
 
   function check() {
     if (problems[index].clock) return checkClock();
@@ -3992,9 +4036,7 @@
     const r = $("result");
     if (p.correct) {
       const c = esc(callName());
-      const PRAISES = ["すごい！", "せいかい！", "やったね！", "さすが！"];
-      r.innerHTML = MARK_OK + '<span class="yay">' + (p.weak ? (c ? `${c}、にがて を こくふく！💪` : "せいかい！ にがて を こくふく！💪")
-        : c ? `${c}、${PRAISES[rand(0, PRAISES.length - 1)]}` : "せいかい！") + "</span>";
+      r.innerHTML = MARK_OK + '<span class="yay">' + okWord(p, c) + "</span>";
       r.className = "result ok pop";
       playPinpon();
       sparkle(r);
@@ -4007,7 +4049,7 @@
       r.className = "result ng pop";
       playBubu();
     } else {
-      r.innerHTML = `${MARK_NG}ざんねん…<small>こたえ は <b>${p.ans}</b></small>`;
+      r.innerHTML = `${MARK_NG}${NG_WORD()}<small>${ANS_IS()} <b>${p.ans}</b></small>`;
       r.className = "result ng pop";
       playBubu();
     }
@@ -4027,13 +4069,13 @@
     btn.className = "action next";
     if (p.story && !p.correct) {
       // ぶんしょうだい で まちがえた ときは、せつめい を よみおわって から じぶん で すすむ
-      btn.textContent = index + 1 < problems.length ? "つぎ の もんだい へ ▶" : "けっか を みる ▶";
+      btn.textContent = index + 1 < problems.length ? t("quiz.next", "つぎ の もんだい へ ▶") : t("quiz.result", "けっか を みる ▶");
       btn.disabled = false;
       waitingNext = true;
       return;
     }
     // せいかい は 1.5びょう、まちがい は 3びょう で じどう で つぎ へ すすむ
-    btn.textContent = index + 1 < problems.length ? "つぎ に すすむよ…" : "けっか を だすよ…";
+    btn.textContent = index + 1 < problems.length ? t("quiz.autoNext", "つぎ に すすむよ…") : t("quiz.autoResult", "けっか を だすよ…");
     btn.disabled = true;
     autoNextId = setTimeout(() => { autoNextId = null; next(); }, p.correct ? AUTO_NEXT_OK_MS : AUTO_NEXT_NG_MS);
   }
@@ -4181,12 +4223,11 @@
     const r = $("hsResult");
     if (p.correct) {
       const c = esc(callName());
-      r.innerHTML = `<div class="hs-ok pop">${MARK_OK}` + (p.weak ? (c ? `${c}、にがて を こくふく！💪` : "せいかい！ にがて を こくふく！💪")
-        : c ? `${c}、せいかい！` : "せいかい！") + "</div>";
+      r.innerHTML = `<div class="hs-ok pop">${MARK_OK}` + okWord(p, c, false) + "</div>";
       playPinpon();
       sparkle(r);
     } else {
-      r.innerHTML = `<div class="hs-ng pop">${MARK_NG}ざんねん… こたえ は<b>${p.ans}</b></div>` +
+      r.innerHTML = `<div class="hs-ng pop">${MARK_NG}${NG_WORD()} ${ANS_IS()}<b>${p.ans}</b></div>` +
         // しき（12 − 7 ＝ 5 など）は とちゅう で おりかえさない
         `<p class="hs-hint">💡 ${hissanHint(p, p.places[0]).replace(/\d+(?: [＋−×] \d+)+ ＝ \d+/g, '<span class="nowrap">$&</span>')}</p>`;
       playBubu();
@@ -4197,12 +4238,12 @@
     btn.className = "action next";
     if (!p.correct) {
       // まちがえた ときは、どの くらい か を みて から じぶん で すすむ
-      btn.textContent = index + 1 < problems.length ? "つぎ の もんだい へ ▶" : "けっか を みる ▶";
+      btn.textContent = index + 1 < problems.length ? t("quiz.next", "つぎ の もんだい へ ▶") : t("quiz.result", "けっか を みる ▶");
       btn.disabled = false;
       waitingNext = true;
       return;
     }
-    btn.textContent = index + 1 < problems.length ? "つぎ に すすむよ…" : "けっか を だすよ…";
+    btn.textContent = index + 1 < problems.length ? t("quiz.autoNext", "つぎ に すすむよ…") : t("quiz.autoResult", "けっか を だすよ…");
     btn.disabled = true;
     autoNextId = setTimeout(() => { autoNextId = null; next(); }, AUTO_NEXT_OK_MS);
   }
@@ -4361,11 +4402,10 @@
     const r = $("clockResult");
     if (p.correct) {
       const c = esc(callName());
-      r.innerHTML = `<div class="cr-ok pop">${MARK_OK}` + (p.weak ? (c ? `${c}、にがて を こくふく！💪` : "せいかい！ にがて を こくふく！💪")
-        : c ? `${c}、せいかい！` : "せいかい！") + "</div>";
+      r.innerHTML = `<div class="cr-ok pop">${MARK_OK}` + okWord(p, c, false) + "</div>";
       playPinpon();
     } else {
-      r.innerHTML = `<div class="cr-title pop">${MARK_NG}ざんねん…</div><div class="cr-body">` +
+      r.innerHTML = `<div class="cr-title pop">${MARK_NG}${NG_WORD()}</div><div class="cr-body">` +
         `<div class="cr-clock">${clockSvg(clockLevel <= 2)}</div>` +
         `<div>${p.kind === "set" ? "" : `<div class="cr-mine">きみ の こたえ：${p.mine}</div>`}<div class="cr-ans">こたえ：<b>${p.ans}</b></div>` +
         `<ul class="cr-hints">${clockHints(p).map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
@@ -4382,12 +4422,12 @@
     btn.className = "action next";
     if (!p.correct) {
       // まちがえた ときは、ヒント を よみおわって から じぶん で すすむ
-      btn.textContent = index + 1 < problems.length ? "つぎ の もんだい へ ▶" : "けっか を みる ▶";
+      btn.textContent = index + 1 < problems.length ? t("quiz.next", "つぎ の もんだい へ ▶") : t("quiz.result", "けっか を みる ▶");
       btn.disabled = false;
       waitingNext = true;
       return;
     }
-    btn.textContent = index + 1 < problems.length ? "つぎ に すすむよ…" : "けっか を だすよ…";
+    btn.textContent = index + 1 < problems.length ? t("quiz.autoNext", "つぎ に すすむよ…") : t("quiz.autoResult", "けっか を だすよ…");
     btn.disabled = true;
     autoNextId = setTimeout(() => { autoNextId = null; next(); }, AUTO_NEXT_OK_MS);
   }
@@ -4532,7 +4572,7 @@
   function renderSettings() {
     renderPrefs();
     const c = callName();
-    $("setName").innerHTML = c ? esc(c) : '<small style="margin:0">まだ ありません</small>';
+    $("setName").innerHTML = c ? esc(c) : `<small style="margin:0">${t("set.noName", "まだ ありません")}</small>`;
     const sel = $("voiceSelect");
     const voices = jaVoices();
     sel.disabled = $("voiceTry").disabled = !voices.length;
@@ -4586,7 +4626,9 @@
   const cleanName = (s) => String(s || "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, NAME_MAX);
   const honorOf = (h) => HONORS.includes(h) ? h : "さん";
   // よびかけ（「ゆうさん」など）。なまえ が なければ ""
-  const callName = () => { const n = cleanName(settings.name); return n ? n + honorOf(settings.honor) : ""; };
+  const callName = () => { const n = cleanName(settings.name); return n ? n + (LANG === "en" ? "" : honorOf(settings.honor)) : ""; };
+  // えいご では よびかた（さん・くん・ちゃん）を えらばない（.honor は display を もつ ので style で けす）
+  if (LANG === "en") $("honorLabel").style.display = $("honorChoices").style.display = "none";
   // よみあげ で よぶ なまえ。インターネット を つかう こえ（Google・Natural など）に わたす と
   // なまえ が そと に おくられる ので、たんまつ の なか で よむ こえ の とき だけ よぶ
   function speechCall() {
@@ -4597,7 +4639,7 @@
   function renderGreet() {
     const c = callName();
     $("greet").hidden = !c;
-    $("greet").textContent = c ? `${c}、きょうも がんばろう！` : "";
+    $("greet").textContent = c ? t("greet", `${c}、きょうも がんばろう！`, { c }) : "";
   }
 
   let nameFrom = "first"; // first: はじめて ひらいた とき  settings: せってい から
@@ -4611,8 +4653,9 @@
   function renderName() {
     $("honorChoices").querySelectorAll("button").forEach((b) => b.classList.toggle("selected", b.dataset.honor === honorPicked));
     const n = cleanName($("nameInput").value);
-    $("namePreview").textContent = n ? `${n}${honorPicked}、きょうも がんばろう！` : nameFrom === "first" ? "なまえ を いれてね" : "なまえ なし で つかうよ";
-    $("nameSkip").textContent = nameFrom === "first" ? "あとで" : "もどる";
+    $("namePreview").textContent = n ? t("name.preview", `${n}${honorPicked}、きょうも がんばろう！`, { n })
+      : nameFrom === "first" ? t("name.empty", "なまえ を いれてね") : t("name.none", "なまえ なし で つかうよ");
+    $("nameSkip").textContent = nameFrom === "first" ? t("name.later", "あとで") : t("name.back", "もどる");
   }
   function saveName() {
     settings.name = cleanName($("nameInput").value) || undefined; // からっぽ なら なまえ を けす
@@ -4666,6 +4709,15 @@
       show: () => "⚙️ せってい ・ おうちのかたへ",
       parent: "保護者の方へ：記録・名前・設定は、この端末の中だけに保存し、外部には送りません。学習レポート・名前の変更・バックアップは、いちばん下の「おうちのかたへ」から開けます（保護者用の暗証番号で保護します）。" },
   ];
+  if (LANG === "en") {
+    GUIDE.forEach((g, i) => { g.say = EN.guide[i]; });
+    GUIDE[0].show = () => `<span style="font-size:44px">👋</span>${t("guide.hi", "")}`;
+    GUIDE[1].show = () => `<div class="gd-row">${chip("＋", "plus")}${chip("－", "minus")}${chip("×", "times")}${chip("÷", "divide")}</div>` +
+      `<div class="gd-row">⭐ ${arrow} ⭐⭐⭐⭐ ${arrow} ${chip(t("start.go", ""), "main").replace('"chip"', '"chip wide"')}</div>`;
+    GUIDE[2].show = () => `<div class="gd-row">${chip("7", "minus")}${chip("8", "minus")}${chip("9", "minus")}</div><div class="gd-row">${chip(t("quiz.check", ""), "ok").replace('"chip"', '"chip wide"')}</div>`;
+    GUIDE[5].show = () => t("guide.links", "");
+    GUIDE[5].parent = t("guide.parent", "");
+  }
   let guidePage = 0;
   let guideFrom = "first"; // first: はじめて ひらいた とき  parent: おうちのかたへ から
 
@@ -4685,9 +4737,9 @@
     $("guideParent").textContent = g.parent || "";
     $("guideDots").innerHTML = GUIDE.map((_, i) => `<span class="${i === guidePage ? "on" : ""}"></span>`).join("");
     $("guidePrev").disabled = guidePage === 0;
-    $("guideNext").textContent = !last ? "つぎ ▶" : guideFrom === "first" ? "はじめる！" : "おわる";
+    $("guideNext").textContent = !last ? t("guide.next", "つぎ ▶") : guideFrom === "first" ? t("guide.go", "はじめる！") : t("guide.done", "おわる");
     $("guideSkip").hidden = last;
-    $("guideSkip").textContent = guideFrom === "first" ? "とばす ▶▶" : "おわる";
+    $("guideSkip").textContent = guideFrom === "first" ? t("guide.skip", "とばす ▶▶") : t("guide.done", "おわる");
     $("guideSpeak").hidden = !speechOn();
     if (guideSpeaking) stopSpeech();
   }
@@ -4774,9 +4826,10 @@
     });
     $("orderChoices").querySelectorAll(".choice").forEach((b) => b.classList.toggle("selected", b.dataset.order === danOrder));
     const first = danPicked[0] || 3;
-    $("seqExample").textContent = `${first}×1、${first}×2…`;
-    $("danInfo").textContent = !danPicked.length ? "だん を えらんでね"
-      : `${danPicked.length === DANS.length ? "ぜんぶ の だん" : danPicked.map((d) => `${d}のだん`).join("・")}（${danPicked.length * DANS.length}もん）`;
+    $("seqExample").textContent = t("dan.seqEx", `${first}×1、${first}×2…`, { d: first });
+    $("danInfo").textContent = !danPicked.length ? t("dan.pick", "だん を えらんでね")
+      : t("dan.info", `${danPicked.length === DANS.length ? "ぜんぶ の だん" : danPicked.map((d) => `${d}のだん`).join("・")}（${danPicked.length * DANS.length}もん）`,
+        { list: danPicked, all: danPicked.length === DANS.length, n: danPicked.length * DANS.length });
     $("danStart").disabled = !danPicked.length;
   }
 
@@ -4800,14 +4853,14 @@
   function renderDanReview() {
     $("review").innerHTML = dans.map((d) => {
       const ps = problems.filter((p) => p.a === d).sort((x, y) => x.b - y.b);
-      const cells = ps.map((p) => `<span class="${p.correct ? "c-ok" : "c-ng"}" title="${p.text} ＝ ${p.ans}" role="img" aria-label="${p.text} ＝ ${p.ans}、${p.correct ? "せいかい" : "まちがい"}">${p.b}</span>`).join("");
-      return `<li><span class="dr-name">${d}のだん${ps.every((p) => p.correct) ? "🏅" : ""}</span><span class="dr-cells">${cells}</span></li>`;
+      const cells = ps.map((p) => `<span class="${p.correct ? "c-ok" : "c-ng"}" title="${p.text} ＝ ${p.ans}" role="img" aria-label="${p.text} ＝ ${p.ans}、${p.correct ? t("quiz.ok", "せいかい") : t("quiz.ng", "まちがい")}">${p.b}</span>`).join("");
+      return `<li><span class="dr-name">${t("dan.name", `${d}のだん`, { d })}${ps.every((p) => p.correct) ? "🏅" : ""}</span><span class="dr-cells">${cells}</span></li>`;
     }).join("");
     const miss = problems.filter((p) => !p.correct);
     $("danMiss").hidden = !miss.length;
-    $("danMiss").innerHTML = MARK_NG + "まちがえた もんだい：" +
+    $("danMiss").innerHTML = MARK_NG + t("dan.miss", "まちがえた もんだい：") +
       miss.slice(0, MISS_MAX).map((p) => `${p.a}×${p.b}＝${p.ans}`).join("　") +
-      (miss.length > MISS_MAX ? `　ほか ${miss.length - MISS_MAX}もん` : "");
+      (miss.length > MISS_MAX ? t("dan.more", `　ほか ${miss.length - MISS_MAX}もん`, { n: miss.length - MISS_MAX }) : "");
   }
 
   function next() {
@@ -4821,8 +4874,8 @@
     useTaste();
     const total = problems.length;
     const score = problems.filter((p) => p.correct).length;
-    $("score").innerHTML = `${score}<small> / ${total} もん</small>`;
-    $("timeResult").innerHTML = `かかった じかん：<span class="nowrap">${formatTime(elapsed)}</span>`;
+    $("score").innerHTML = `${score}` + t("fin.score", `<small> / ${total} もん</small>`, { total });
+    $("timeResult").innerHTML = `${t("fin.time", "かかった じかん：")}<span class="nowrap">${formatTime(elapsed)}</span>`;
 
     const perfect = score === total;
     if (perfect) sessionXp += PERFECT_BONUS;
@@ -4848,16 +4901,19 @@
       if (LEVELS.includes(playLevel())) add(g.perfLv, playLevel());
       if (playLevel() === "2h") g.hard++;
     }, { perfect, ms: elapsed, level: playLevel(), n: total, dans: masters, story, order: dans ? danOrder : "", clock, kind: clock ? clockKind : "" });
-    $("xpGain").innerHTML = `⭐ けいけんち +${sessionXp}` + (perfect ? `<small>（ぜんもん せいかい ボーナス +${PERFECT_BONUS}）</small>` : "");
+    $("xpGain").innerHTML = t("fin.xp", `⭐ けいけんち +${sessionXp}`, { n: sessionXp }) +
+      (perfect ? t("fin.bonus", `<small>（ぜんもん せいかい ボーナス +${PERFECT_BONUS}）</small>`, { n: PERFECT_BONUS }) : "");
     // なまえ が ある とき は「💯 ゆうさん、ぜんもん せいかい！」の ように よびかける
     const [icon, msg] =
-      score === total ? ["💯", "ぜんもん せいかい！すごい！"] :
-      score >= total * 0.8 ? ["🌟", "よく できました！"] :
-      score >= total * 0.5 ? ["👍", "がんばったね！"] :
-                             ["💪", "つぎ も がんばろう！"];
+      score === total ? ["💯", t("fin.perfect", "ぜんもん せいかい！すごい！")] :
+      score >= total * 0.8 ? ["🌟", t("fin.good", "よく できました！")] :
+      score >= total * 0.5 ? ["👍", t("fin.ok", "がんばったね！")] :
+                             ["💪", t("fin.try", "つぎ も がんばろう！")];
     const who = callName();
-    $("praise").textContent = who ? `${icon} ${who}、${score === total ? "ぜんもん せいかい！" : msg}` : `${icon} ${msg}`;
-    $("praise").classList.toggle("long", $("praise").textContent.length > 18);
+    const msg2 = score === total ? t("fin.perfectName", "ぜんもん せいかい！") : msg;
+    $("praise").textContent = who ? t("fin.who", `${icon} ${who}、${msg2}`, { icon, who, msg: msg2 }) : `${icon} ${msg}`;
+    // えいご は もじ が ながく なる ので、ちいさく する め やす も かえる
+    $("praise").classList.toggle("long", $("praise").textContent.length > (LANG === "en" ? 30 : 18));
 
     $("review").className = dans ? "review dan-review" : unitMode() ? "review unit-review" : "review";
     $("danMiss").hidden = true;
@@ -4870,7 +4926,7 @@
       // ぶんしょうだい は えらんだ しき と、まちがい の とき は ただしい しき を だす
       // とけい は こたえた じこく と、まちがい の とき は ただしい じこく
       const mine = p.clock ? p.mine : p.hs ? `${p.a} ${p.op} ${p.b}＝${p.user}` : p.story ? `${p.options.find((o) => o.op === p.userOp).text} ＝ ${p.user}` : `${p.text} ＝ ${p.user}`;
-      const fix = p.clock ? `こたえ ${p.ans}` : p.story ? `${p.options.find((o) => o.op === op).text} ＝ ${p.ans}` : `こたえ ${p.ans}`;
+      const fix = p.story ? `${p.options.find((o) => o.op === op).text} ＝ ${p.ans}` : t("fin.answer", `こたえ ${p.ans}`, { ans: p.ans });
       return `
       <li>
         <span>${mine}</span>
@@ -4971,7 +5027,7 @@
     const resume = autoNextId !== null && answered && !waitingNext;
     clearTimeout(autoNextId);
     autoNextId = null;
-    if (await askDialog("とちゅう で やめる？", { sub: "ここまで といた もんだい は きろく に のこるよ", ok: "やめる", cancel: "つづける" })) {
+    if (await askDialog(t("quiz.quitAsk", "とちゅう で やめる？"), { sub: t("quiz.quitSub", "ここまで といた もんだい は きろく に のこるよ"), ok: t("quiz.quitOk", "やめる"), cancel: t("quiz.quitNo", "つづける") })) {
       if (index > 0 || answered) useTaste(); // 1もん でも といたら たいけん を つかった こと に する
       stopTimer(); stopSpeech(); show("start");
     } else if (resume && $("quiz").classList.contains("active")) {
@@ -5547,8 +5603,8 @@
       $("restPic").innerHTML = buddySvg(stageOf(loadGrowth().xp));
       // かなしく ならない ことば に する（「おしまい」「もう できない」とは いわない）
       $("restText").innerHTML = a.state === "before"
-        ? "はじめての 1かい、<br>たのしかった？<br>つづき は おうちのかたと<br>いっしょに はじめようね！"
-        : "また いっしょに<br>れんしゅう しようね！";
+        ? t("start.restBefore", "はじめての 1かい、<br>たのしかった？<br>つづき は おうちのかたと<br>いっしょに はじめようね！")
+        : t("start.restAfter", "また いっしょに<br>れんしゅう しようね！");
     }
     renderDevAccess();
   }
