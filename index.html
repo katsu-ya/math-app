@@ -1816,7 +1816,7 @@
 
   <!-- おうちのかた の あんしょうばんごう -->
   <section id="pin" class="screen">
-    <h1>🔒 <span id="pinTitle">おうちのかたへ</span></h1>
+    <h1>🔒 <span id="pinTitle" data-i18n="pin.title">おうちのかたへ</span></h1>
     <p class="pin-lead" id="pinLead"></p>
     <div class="pin-q" id="pinQ" hidden></div>
     <p class="pin-task" id="pinTask" hidden></p>
@@ -1826,13 +1826,13 @@
       <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
       <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
       <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
-      <button data-key="clear" class="k-del">ぜんぶ<br>けす</button>
+      <button data-key="clear" class="k-del" data-i18n="quiz.clearAll">ぜんぶ<br>けす</button>
       <button data-key="0">0</button>
-      <button data-key="back" class="k-del">1つ<br>けす</button>
+      <button data-key="back" class="k-del" data-i18n="quiz.clearOne">1つ<br>けす</button>
     </div>
     <div class="pin-foot">
-      <button class="parent-link" id="pinForgot">暗証番号をわすれた</button>
-      <button class="big-btn home-btn" id="pinBack">もどる</button>
+      <button class="parent-link" id="pinForgot" data-i18n="pin.forgot">暗証番号をわすれた</button>
+      <button class="big-btn home-btn" id="pinBack" data-i18n="pin.back">もどる</button>
     </div>
   </section>
 
@@ -1863,7 +1863,7 @@
 
   <!-- おうちのかたへ（がくしゅう レポート） -->
   <section id="parent" class="screen">
-    <h1>おうちのかたへ<small>学習レポート</small></h1>
+    <h1 data-i18n="parent.title">おうちのかたへ<small>学習レポート</small></h1>
 
     <!-- ごりよう の プラン（ストア版 だけ。Web 版 では ださない） -->
     <div class="rp-card st-card plan-card" id="planCard" hidden></div>
@@ -1871,40 +1871,40 @@
     <div class="rp-card review-card" id="reviewCard" hidden></div>
 
     <div class="rp-card">
-      <h3>取り組み</h3>
+      <h3 data-i18n="parent.summary">取り組み</h3>
       <div class="rp-stats" id="rpSummary"></div>
     </div>
 
     <div class="rp-card">
-      <h3>種類ごとの正答率 <span class="rp-note">今週（月曜〜）と先週の比較</span></h3>
+      <h3 data-i18n="parent.ops">種類ごとの正答率 <span class="rp-note">今週（月曜〜）と先週の比較</span></h3>
       <div id="rpOps"></div>
     </div>
 
     <div class="rp-card">
-      <h3>かけ算 段ごとの正答率 <span class="rp-note">九九・直近30日　🏅＝マスター</span></h3>
+      <h3 data-i18n="parent.dans">かけ算 段ごとの正答率 <span class="rp-note">九九・直近30日　🏅＝マスター</span></h3>
       <div class="rp-dans" id="rpDans"></div>
     </div>
 
     <div class="rp-card">
-      <h3>よく間違える問題 <span class="rp-note">直近30日</span></h3>
+      <h3 data-i18n="parent.weak">よく間違える問題 <span class="rp-note">直近30日</span></h3>
       <ol class="rp-weak" id="rpWeak"></ol>
       <p class="rp-note rp-places" id="rpPlaces" hidden></p>
     </div>
 
     <div class="rp-card">
-      <h3>ひとことアドバイス</h3>
+      <h3 data-i18n="parent.advice">ひとことアドバイス</h3>
       <div id="rpAdvice"></div>
     </div>
 
     <div class="rp-card st-card">
-      <h3>記録の保存 <span class="rp-note">記録はこの端末の中だけにあります</span></h3>
+      <h3 data-i18n="parent.storage">記録の保存 <span class="rp-note">記録はこの端末の中だけにあります</span></h3>
       <div id="stStatus"></div>
       <div class="st-install" id="stInstall" hidden></div>
       <div class="st-backup">
-        <h4>バックアップ</h4>
-        <p>名前・キャラクター・経験値・バッジ・カレンダー・学習レポート・設定など、すべての記録を1つのファイルにします。機種変更<span id="stBackupWeb">や、iPhone でホーム画面に追加するとき</span>にも使えます。</p>
+        <h4 data-i18n="parent.backup">バックアップ</h4>
+        <p data-i18n="parent.backupText">名前・キャラクター・経験値・バッジ・カレンダー・学習レポート・設定など、すべての記録を1つのファイルにします。機種変更<span id="stBackupWeb">や、iPhone でホーム画面に追加するとき</span>にも使えます。</p>
         <p id="stLast"></p>
-        <button id="backupBtn">💾 きろくを ほぞん</button><button id="restoreBtn">📂 きろくを よみこむ</button>
+        <button id="backupBtn" data-i18n="parent.backupBtn">💾 きろくを ほぞん</button><button id="restoreBtn" data-i18n="parent.restoreBtn">📂 きろくを よみこむ</button>
         <input type="file" id="restoreFile" hidden>
         <div class="st-result" id="stResult" hidden></div>
         <p class="st-note" id="stBackupNote"></p>
@@ -1912,16 +1912,16 @@
     </div>
 
     <div class="rp-card st-card" id="bioCard" hidden>
-      <h3><span class="bio-name">Face ID</span>で開く</h3>
-      <p>オンにすると、「おうちのかたへ」を暗証番号のかわりに<span class="bio-name">Face ID</span>で開けます。お子さまの顔や指紋もこの端末に登録されているときは、オフのままにしてください（お子さまが開けてしまいます）。</p>
+      <h3 data-i18n="parent.bioTitle"><span class="bio-name">Face ID</span>で開く</h3>
+      <p data-i18n="parent.bioText">オンにすると、「おうちのかたへ」を暗証番号のかわりに<span class="bio-name">Face ID</span>で開けます。お子さまの顔や指紋もこの端末に登録されているときは、オフのままにしてください（お子さまが開けてしまいます）。</p>
       <p class="bio-state" id="bioState"></p>
       <button id="bioToggle"></button>
     </div>
 
     <div class="rp-card st-card">
-      <h3>はじめてガイド</h3>
-      <p>はじめて開いたときに出る、キャラクターによる使い方の案内です。お子さまと一緒にもう一度見られます。</p>
-      <button id="guideOpen">▶ はじめてガイドを見る</button>
+      <h3 data-i18n="parent.guideTitle">はじめてガイド</h3>
+      <p data-i18n="parent.guideText">はじめて開いたときに出る、キャラクターによる使い方の案内です。お子さまと一緒にもう一度見られます。</p>
+      <button id="guideOpen" data-i18n="parent.guideBtn">▶ はじめてガイドを見る</button>
     </div>
 
     <!-- ことば（どちら の ことば で ひらいて いても わかる ように、みだし は 2つ の ことば で かく） -->
@@ -1934,9 +1934,9 @@
     </div>
 
     <div class="rp-card st-card">
-      <h3>プライバシーポリシー</h3>
-      <p>このアプリは、お子さまの情報を集めません。記録や名前はこの端末の中だけに保存し、外部に送りません。広告・解析ツールも使っていません。</p>
-      <button id="privacyOpen">▶ プライバシーポリシーを読む</button>
+      <h3 data-i18n="parent.privacyTitle">プライバシーポリシー</h3>
+      <p data-i18n="parent.privacyText">このアプリは、お子さまの情報を集めません。記録や名前はこの端末の中だけに保存し、外部に送りません。広告・解析ツールも使っていません。</p>
+      <button id="privacyOpen" data-i18n="parent.privacyBtn">▶ プライバシーポリシーを読む</button>
     </div>
 
     <!-- とくてい しょうとりひき ほう に もとづく ひょうき（アプリ だけ。Web ばん には かいもの が ない ので ださない） -->
@@ -1947,14 +1947,14 @@
     </div>
 
     <p class="rp-foot" id="rpFoot"></p>
-    <button class="big-btn home-btn" id="parentBack">もどる</button>
+    <button class="big-btn home-btn" id="parentBack" data-i18n="parent.back">もどる</button>
   </section>
 
   <!-- プライバシーポリシー と とくてい しょうとりひき ほう に もとづく ひょうき（legal/ の ほんぶん を アプリ の なか で よむ。リンク には しない） -->
   <section id="privacy" class="screen">
-    <h1><span id="pvTitle">プライバシーポリシー</span><small>おうちのかたへ</small></h1>
+    <h1><span id="pvTitle">プライバシーポリシー</span><small data-i18n="legal.sub">おうちのかたへ</small></h1>
     <div id="pvBody"><div class="rp-card"><p>読みこんでいます…</p></div></div>
-    <button class="big-btn home-btn" id="privacyBack">もどる</button>
+    <button class="big-btn home-btn" id="privacyBack" data-i18n="parent.back">もどる</button>
   </section>
 
   <!-- もんだい がめん -->
@@ -3049,6 +3049,9 @@
     { op: "h", name: "筆算", color: "var(--level2)" },
     { op: "clock", name: "時計", color: "var(--level)" },
   ];
+  if (LANG === "en") OPS.forEach((o) => { o.name = EN.opNames[o.op]; });
+  // おうちのかた むけ の ひづけ（にほんご：11月26日、えいご：Nov 26 / 26 Nov）
+  const mdText = (d) => LANG === "en" ? EN.date(d, REGION, false) : `${d.getMonth() + 1}月${d.getDate()}日`;
   // レポート の しゅるい（ひっさん の ＋ − × は まとめて「筆算」）
   const opKey = (e) => e.op[0] === "h" ? "h" : e.op;
   const AWAY_MS = 3 * 60 * 1000; // これ より ながく かかった もの は、せき を はなれた と みなして へいきん から のぞく
@@ -3057,7 +3060,7 @@
   const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
   const pct = (r) => r == null ? "—" : `${Math.round(r * 100)}%`;
-  const secs = (ms) => ms == null ? "—" : `${(ms / 1000).toFixed(1)}秒`;
+  const secs = (ms) => ms == null ? "—" : t("rp.secs", `${(ms / 1000).toFixed(1)}秒`, { s: (ms / 1000).toFixed(1) });
 
   // きかん [from, to) の もんだいすう と べんきょう した ひ の かず（カレンダー の きろく から）
   function countRange(from, to) {
@@ -3097,10 +3100,18 @@
     "÷": "「同じ数ずつ分ける」はわり算の合図です。おはじきなどで実際に分けてみるのも効果的です。",
   };
 
+  // なかま の なまえ と ひとこと。えいご は lang-en.js の tag.〜 から（key は にほんご と おなじ）
+  const tagText = (id, vars, label, tip) => {
+    if (LANG !== "en") return { label, tip };
+    const [l, tp] = EN["tag." + id](vars);
+    return { label: l, tip: tp };
+  };
+  const ketaEn = (k) => LANG === "en" ? EN.keta[k] : "";
+
   // ぶんしょうだい の「しき の えらびかた」
   function storyTag(e) {
     const name = OPS.find((o) => o.op === e.op).name;
-    return { key: `st${e.op}`, label: `文章題 式の選び方（${name}）`, tip: STORY_TIPS[e.op] };
+    return { key: `st${e.op}`, ...tagText("story", { name, op: e.op }, `文章題 式の選び方（${name}）`, STORY_TIPS[e.op]) };
   }
 
   // とけい の まちがい の なかま わけ
@@ -3109,80 +3120,81 @@
     if (lv === 4) {
       const [ah] = shiftTime(e.a, e.b, e.d || 0);
       const cross = ah !== e.a;
-      return { key: `c4${e.d > 0 ? "+" : "-"}${cross}`, label: `時計 ${e.d > 0 ? "何分後" : "何分前"}（${cross ? "時をまたぐ" : "同じ時の中"}）`,
-        tip: cross ? "長い針が12を通ると時が1つ変わることを、時計の模型を回しながら一緒に確かめましょう。"
-                   : "長い針を5分ずつ数えて進める（戻す）練習をしてみましょう。" };
+      return { key: `c4${e.d > 0 ? "+" : "-"}${cross}`, ...tagText("c4", { later: e.d > 0, cross }, `時計 ${e.d > 0 ? "何分後" : "何分前"}（${cross ? "時をまたぐ" : "同じ時の中"}）`,
+        cross ? "長い針が12を通ると時が1つ変わることを、時計の模型を回しながら一緒に確かめましょう。"
+              : "長い針を5分ずつ数えて進める（戻す）練習をしてみましょう。") };
     }
     const late = e.b >= 30;
     const name = ["", "ちょうど・半", "5分きざみ", "1分きざみ"][lv];
-    return { key: `c${lv}${late}`, label: `時計 ${name}（${late ? "30分すぎ" : "30分まで"}）`,
-      tip: late ? "短い針が次の数字に近づいていても、まだ前の時であることを一緒に確かめましょう（2時50分を3時50分と読みがちです）。"
+    return { key: `c${lv}${late}`, ...tagText("c", { lv, late }, `時計 ${name}（${late ? "30分すぎ" : "30分まで"}）`,
+      late ? "短い針が次の数字に近づいていても、まだ前の時であることを一緒に確かめましょう（2時50分を3時50分と読みがちです）。"
          : lv === 3 ? "5分ごとの目もりから、小さい目もりを1つずつ数える練習がおすすめです。"
-         : "長い針が指す数字×5が「分」になることを、一緒に確かめましょう。" };
+         : "長い針が指す数字×5が「分」になることを、一緒に確かめましょう。") };
   }
   // ひっさん の まちがい の なかま わけ
-  const PLACE = ["一の位", "十の位", "百の位", "千の位"];
+  const PLACE = LANG === "en" ? ["Ones", "Tens", "Hundreds", "Thousands"] : ["一の位", "十の位", "百の位", "千の位"];
   function hissanTag(e) {
     const o = e.op[1], lv = Number(e.lv[1]);
     const k = o === "×" ? (lv <= 2 ? "2けた×1けた" : "3けた×1けた") : lv <= 2 ? "2けた" : "3けた";
+    const kE = ketaEn(o === "×" ? (lv <= 2 ? "2x1" : "3x1") : lv <= 2 ? "2" : "3");
     const { count } = hsSteps(o, e.a, e.b);
     if (o === "+") {
       const c = Math.min(count, 2);
-      return { key: `h+${lv}${c}`, label: `筆算 たし算 くり上がり${["なし", "1回", "2回以上"][c]}（${k}）`,
-        tip: c ? "くり上がった1を小さく書いておき、上の位で忘れずにたす練習をしてみましょう。"
-               : "位をそろえて書き、一の位から順にたしていく流れを確かめましょう。" };
+      return { key: `h+${lv}${c}`, ...tagText("h+", { c, k: kE }, `筆算 たし算 くり上がり${["なし", "1回", "2回以上"][c]}（${k}）`,
+        c ? "くり上がった1を小さく書いておき、上の位で忘れずにたす練習をしてみましょう。"
+          : "位をそろえて書き、一の位から順にたしていく流れを確かめましょう。") };
     }
     if (o === "-") {
-      if (hsZero(e.a, e.b)) return { key: `h-${lv}z`, label: `筆算 ひき算 0のあるくり下がり（${k}）`,
-        tip: "0の位からは借りられないので、さらに上の位から借りて「0が9になる」流れを、紙に書いて一緒に確かめましょう。" };
+      if (hsZero(e.a, e.b)) return { key: `h-${lv}z`, ...tagText("h-z", { k: kE }, `筆算 ひき算 0のあるくり下がり（${k}）`,
+        "0の位からは借りられないので、さらに上の位から借りて「0が9になる」流れを、紙に書いて一緒に確かめましょう。") };
       const c = Math.min(count, 2);
-      return { key: `h-${lv}${c}`, label: `筆算 ひき算 くり下がり${["なし", "1回", "2回以上"][c]}（${k}）`,
-        tip: c ? "借りた位の数字に斜線を引き、1減らした数を小さく書く習慣をつけると、まちがいが減ります。"
-               : "上の数から下の数をひく（下から上をひかない）ことを、一緒に確かめましょう。" };
+      return { key: `h-${lv}${c}`, ...tagText("h-", { c, k: kE }, `筆算 ひき算 くり下がり${["なし", "1回", "2回以上"][c]}（${k}）`,
+        c ? "借りた位の数字に斜線を引き、1減らした数を小さく書く習慣をつけると、まちがいが減ります。"
+          : "上の数から下の数をひく（下から上をひかない）ことを、一緒に確かめましょう。") };
     }
     const c = count > 0;
-    return { key: `h×${lv}${c}`, label: `筆算 かけ算 くり上がり${c ? "あり" : "なし"}（${k}）`,
-      tip: c ? "くり上がった数を小さく書き、次の位のかけ算の答えにたす順番を確かめましょう。"
-             : "一の位、十の位…の順に、それぞれ九九でかけていく流れを確かめましょう。" };
+    return { key: `h×${lv}${c}`, ...tagText("h×", { c, k: kE }, `筆算 かけ算 くり上がり${c ? "あり" : "なし"}（${k}）`,
+      c ? "くり上がった数を小さく書き、次の位のかけ算の答えにたす順番を確かめましょう。"
+        : "一の位、十の位…の順に、それぞれ九九でかけていく流れを確かめましょう。") };
   }
   // レポート に だす もんだい の かきかた
   const entryText = (e) => e.op[0] === "h" ? `${e.a} ${e.op[1]} ${e.b}` : e.op !== "clock" ? `${e.a} ${e.op} ${e.b}`
-    : e.d ? `${timeText(e.a, e.b)}の${minText(Math.abs(e.d))}${e.d > 0 ? "後" : "前"}` : timeText(e.a, e.b, e.lv === "c1");
+    : e.d ? t("entry.clock", `${timeText(e.a, e.b)}の${minText(Math.abs(e.d))}${e.d > 0 ? "後" : "前"}`, { t: timeText(e.a, e.b), n: Math.abs(e.d), later: e.d > 0 })
+    : timeText(e.a, e.b, e.lv === "c1");
 
   function weakTag(e) {
     if (e.op === "clock") return clockTag(e);
     if (e.op[0] === "h") return hissanTag(e);
     const two = e.lv[0] === "2";
     const keta = two ? "2けた" : "1けた";
+    const kE = ketaEn(two ? "2" : "1");
     switch (e.op) {
       case "+": {
         const c = ones(e.a) + ones(e.b) >= 10;
-        return { key: `+${keta}${c}`, label: `たし算 くり上がり${c ? "あり" : "なし"}（${keta}）`,
-          tip: c ? "「10のまとまり」を作る考え方（7+8 → 7+3+5）を一緒に確かめてみましょう。"
-                 : "位をそろえて、一の位から順に計算する習慣をつけましょう。" };
+        return { key: `+${keta}${c}`, ...tagText("+", { c, k: kE }, `たし算 くり上がり${c ? "あり" : "なし"}（${keta}）`,
+          c ? "「10のまとまり」を作る考え方（7+8 → 7+3+5）を一緒に確かめてみましょう。"
+            : "位をそろえて、一の位から順に計算する習慣をつけましょう。") };
       }
       case "-": {
         const c = ones(e.a) < ones(e.b);
-        return { key: `-${keta}${c}`, label: `ひき算 くり下がり${c ? "あり" : "なし"}（${keta}）`,
-          tip: c ? "「10からひく」考え方（13−8 → 10−8+3）を一緒に確かめてみましょう。"
-                 : "位をそろえて、一の位から順に計算する習慣をつけましょう。" };
+        return { key: `-${keta}${c}`, ...tagText("-", { c, k: kE }, `ひき算 くり下がり${c ? "あり" : "なし"}（${keta}）`,
+          c ? "「10からひく」考え方（13−8 → 10−8+3）を一緒に確かめてみましょう。"
+            : "位をそろえて、一の位から順に計算する習慣をつけましょう。") };
       }
       case "×": {
-        if (!two) return { key: `×${e.a}`, label: `かけ算 ${e.a}の段`,
-          tip: `${e.a}の段を声に出して唱える練習がおすすめです。` };
+        if (!two) return { key: `×${e.a}`, ...tagText("×1", { a: e.a }, `かけ算 ${e.a}の段`, `${e.a}の段を声に出して唱える練習がおすすめです。`) };
         const c = !(tens(e.a) * e.b < 10 && ones(e.a) * e.b < 10);
-        return { key: `×2${c}`, label: `かけ算 2けた×1けた（くり上がり${c ? "あり" : "なし"}）`,
-          tip: c ? "くり上がった数を小さく書き留めてから、十の位を計算する練習をしてみましょう。"
-                 : "位ごとに分けて計算する考え方（34×2 → 30×2 と 4×2）を確かめましょう。" };
+        return { key: `×2${c}`, ...tagText("×2", { c }, `かけ算 2けた×1けた（くり上がり${c ? "あり" : "なし"}）`,
+          c ? "くり上がった数を小さく書き留めてから、十の位を計算する練習をしてみましょう。"
+            : "位ごとに分けて計算する考え方（34×2 → 30×2 と 4×2）を確かめましょう。") };
       }
       default: {
-        if (!two) return { key: `÷${e.b}`, label: `わり算 ÷${e.b}（${e.b}の段の逆）`,
-          tip: `わり算は九九の逆です。${e.b}の段の九九を復習すると解きやすくなります。` };
+        if (!two) return { key: `÷${e.b}`, ...tagText("÷1", { b: e.b }, `わり算 ÷${e.b}（${e.b}の段の逆）`, `わり算は九九の逆です。${e.b}の段の九九を復習すると解きやすくなります。`) };
         const q = e.a / e.b;
         const c = !(tens(q) * e.b < 10 && ones(q) * e.b < 10);
-        return { key: `÷2${c}`, label: `わり算 2けた÷1けた（${c ? "十の位であまりが出る" : "各位がわりきれる"}）`,
-          tip: c ? "十の位のあまりを一の位に下ろす流れを、紙に書いて確かめましょう。"
-                 : "十の位、一の位の順に分けてわる考え方（68÷2 → 60÷2 と 8÷2）を確かめましょう。" };
+        return { key: `÷2${c}`, ...tagText("÷2", { c }, `わり算 2けた÷1けた（${c ? "十の位であまりが出る" : "各位がわりきれる"}）`,
+          c ? "十の位のあまりを一の位に下ろす流れを、紙に書いて確かめましょう。"
+            : "十の位、一の位の順に分けてわる考え方（68÷2 → 60÷2 と 8÷2）を確かめましょう。") };
       }
     }
   }
@@ -3211,7 +3223,7 @@
       .sort((x, y) => y.miss - x.miss || y.miss / y.n - x.miss / x.n)
       .map((g) => {
         const [text, times] = Object.entries(g.probs).sort((x, y) => y[1] - x[1])[0];
-        return { ...g, example: times > 1 ? `${text}（${times}回）` : text };
+        return { ...g, example: times > 1 ? text + t("rp.times", `（${times}回）`, { n: times }) : text };
       });
   }
 
@@ -3246,13 +3258,14 @@
     const tile = (label, val, unit, sub = "") =>
       `<div class="rp-stat"><div class="label">${label}</div>` +
       `<div class="val">${val}${val === "—" ? "" : `<small>${unit}</small>`}</div><div class="sub">${sub}</div></div>`;
+    const uD = (n) => t("rp.unitD", "日", { n });
     $("rpSummary").innerHTML =
-      tile("今週 解いた問題", week.total, "問", `先週 ${lastWeek.total}問`) +
-      tile("今月 解いた問題", month.total, "問") +
-      tile("今週 勉強した日", week.days, "日", `先週 ${lastWeek.days}日`) +
-      tile("今月 勉強した日", month.days, "日") +
-      tile("連続日数", streak, "日", streak && !studiedToday ? "今日はまだ" : "") +
-      tile("今週 1問あたり平均", wAll.avgMs == null ? "—" : (wAll.avgMs / 1000).toFixed(1), "秒", `先週 ${secs(lwAll.avgMs)}`);
+      tile(t("rp.weekN", "今週 解いた問題"), week.total, t("rp.unitN", "問"), t("rp.lastN", `先週 ${lastWeek.total}問`, { n: lastWeek.total })) +
+      tile(t("rp.monthN", "今月 解いた問題"), month.total, t("rp.unitN", "問")) +
+      tile(t("rp.weekD", "今週 勉強した日"), week.days, uD(week.days), t("rp.lastD", `先週 ${lastWeek.days}日`, { n: lastWeek.days })) +
+      tile(t("rp.monthD", "今月 勉強した日"), month.days, uD(month.days)) +
+      tile(t("rp.streak", "連続日数"), streak, uD(streak), streak && !studiedToday ? t("rp.notToday", "今日はまだ") : "") +
+      tile(t("rp.avg", "今週 1問あたり平均"), wAll.avgMs == null ? "—" : (wAll.avgMs / 1000).toFixed(1), t("rp.unitS", "秒"), t("rp.lastS", `先週 ${secs(lwAll.avgMs)}`, { s: secs(lwAll.avgMs) }));
 
     // けいさん ごと の せいとうりつ
     const opRows = OPS.map((o) => ({
@@ -3261,14 +3274,14 @@
       prev: summarize(lastWeekLog.filter((e) => opKey(e) === o.op)),
     }));
     $("rpOps").innerHTML =
-      '<div class="rp-op rp-op-head"><span></span><span>今週</span><span>先週</span><span>先週比</span></div>' +
+      `<div class="rp-op rp-op-head">${t("rp.head", "<span></span><span>今週</span><span>先週</span><span>先週比</span>")}</div>` +
       opRows.map((r) => `
         <div class="rp-op">
-          <span class="rp-op-name"><i style="background:${r.color}"></i>${r.name}</span>
+          <span class="rp-op-name"><i style="background:${r.color}"></i>${LANG === "en" ? EN.opShort[r.op] : r.name}</span>
           <span class="rp-op-bar"><b>${pct(r.cur.rate)}</b><span class="bar"><span style="width:${r.cur.rate == null ? 0 : Math.round(r.cur.rate * 100)}%;background:${r.color}"></span></span></span>
           <span>${pct(r.prev.rate)}</span>
           <span>${diffHtml(r.cur.rate, r.prev.rate)}</span>
-          <span class="rp-op-sub">今週 ${r.cur.n}問 ・ 1問 平均 ${secs(r.cur.avgMs)}</span>
+          <span class="rp-op-sub">${t("rp.opSub", `今週 ${r.cur.n}問 ・ 1問 平均 ${secs(r.cur.avgMs)}`, { n: r.cur.n, avg: secs(r.cur.avgMs) })}</span>
         </div>`).join("");
 
     // よく まちがえる もんだい
@@ -3277,26 +3290,27 @@
     $("rpWeak").innerHTML = weak.length
       ? weak.slice(0, 5).map((g, i) => `
         <li><span class="rank">${i + 1}</span><div><b>${g.label}</b>
-          <div class="rp-weak-sub">まちがい ${g.miss}回 ／ ${g.n}問中（正答率 ${pct(1 - g.miss / g.n)}）・ 例：${g.example}</div></div></li>`).join("")
-      : `<li class="rp-empty">${weakLog.length ? `直近${WEAK_DAYS}日で間違えた問題はありません。すばらしい！` : "まだ記録がありません。"}</li>`;
+          <div class="rp-weak-sub">${t("rp.weakSub", `まちがい ${g.miss}回 ／ ${g.n}問中（正答率 ${pct(1 - g.miss / g.n)}）・ 例：${g.example}`, { miss: g.miss, n: g.n, rate: pct(1 - g.miss / g.n), ex: g.example })}</div></div></li>`).join("")
+      : `<li class="rp-empty">${weakLog.length ? t("rp.noMiss", `直近${WEAK_DAYS}日で間違えた問題はありません。すばらしい！`, { d: WEAK_DAYS }) : t("rp.noLog", "まだ記録がありません。")}</li>`;
 
     // ひっさん で まちがえた くらい（おおい じゅん）
     const places = [0, 0, 0, 0];
     weakLog.forEach((e) => (e.pl || []).forEach((k) => { if (places[k] != null) places[k]++; }));
     const placeText = places.map((n, k) => [n, k]).filter(([n]) => n > 0).sort((x, y) => y[0] - x[0])
-      .map(([n, k]) => `${PLACE[k]} ${n}回`).join("・");
+      .map(([n, k]) => t("rp.placeN", `${PLACE[k]} ${n}回`, { p: PLACE[k], n })).join(t("rp.sep", "・"));
     $("rpPlaces").hidden = !placeText;
-    $("rpPlaces").textContent = placeText ? `筆算でまちがえた位（直近${WEAK_DAYS}日）：${placeText}` : "";
+    $("rpPlaces").textContent = placeText ? t("rp.places", `筆算でまちがえた位（直近${WEAK_DAYS}日）：${placeText}`, { d: WEAK_DAYS, list: placeText }) : "";
 
     // かけざん の だん ごと の せいとうりつ（1けた の かけざん。ぶんしょうだい は しき が あって いた もの）
     const badges = loadGrowth().badges;
     const kukuLog = weakLog.filter((e) => e.op === "×" && e.lv[0] === "1" && (!e.st || e.sk));
-    $("rpDans").innerHTML = DANS.map((d) => {
+    // えいご は 10〜12 の ひょう も ならべる
+    $("rpDans").innerHTML = DAN_CHOICES.map((d) => {
       const s = summarize(kukuLog.filter((e) => e.a === d));
-      return `<div class="rp-dan"><div class="rp-dan-head"><b>${d}の段</b>${badges[`dan${d}`] ? "🏅" : ""}</div>` +
+      return `<div class="rp-dan"><div class="rp-dan-head"><b>${t("rp.dan", `${d}の段`, { d })}</b>${badges[`dan${d}`] ? "🏅" : ""}</div>` +
         `<div class="rp-dan-val${s.rate != null && s.rate < 0.7 ? " low" : ""}">${pct(s.rate)}</div>` +
         `<div class="bar"><span style="width:${s.rate == null ? 0 : Math.round(s.rate * 100)}%"></span></div>` +
-        `<div class="rp-dan-sub">${s.n}問</div></div>`;
+        `<div class="rp-dan-sub">${t("rp.danN", `${s.n}問`, { n: s.n })}</div></div>`;
     }).join("");
 
     // ひとこと アドバイス：「よいところ」と「次のステップ」を 1つ ずつ
@@ -3308,24 +3322,26 @@
     const down = compared.filter((r) => r.d <= -10).sort((x, y) => x.d - y.d)[0];
     const top = weak[0];
 
-    if (up) good.push(`${up.name}の正答率が先週より${up.d}ポイント上がりました。できるようになったことを、ぜひほめてあげてください。`);
-    if (wAll.n >= 20 && wAll.rate >= 0.9) good.push(`今週の正答率は${pct(wAll.rate)}ととても安定しています。「むずかしさ」を一段上げてみてもよい時期です。`);
-    if (streak >= 3) good.push(`${streak}日連続で取り組めています。続けていること自体を認めてあげると、やる気が長続きします。`);
-    if (week.total > 0) good.push(`今週は${week.total}問に取り組みました。正解したときに一緒に喜んであげましょう。`);
+    if (up) good.push(t("rp.up", `${up.name}の正答率が先週より${up.d}ポイント上がりました。できるようになったことを、ぜひほめてあげてください。`, { name: up.name, d: up.d }));
+    if (wAll.n >= 20 && wAll.rate >= 0.9) good.push(t("rp.stable", `今週の正答率は${pct(wAll.rate)}ととても安定しています。「むずかしさ」を一段上げてみてもよい時期です。`, { r: pct(wAll.rate) }));
+    if (streak >= 3) good.push(t("rp.streakGood", `${streak}日連続で取り組めています。続けていること自体を認めてあげると、やる気が長続きします。`, { n: streak }));
+    if (week.total > 0) good.push(t("rp.weekGood", `今週は${week.total}問に取り組みました。正解したときに一緒に喜んであげましょう。`, { n: week.total }));
 
-    if (top && top.miss >= 3 && top.miss / top.n >= 0.3) next.push(`「${top.label}」でつまずきが多いようです。${top.tip}`);
-    if (down) next.push(`${down.name}の正答率が先週より${-down.d}ポイント下がっています。少しやさしい「むずかしさ」で自信を取り戻すのも効果的です。`);
-    if (wAll.n >= 10 && wAll.rate < 0.6) next.push(`今週の正答率は${pct(wAll.rate)}です。「むずかしさ」を一段下げて、できた経験を増やしてあげましょう。`);
-    if (week.total === 0) next.push(`今週はまだ取り組んでいません。1日${MARU_COUNT}問（カレンダーの○）を目標に、毎日の習慣にしてみましょう。`);
-    if (streak > 0 && !studiedToday) next.push(`今日取り組むと${streak + 1}日連続になります。声をかけてみてください。`);
-    next.push("この調子で、毎日少しずつ続けていきましょう。");
+    if (top && top.miss >= 3 && top.miss / top.n >= 0.3) next.push(t("rp.top", `「${top.label}」でつまずきが多いようです。${top.tip}`, { label: top.label, tip: top.tip }));
+    if (down) next.push(t("rp.down", `${down.name}の正答率が先週より${-down.d}ポイント下がっています。少しやさしい「むずかしさ」で自信を取り戻すのも効果的です。`, { name: down.name, d: -down.d }));
+    if (wAll.n >= 10 && wAll.rate < 0.6) next.push(t("rp.low", `今週の正答率は${pct(wAll.rate)}です。「むずかしさ」を一段下げて、できた経験を増やしてあげましょう。`, { r: pct(wAll.rate) }));
+    if (week.total === 0) next.push(t("rp.none", `今週はまだ取り組んでいません。1日${MARU_COUNT}問（カレンダーの○）を目標に、毎日の習慣にしてみましょう。`, { n: MARU_COUNT }));
+    // 「きょう やると ○にち れんぞく」の ような せかす いいかた は えいご では ださない（ほか が なければ つぎ の「Keep it up」に なる）
+    if (streak > 0 && !studiedToday && LANG !== "en") next.push(`今日取り組むと${streak + 1}日連続になります。声をかけてみてください。`);
+    next.push(t("rp.keep", "この調子で、毎日少しずつ続けていきましょう。"));
 
     $("rpAdvice").innerHTML =
-      (good.length ? `<p class="rp-advice good"><span>よいところ</span>${good[0]}</p>` : "") +
-      `<p class="rp-advice next"><span>次のステップ</span>${next[0]}</p>`;
+      (good.length ? `<p class="rp-advice good"><span>${t("rp.good", "よいところ")}</span>${good[0]}</p>` : "") +
+      `<p class="rp-advice next"><span>${t("rp.next", "次のステップ")}</span>${next[0]}</p>`;
 
     const first = log.length ? new Date(Math.min(...log.map((e) => e.t))) : null;
-    $("rpFoot").innerHTML =
+    $("rpFoot").innerHTML = LANG === "en" ? EN["rp.foot"]({ first: first && mdText(first), keep: LOG_KEEP_DAYS, away: AWAY_MS / 60000, days: WEAK_DAYS,
+      miss: WEAK_MIN_MISS, rate: Math.round(WEAK_MIN_RATE * 100), total: TOTAL, mix: Math.round(TOTAL * WEAK_RATIO), app: isNativeApp }) :
       (first
         ? `※ 正答率・時間・よく間違える問題は、${first.getMonth() + 1}月${first.getDate()}日からの記録で集計しています（直近${LOG_KEEP_DAYS}日分を保存）。`
         : "※ 正答率・時間・よく間違える問題は、これから解いた問題で集計されます。") +
@@ -3772,7 +3788,7 @@
     if (id === "finish" || id === "dan") renderAccessGate();
     if (id === "dan") renderDan();
     if (id === "badges") renderBadges();
-    if (id === "parent") { renderPlan(); renderReview(); renderReport(); renderStorage(); renderBackup(); renderBio(); renderLang(); }
+    if (id === "parent") { renderPlan(); renderReview(); renderReport(); renderStorage(); renderBackup(); renderBio(); renderLang(); $("tokushohoCard").hidden = !(isNativeApp && showTokushoho()); }
     if (id === "settings") renderSettings();
     if (id === "pin") renderPin();
     if (id === "start") renderGreet();
@@ -4845,7 +4861,7 @@
     else show("start");
   }
   function renderParentBack() {
-    $("parentBack").textContent = firstRunPending ? "つぎへ ▶" : "もどる";
+    $("parentBack").textContent = firstRunPending ? t("parent.next", "つぎへ ▶") : t("parent.back", "もどる");
   }
   $("welcomeTrial").addEventListener("click", () => {
     setWelcomed();
@@ -5025,7 +5041,7 @@
   // そと へ でる ところ を つくらない ため、リンク は もじ だけ に する
   // よむ ぶんしょ：privacy（プライバシーポリシー）か tokushoho（とくてい しょうとりひき ほう に もとづく ひょうき）
   const LEGAL_DOCS = {
-    privacy: { title: "プライバシーポリシー", file: "privacy.html" },
+    privacy: { title: t("legal.privacy", "プライバシーポリシー"), file: "privacy.html" },
     tokushoho: { title: "特定商取引法に基づく表記", head: '<span class="nb">特定商取引法に</span><span class="nb">基づく表記</span>', file: "tokushoho.html" },
   };
   let legalDoc = "privacy";
@@ -5039,7 +5055,7 @@
     $("pvTitle").innerHTML = d.head || d.title; // せまい がめん で おりかえす とき は「〜に／基づく表記」で
     if (legalLoaded === legalDoc) return;
     const box = $("pvBody");
-    box.innerHTML = '<div class="rp-card"><p>読みこんでいます…</p></div>';
+    box.innerHTML = `<div class="rp-card"><p>${t("legal.loading", "読みこんでいます…")}</p></div>`;
     legalLoaded = "";
     const name = legalDoc;
     try {
@@ -5062,12 +5078,10 @@
     } catch (e) {
       if (name !== legalDoc) return;
       // パソコン で index.html を ちょくせつ ひらいた とき など
-      box.innerHTML = `<div class="rp-card"><p>${d.title}を読みこめませんでした。</p>` +
-        `<p>同じ内容は katsu-ya.github.io/keisan-renshu/${d.file} にあります。</p></div>`;
+      box.innerHTML = `<div class="rp-card">${t("legal.fail", `<p>${d.title}を読みこめませんでした。</p><p>同じ内容は katsu-ya.github.io/keisan-renshu/${d.file} にあります。</p>`, { title: d.title, file: d.file })}</div>`;
     }
   }
   $("privacyOpen").addEventListener("click", () => openLegal("privacy"));
-  $("tokushohoCard").hidden = !isNativeApp;
   $("tokushohoOpen").addEventListener("click", () => openLegal("tokushoho"));
   $("privacyBack").addEventListener("click", () => show("parent"));
   $("settingsBtn").addEventListener("click", () => show("settings"));
@@ -5212,8 +5226,8 @@
       // アプリ を けすと きろく も きえる。いれなおした とき に ファイル から もどせる こと を つたえる
       //（まだ なにも といて いない とき は、いれなおした ばかり かも しれない ので めだたせる）
       const fresh = !loadLog().length && !loadGrowth().xp;
-      const back = "アプリを入れ直したときは、保存しておいたファイルを「📂 きろくを よみこむ」で読みこむと、続きから使えます（ご利用のプランは Apple ID から自動で戻ります）。";
-      $("stStatus").innerHTML = "<p>アプリを削除すると、記録も一緒に消えます。機種変更のときや念のために、ときどき「💾 きろくを ほぞん」でバックアップしてください。</p>" +
+      const back = t("bk.back", "アプリを入れ直したときは、保存しておいたファイルを「📂 きろくを よみこむ」で読みこむと、続きから使えます（ご利用のプランは Apple ID から自動で戻ります）。");
+      $("stStatus").innerHTML = `<p>${t("bk.storageApp", "アプリを削除すると、記録も一緒に消えます。機種変更のときや念のために、ときどき「💾 きろくを ほぞん」でバックアップしてください。")}</p>` +
         (fresh ? `<p class="st-last st-due">📂 ${back}</p>` : `<p class="st-note">${back}</p>`);
       $("stInstall").hidden = true;
       return;
@@ -5356,9 +5370,22 @@
   // ---- ごりよう の プラン（ほごしゃ の がめん）----
   // りょうきん・もうしこみ の あんない は ここ だけ に だす（こども むけ の がめん には ださない）
   const PRICE_TEXT = "月額300円（税込）";
+  // App Store の ねだん と くに（getProducts で うけとって、たんまつ に おぼえる。オフライン でも まえ の もの を つかう）
+  let storeInfo = isObj(loadAccess().store) ? loadAccess().store : {}; // { price: "$1.99", sf: "USA" }
+  // にほんご：日本 の ストア（または まだ わからない）とき は いま まで の まま。ほか の くに の ストア では App Store の ねだん
+  function priceText() {
+    if (LANG === "en") {
+      if (!storeInfo.price) return t("plan.priceUnknown", "");
+      return t("plan.price", "", { p: storeInfo.price }) + (storeInfo.sf === "JPN" ? " (tax included)" : "");
+    }
+    return !storeInfo.sf || storeInfo.sf === "JPN" || !storeInfo.price ? PRICE_TEXT : `月額${storeInfo.price}`;
+  }
+  // とくしょうほう の ひょうき は 日本 の App Store の とき だけ（まだ わからない とき は にほんご なら だす）。
+  // した の カード は アプリ だけ（Web 版 には かいもの が ない）
+  const showTokushoho = () => storeInfo.sf ? storeInfo.sf === "JPN" : LANG === "ja";
   // りようきやく は Apple の ひょうじゅん の もの（ほうりつ や しんさ で ひつよう な ので、ほごしゃ の がめん に だけ おく）
   const TERMS_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
-  const md = (d) => `${d.getMonth() + 1}月${d.getDate()}日`;
+  const md = (d) => LANG === "en" ? EN.date(d, REGION, false) : `${d.getMonth() + 1}月${d.getDate()}日`;
   // おうちのかたへ の ボタン に ちいさな しるし を つける（バックアップ の おしらせ と おためし の おわり）
   const parentDue = () => backupDue() || !!accessState().notice;
   function renderPlan() {
@@ -5366,52 +5393,55 @@
     const card = $("planCard");
     card.hidden = a.state === "web";
     if (card.hidden) return;
+    const price = priceText();
     const terms = () =>
       '<div class="plan-terms">' +
-      `<p>登録すると${PRICE_TEXT}で、1か月ごとに自動で更新されます。更新日の24時間前までに解約しないと、次の月も更新されます。お支払いは Apple ID で行われます。</p>` +
-      "<p>解約・登録の確認は、iPhone・iPad の「設定」→ 自分の名前 →「サブスクリプション」から、またはこの画面の「登録の確認・解約」からできます。</p>" +
-      '<p><button data-act="privacy">プライバシーポリシー</button><button data-act="terms">利用規約</button><button data-act="tokushoho">特定商取引法に基づく表記</button></p></div>';
-    const restore = '<button data-act="restore">購入を復元</button>';
-    let html = '<h3>ご利用のプラン</h3>';
+      `<p>${t("plan.terms1", `登録すると${price}で、1か月ごとに自動で更新されます。更新日の24時間前までに解約しないと、次の月も更新されます。お支払いは Apple ID で行われます。`, { price })}</p>` +
+      `<p>${t("plan.terms2", "解約・登録の確認は、iPhone・iPad の「設定」→ 自分の名前 →「サブスクリプション」から、またはこの画面の「登録の確認・解約」からできます。")}</p>` +
+      `<p><button data-act="privacy">${t("plan.privacy", "プライバシーポリシー")}</button><button data-act="terms">${t("plan.termsBtn", "利用規約")}</button>` +
+      (showTokushoho() ? `<button data-act="tokushoho">${t("plan.tokushoho", "特定商取引法に基づく表記")}</button>` : "") + "</p></div>";
+    const restore = `<button data-act="restore">${t("plan.restore", "購入を復元")}</button>`;
+    const subscribe = (cls) => `<button class="${cls}" data-act="subscribe">${t("plan.subscribe", `${price}で登録する`, { price })}</button>`;
+    let html = `<h3>${t("plan.title", "ご利用のプラン")}</h3>`;
     if (a.state === "before") {
       const end = addDays(new Date(), TRIAL_DAYS - 1);
-      html += '<p class="plan-state">30日間の無料お試し<small>まだ始まっていません</small></p>' +
+      html += `<p class="plan-state">${t("plan.beforeState", "30日間の無料お試し<small>まだ始まっていません</small>")}</p>` +
         "<ul>" +
-        `<li>今日始めると、<b>${md(end)}まで</b>の30日間、すべての機能を無料で使えます。</li>` +
-        "<li>お試しは0円です。お試しが終わっても、<b>自動で課金されることはありません</b>。</li>" +
-        "<li>お試しが終わったあとは、練習はできなくなります。記録（キャラクター・バッジ・カレンダー・レポート）を見ることと、バックアップはこれからもできます。</li>" +
-        `<li>続けて使うときは、${PRICE_TEXT}で登録します（いつでも解約できます）。</li>` +
+        `<li>${t("plan.before1", `今日始めると、<b>${md(end)}まで</b>の30日間、すべての機能を無料で使えます。`, { end: md(end) })}</li>` +
+        `<li>${t("plan.before2", "お試しは0円です。お試しが終わっても、<b>自動で課金されることはありません</b>。")}</li>` +
+        `<li>${t("plan.before3", "お試しが終わったあとは、練習はできなくなります。記録（キャラクター・バッジ・カレンダー・レポート）を見ることと、バックアップはこれからもできます。")}</li>` +
+        `<li>${t("plan.before4", `続けて使うときは、${price}で登録します（いつでも解約できます）。`, { price })}</li>` +
         "</ul>" +
-        '<button class="plan-main" data-act="trial">30日間 無料で ためす（0円）</button>' +
+        `<button class="plan-main" data-act="trial">${t("plan.trialBtn", "30日間 無料で ためす（0円）")}</button>` +
         // おためし を しない で すぐ とうろく も できる（ちいさめ に。めだつ の は おためし の ボタン）
-        `<button class="plan-sub" data-act="subscribe">${PRICE_TEXT}で登録する</button>` +
-        '<p class="plan-early">お試しをしないで、すぐに登録することもできます。登録すると、その日から月額が始まります（お試しは、はじめての方のみご利用いただけます）。</p>' +
+        subscribe("plan-sub") +
+        `<p class="plan-early">${t("plan.beforeEarly", "お試しをしないで、すぐに登録することもできます。登録すると、その日から月額が始まります（お試しは、はじめての方のみご利用いただけます）。")}</p>` +
         restore + terms();
     } else if (a.state === "trial") {
-      html += `<p class="plan-state">お試し中：あと${a.daysLeft}日<small>${md(a.end)}まで、すべての機能を使えます</small></p>` +
+      html += `<p class="plan-state">${t("plan.trialState", `お試し中：あと${a.daysLeft}日<small>${md(a.end)}まで、すべての機能を使えます</small>`, { n: a.daysLeft, end: md(a.end) })}</p>` +
         `<div class="plan-days" aria-hidden="true"><div style="width:${Math.round((a.daysLeft / TRIAL_DAYS) * 100)}%"></div></div>`;
       // おためし ちゅう に とうろく すると、のこり の ひにち は つかわない（その ひ から つきがく）
-      const early = '<p class="plan-early">登録すると、その日から月額が始まります。お試しの残りの日数はなくなります。</p>';
+      const early = `<p class="plan-early">${t("plan.trialEarly", "登録すると、その日から月額が始まります。お試しの残りの日数はなくなります。")}</p>`;
       if (a.notice) {
-        html += `<p class="plan-notice">お試しは ${md(a.end)} で終わります。続けて練習するには、${PRICE_TEXT}で登録してください。登録しなくても、記録はなくならず、見ることとバックアップはできます。</p>` +
-          `<button class="plan-main" data-act="subscribe">${PRICE_TEXT}で登録する</button>` + early + restore + terms();
+        html += `<p class="plan-notice">${t("plan.notice", `お試しは ${md(a.end)} で終わります。続けて練習するには、${price}で登録してください。登録しなくても、記録はなくならず、見ることとバックアップはできます。`, { end: md(a.end), price })}</p>` +
+          subscribe("plan-main") + early + restore + terms();
       } else {
         // めだつ ボタン と おしらせ は のこり 3にち から。それまで は ちいさめ の ボタン だけ（いつでも とうろく できる ように）
-        html += `<p class="st-note">お試しが終わる3日前に、ここでお知らせします。お試しが終わっても、自動で課金されることはありません。</p>` +
-          `<button class="plan-sub" data-act="subscribe">${PRICE_TEXT}で登録する</button>` + early + restore + terms();
+        html += `<p class="st-note">${t("plan.noticeLater", "お試しが終わる3日前に、ここでお知らせします。お試しが終わっても、自動で課金されることはありません。")}</p>` +
+          subscribe("plan-sub") + early + restore + terms();
       }
     } else if (a.state === "subscribed") {
-      html += '<p class="plan-state">登録中<small>すべての機能を使えます</small></p>' +
-        '<button data-act="manage">登録の確認・解約</button>' + restore + terms();
+      html += `<p class="plan-state">${t("plan.subState", "登録中<small>すべての機能を使えます</small>")}</p>` +
+        `<button data-act="manage">${t("plan.manage", "登録の確認・解約")}</button>` + restore + terms();
     } else if (a.lapsed) {
-      html += '<p class="plan-state">登録は終わっています</p>' +
-        "<p>記録（キャラクター・バッジ・カレンダー・レポート）を見ることと、バックアップは、これからもできます。続けて練習するには、もう一度登録してください。</p>" +
-        `<button class="plan-main" data-act="subscribe">${PRICE_TEXT}で登録する</button>` +
-        '<p class="plan-early">お試しは、はじめての方のみご利用いただけます。</p>' + restore + terms();
+      html += `<p class="plan-state">${t("plan.lapsedState", "登録は終わっています")}</p>` +
+        `<p>${t("plan.lapsedText", "記録（キャラクター・バッジ・カレンダー・レポート）を見ることと、バックアップは、これからもできます。続けて練習するには、もう一度登録してください。")}</p>` +
+        subscribe("plan-main") +
+        `<p class="plan-early">${t("plan.firstOnly", "お試しは、はじめての方のみご利用いただけます。")}</p>` + restore + terms();
     } else {
-      html += `<p class="plan-state">お試しは終わりました<small>${a.end ? md(a.end) + "まで" : ""}</small></p>` +
-        "<p>記録（キャラクター・バッジ・カレンダー・レポート）を見ることと、バックアップは、これからもできます。続けて練習するには、登録してください。</p>" +
-        `<button class="plan-main" data-act="subscribe">${PRICE_TEXT}で登録する</button>` + restore + terms();
+      html += `<p class="plan-state">${t("plan.endedState", `お試しは終わりました<small>${a.end ? md(a.end) + "まで" : ""}</small>`, { end: a.end ? md(a.end) : "" })}</p>` +
+        `<p>${t("plan.endedText", "記録（キャラクター・バッジ・カレンダー・レポート）を見ることと、バックアップは、これからもできます。続けて練習するには、登録してください。")}</p>` +
+        subscribe("plan-main") + restore + terms();
     }
     card.innerHTML = html;
   }
@@ -5462,14 +5492,15 @@
     const maru = counts.filter((n) => n >= MARU_COUNT && n < HANAMARU_COUNT).length;
     const stop = addDays(last, 1);
     const log = loadLog().filter((e) => e.t >= a.start.getTime() && e.t < stop.getTime());
-    const span = `${md(a.start)}〜${a.state === "expired" ? md(a.end) : "今日"}`;
+    const span = `${md(a.start)}${LANG === "en" ? " – " : "〜"}${a.state === "expired" ? md(a.end) : t("rv.today", "今日")}`;
+    const unit = (ja) => LANG === "en" ? "" : `<small>${ja}</small>`;
 
-    let html = `<h3>この30日間のふりかえり <span class="rp-note">${span}</span></h3>` +
+    let html = `<h3>${t("rv.title", `この30日間のふりかえり <span class="rp-note">${span}</span>`, { span })}</h3>` +
       '<div class="rp-stats">' +
-      `<div class="rp-stat"><div class="label">解いた問題</div><div class="val">${total}<small>問</small></div></div>` +
-      `<div class="rp-stat"><div class="label">勉強した日</div><div class="val">${studied}<small>日</small></div><div class="sub">いちばん長く続いたのは ${best}日</div></div>` +
-      `<div class="rp-stat"><div class="label">花丸（${HANAMARU_COUNT}問以上）</div><div class="val">${hana}<small>こ</small></div></div>` +
-      `<div class="rp-stat"><div class="label">○（${MARU_COUNT}問以上）</div><div class="val">${maru}<small>こ</small></div></div>` +
+      `<div class="rp-stat"><div class="label">${t("rv.solved", "解いた問題")}</div><div class="val">${total}${unit("問")}</div></div>` +
+      `<div class="rp-stat"><div class="label">${t("rv.studied", "勉強した日")}</div><div class="val">${studied}${unit("日")}</div><div class="sub">${t("rv.best", `いちばん長く続いたのは ${best}日`, { n: best })}</div></div>` +
+      `<div class="rp-stat"><div class="label">${t("rv.hana", `花丸（${HANAMARU_COUNT}問以上）`, { n: HANAMARU_COUNT })}</div><div class="val">${hana}${unit("こ")}</div></div>` +
+      `<div class="rp-stat"><div class="label">${t("rv.maru", `○（${MARU_COUNT}問以上）`, { n: MARU_COUNT })}</div><div class="val">${maru}${unit("こ")}</div></div>` +
       "</div>" +
       '<div class="review-mini" aria-hidden="true">' +
       days.map((d, i) => `<span class="${counts[i] > 0 ? "done" : ""}">${d.getDate()}${markOf(counts[i])}</span>`).join("") +
@@ -5477,7 +5508,7 @@
 
     const few = total < 50 || studied < 7; // さいしょ と さいご の 1しゅうかん を くらべる ので、すくない とき は ださない
     if (few) {
-      html += '<p class="st-note">記録がまだ少ないため、正答率の伸びは表示していません。</p>';
+      html += `<p class="st-note">${t("rv.few", "記録がまだ少ないため、正答率の伸びは表示していません。")}</p>`;
     } else {
       // せいとうりつ の のび：さいしょ の 1しゅうかん と さいご の 1しゅうかん（みじかい とき は まえ はんぶん と うしろ はんぶん）
       const wk = days.length >= 14 ? 7 : Math.floor(days.length / 2);
@@ -5489,11 +5520,11 @@
         const h = head.filter((e) => opKey(e) === op && !e.st), t = tail.filter((e) => opKey(e) === op && !e.st);
         if (h.length < 5 || t.length < 5) return "";
         const r1 = rate(h), r2 = rate(t), diff = r2 - r1;
-        const mark = diff > 0 ? `<span class="review-up">▲${diff}</span>` : diff < 0 ? `<span class="review-down">（次のめあて）</span>` : "";
+        const mark = diff > 0 ? `<span class="review-up">▲${diff}</span>` : diff < 0 ? `<span class="review-down">${t("rv.next", "（次のめあて）")}</span>` : "";
         return `<div class="review-row"><span>${name}</span><b>${r1}% → ${r2}% ${mark}</b></div>`;
       }).join("");
-      html += `<h4>正答率の伸び <span class="rp-note">最初の${wk}日と最後の${wk}日</span></h4>` +
-        (rows || '<p class="st-note">比べられるだけの記録がそろった計算はまだありません。</p>');
+      html += `<h4>${t("rv.growth", `正答率の伸び <span class="rp-note">最初の${wk}日と最後の${wk}日</span>`, { wk })}</h4>` +
+        (rows || `<p class="st-note">${t("rv.noRows", "比べられるだけの記録がそろった計算はまだありません。")}</p>`);
       // にがて の かいぜん：まえ はんぶん で よく まちがえた もの の、うしろ はんぶん の せいとうりつ
       const mid = addDays(a.start, Math.ceil(days.length / 2));
       const before = tagStats(log.filter((e) => e.t < mid.getTime()));
@@ -5506,9 +5537,9 @@
         return r2 > r1 ? `<div class="review-row"><span>${esc(g.label)}</span><b>${r1}% → ${r2}% <span class="review-up">▲${r2 - r1}</span></b></div>` : null;
       }).filter(Boolean).slice(0, 3);
       reviewGood = rows.includes("review-up") || better.length > 0;
-      html += "<h4>苦手の改善</h4>" + (better.length ? better.join("")
-        : weak.length ? `<p class="st-note">「${esc(weak[0][1].label)}」は、これからも少しずつ練習していくとよさそうです。</p>`
-        : '<p class="st-note">大きなつまずきはありませんでした。</p>');
+      html += `<h4>${t("rv.weak", "苦手の改善")}</h4>` + (better.length ? better.join("")
+        : weak.length ? `<p class="st-note">${t("rv.keepAt", `「${esc(weak[0][1].label)}」は、これからも少しずつ練習していくとよさそうです。`, { label: esc(weak[0][1].label) })}</p>`
+        : `<p class="st-note">${t("rv.noWeak", "大きなつまずきはありませんでした。")}</p>`);
     }
 
     // キャラクター と バッジ
@@ -5518,10 +5549,10 @@
     const from = snap ? stageOf(snap.xp) : null;
     const startKey = dateKey(a.start), lastKey = dateKey(last);
     const got = BADGES.filter((b) => g.badges[b.id] && g.badges[b.id] >= startKey && g.badges[b.id] <= lastKey);
-    html += "<h4>キャラクターとバッジ</h4>" +
+    html += `<h4>${t("rv.buddy", "キャラクターとバッジ")}</h4>` +
       `<div class="review-buddy"><div class="pic">${buddySvg(now)}</div><div>` +
-      (from !== null && from < now ? `${STAGES[from].name} → <b>${STAGES[now].name}</b> に育ちました` : `Lv.${now + 1} <b>${STAGES[now].name}</b>`) +
-      (got.length ? `<br>この30日間に バッジを ${got.length}こ 取りました<div class="review-badges">${got.map((b) => b.icon).join("")}</div>` : "") +
+      (from !== null && from < now ? t("rv.grew", `${STAGES[from].name} → <b>${STAGES[now].name}</b> に育ちました`, { from: STAGES[from].name, to: STAGES[now].name }) : `Lv.${now + 1} <b>${STAGES[now].name}</b>`) +
+      (got.length ? t("rv.badges", `<br>この30日間に バッジを ${got.length}こ 取りました`, { n: got.length }) + `<div class="review-badges">${got.map((b) => b.icon).join("")}</div>` : "") +
       "</div></div>";
     card.innerHTML = html;
   }
@@ -5542,6 +5573,20 @@
     if (entitlement.subscribed) noteSubscribed();
     onAccessChange();
   }
+  // ねだん と App Store の くに を うけとって おぼえる（ひらいた とき に 1かい）
+  async function refreshProducts() {
+    const st = storePlugin();
+    if (!st || !st.getProducts) return;
+    try {
+      const r = await st.getProducts();
+      const m = (r.products || []).find((x) => x.id === MONTHLY_ID);
+      storeInfo = { price: m ? m.displayPrice : storeInfo.price, sf: r.storefront || storeInfo.sf };
+      saveAccess({ ...loadAccess(), store: storeInfo });
+      $("tokushohoCard").hidden = !(isNativeApp && showTokushoho());
+      if ($("parent").classList.contains("active")) renderPlan();
+    } catch (e) { /* わからない とき は まえ の まま */ }
+  }
+  refreshProducts();
   async function refreshEntitlement() {
     const st = storePlugin();
     if (!st) return;
@@ -5557,12 +5602,12 @@
   }
   async function storeAction(act) {
     const st = storePlugin();
-    if (!st) { await askDialog("この端末では使えません", { sub: "App Store のアプリでお試し・登録ができます。", cancel: "" }); return; }
-    const fail = (e) => askDialog("うまくいきませんでした", { sub: "インターネットにつながっているか確かめて、もう一度お試しください。" + (e && e.message ? `\n（${e.message}）` : ""), cancel: "" });
+    if (!st) { await askDialog(t("buy.noStore", "この端末では使えません"), { sub: t("buy.noStoreSub", "App Store のアプリでお試し・登録ができます。"), cancel: "" }); return; }
+    const fail = (e) => askDialog(t("buy.fail", "うまくいきませんでした"), { sub: t("buy.failSub", "インターネットにつながっているか確かめて、もう一度お試しください。") + (e && e.message ? `\n（${e.message}）` : ""), cancel: "" });
     try {
       if (act === "trial" && entitlement.everSubscribed) {
         // まえ に とうろく した こと が ある ひと には ボタン を ださない が、ねん の ため
-        await askDialog("お試しは使えません", { sub: "お試しは、はじめての方のみご利用いただけます。", cancel: "" });
+        await askDialog(t("buy.noTrial", "お試しは使えません"), { sub: t("plan.firstOnly", "お試しは、はじめての方のみご利用いただけます。"), cancel: "" });
         return;
       }
       if (act === "trial" || act === "subscribe") {
@@ -5570,19 +5615,20 @@
         if (r.result === "success") {
           setEntitlement(r);
           const a = accessState();
-          await askDialog(act === "trial" ? "お試しを始めました" : "登録しました", {
-            sub: act === "trial" && a.end ? `${md(a.end)}まで、すべての機能を使えます。お試しが終わっても、自動で課金されることはありません。` : "すべての機能を使えます。",
+          await askDialog(act === "trial" ? t("buy.trialDone", "お試しを始めました") : t("buy.subDone", "登録しました"), {
+            sub: act === "trial" && a.end ? t("buy.trialDoneSub", `${md(a.end)}まで、すべての機能を使えます。お試しが終わっても、自動で課金されることはありません。`, { end: md(a.end) }) : t("buy.subDoneSub", "すべての機能を使えます。"),
             cancel: "" });
         } else if (r.result === "pending") {
-          await askDialog("承認を待っています", { sub: "ファミリー共有の「承認と購入のリクエスト」などで、承認されると使えるようになります。", cancel: "" });
+          await askDialog(t("buy.pending", "承認を待っています"), { sub: t("buy.pendingSub", "ファミリー共有の「承認と購入のリクエスト」などで、承認されると使えるようになります。"), cancel: "" });
         } else if (r.result !== "cancelled") {
           await fail();
         }
       } else if (act === "restore") {
         setEntitlement(await st.restore());
         const a = accessState();
-        await askDialog("購入を確かめました", {
-          sub: a.state === "subscribed" ? "登録中です。すべての機能を使えます。" : a.state === "trial" ? `お試し中です（${md(a.end)}まで）。` : a.lapsed ? "登録は終わっています。" : a.state === "expired" ? "お試しは終わっています。" : "このApple IDでのお試し・登録は見つかりませんでした。",
+        await askDialog(t("buy.restored", "購入を確かめました"), {
+          sub: a.state === "subscribed" ? t("buy.rSub", "登録中です。すべての機能を使えます。") : a.state === "trial" ? t("buy.rTrial", `お試し中です（${md(a.end)}まで）。`, { end: md(a.end) })
+            : a.lapsed ? t("buy.rLapsed", "登録は終わっています。") : a.state === "expired" ? t("buy.rEnded", "お試しは終わっています。") : t("buy.rNone", "このApple IDでのお試し・登録は見つかりませんでした。"),
           cancel: "" });
       } else if (act === "manage") {
         await st.manage();
@@ -5644,7 +5690,7 @@
     if (act === "privacy" || act === "tokushoho") { openLegal(act); return; }
     if (act === "terms") {
       // そと の ページ に でる まえ に たしかめる
-      if (await askDialog("利用規約を開きます", { sub: "Apple の標準の利用規約（外部のページ）を Safari で開きます。", ok: "開く", cancel: "やめる" })) {
+      if (await askDialog(t("buy.termsAsk", "利用規約を開きます"), { sub: t("buy.termsSub", "Apple の標準の利用規約（外部のページ）を Safari で開きます。"), ok: t("buy.open", "開く"), cancel: t("buy.cancel", "やめる") })) {
         // アプリ では ページ の いどう と して わたすと、Capacitor が Safari で ひらく（アプリ の がめん は そのまま）
         if (isNativeApp) location.href = TERMS_URL;
         else window.open(TERMS_URL, "_blank");
@@ -5754,7 +5800,7 @@
     return { entries, saved: d.saved, who: name && name + honorOf(set && JSON.parse(set[1]).honor) };
   }
 
-  const jpDate = (t) => { const d = new Date(t); return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; };
+  const jpDate = (v) => { const d = new Date(v); return LANG === "en" ? EN.date(d, REGION, true) : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; };
 
   // さいご に ほぞん して から（まだ なら はじめて といた ひ から）1か月 いじょう たった か
   function backupDue() {
@@ -5773,10 +5819,10 @@
     const last = loadBackupInfo().at;
     const due = backupDue();
     $("stLast").className = "st-last" + (due ? " st-due" : "");
-    $("stLast").innerHTML = (last ? `さいごに ほぞんした日：<b>${jpDate(last)}</b>` : "まだ保存したことがありません。") +
-      (due ? `<br>⚠️ ${last ? "前回の保存から1か月以上たちました。" : ""}「きろくを ほぞん」で新しいファイルを作っておくと安心です。` : "");
+    $("stLast").innerHTML = (last ? t("bk.last", `さいごに ほぞんした日：<b>${jpDate(last)}</b>`, { d: jpDate(last) }) : t("bk.never", "まだ保存したことがありません。")) +
+      (due ? t("bk.due", `<br>⚠️ ${last ? "前回の保存から1か月以上たちました。" : ""}「きろくを ほぞん」で新しいファイルを作っておくと安心です。`, { last: !!last }) : "");
     $("stBackupWeb").hidden = isNativeApp;
-    $("stBackupNote").innerHTML = isIOS
+    $("stBackupNote").innerHTML = isIOS && LANG === "en" ? t("bk.noteIOS", "") : isIOS
       ? "iPhone・iPad：「きろくを ほぞん」→「\"ファイル\"に保存」→「iCloud Drive」を選んで「保存」。読みこむときは「きろくを よみこむ」→「ファイルを選択」→「ブラウズ」から、そのファイルを選びます。"
       : isAndroid ? "Android：保存したファイルは「ダウンロード」フォルダなどに入ります。共有メニューが出たときは、Google ドライブなどを選べます。"
       : "パソコン：保存したファイルは「ダウンロード」フォルダに入ります。";
@@ -5790,15 +5836,15 @@
     r.hidden = false;
     r.className = "st-result " + state;
     r.innerHTML = {
-      ok: "✓ 保存しました。さいごに保存した日を更新しました。",
-      ng: "⚠ 保存できませんでした。今の記録はそのままです。" +
+      ok: t("bk.ok", "✓ 保存しました。さいごに保存した日を更新しました。"),
+      ng: t("bk.ng", "⚠ 保存できませんでした。今の記録はそのままです。") +
         `<small>${detail || (isIOS || isAndroid
-          ? "もう一度「きろくを ほぞん」を押してください。共有メニューが出たら「\"ファイル\"に保存」や Google ドライブなどを選びます。"
+          ? t("bk.ngMobile", "もう一度「きろくを ほぞん」を押してください。共有メニューが出たら「\"ファイル\"に保存」や Google ドライブなどを選びます。")
           : "ブラウザがダウンロードを止めていないか確かめて、もう一度「きろくを ほぞん」を押してください。")}</small>`,
       ask: "ファイルを保存できましたか？" +
         "<small>「ダウンロード」フォルダなどに、ファイルができているか確かめてください。</small>" +
         '<button id="stYes">✓ 保存できた</button><button id="stNo" class="st-no">保存できなかった</button>',
-      cancel: "保存をやめました。今の記録はそのままです。",
+      cancel: t("bk.cancel", "保存をやめました。今の記録はそのままです。"),
     }[state];
     if (state === "ask") {
       $("stYes").addEventListener("click", backupDone);
@@ -5821,7 +5867,7 @@
     const cap = window.Capacitor;
     if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
       const { Filesystem, Share } = cap.Plugins || {};
-      if (!Filesystem || !Share) { backupResult("ng", "このアプリでは、まだファイルに保存できません。"); return; }
+      if (!Filesystem || !Share) { backupResult("ng", t("bk.noFs", "このアプリでは、まだファイルに保存できません。")); return; }
       try {
         const out = await Filesystem.writeFile({ path: file.name, data: text, directory: "CACHE", encoding: "utf8" });
         await Share.share({ title: file.name, files: [out.uri] });
@@ -5854,14 +5900,15 @@
     if (!f) return;
     const b = f.size > 20 * 1024 * 1024 ? { error: "other" } : readBackup(await f.text().catch(() => ""));
     if (b.error) {
-      await askDialog("読みこめませんでした", { cancel: "", sub: {
-        other: "けいさん れんしゅう の記録ファイルではないため、読みこめませんでした。\n「きろくを ほぞん」で作ったファイルを選んでください。",
-        newer: "新しいバージョンのアプリで保存したファイルです。\nアプリを最新にしてから読みこんでください。",
-      }[b.error] || "このファイルは読みこめませんでした（けいさん れんしゅう の記録ファイルではないか、こわれています）。\n今の記録はそのままです。" });
+      await askDialog(t("bk.loadFail", "読みこめませんでした"), { cancel: "", sub: {
+        other: t("bk.other", "けいさん れんしゅう の記録ファイルではないため、読みこめませんでした。\n「きろくを ほぞん」で作ったファイルを選んでください。"),
+        newer: t("bk.newer", "新しいバージョンのアプリで保存したファイルです。\nアプリを最新にしてから読みこんでください。"),
+      }[b.error] || t("bk.broken", "このファイルは読みこめませんでした（けいさん れんしゅう の記録ファイルではないか、こわれています）。\n今の記録はそのままです。") });
       return;
     }
-    const about = [b.who && `${b.who}の記録`, b.saved && !isNaN(new Date(b.saved)) && `${jpDate(b.saved)}に保存`].filter(Boolean).join("・");
-    if (!(await askDialog("いまの きろくは うわがきされます。よろしいですか？", { sub: about ? `（${about}）` : "", ok: "よみこむ", cancel: "やめる" }))) return;
+    const about = [b.who && t("bk.whose", `${b.who}の記録`, { who: b.who }), b.saved && !isNaN(new Date(b.saved)) && t("bk.savedOn", `${jpDate(b.saved)}に保存`, { d: jpDate(b.saved) })]
+      .filter(Boolean).join(t("rp.sep", "・"));
+    if (!(await askDialog(t("bk.overwrite", "いまの きろくは うわがきされます。よろしいですか？"), { sub: about ? `（${about}）` : "", ok: t("bk.load", "よみこむ"), cancel: t("bk.stop", "やめる") }))) return;
     // しらべおわった ファイル だけ を かきこむ。かきこめなかったら もと に もどす
     const before = Object.keys(localStorage).filter((k) => k.startsWith(STORE_PREFIX) && !DEVICE_KEYS.includes(k)).map((k) => [k, localStorage.getItem(k)]);
     try {
@@ -5870,7 +5917,7 @@
     } catch (err) {
       Object.keys(localStorage).filter((k) => k.startsWith(STORE_PREFIX) && !DEVICE_KEYS.includes(k)).forEach((k) => localStorage.removeItem(k));
       before.forEach(([k, v]) => localStorage.setItem(k, v));
-      await askDialog("読みこみに失敗しました", { sub: "今の記録はそのままです。", cancel: "" });
+      await askDialog(t("bk.failed", "読みこみに失敗しました"), { sub: t("bk.same", "今の記録はそのままです。"), cancel: "" });
       return;
     }
     location.reload();
@@ -5947,6 +5994,7 @@
     { text: "末尾の三桁を逆順に入力", ans: (d) => d.slice(-3).reverse() },
     { text: "各桁に一を加えて入力", ans: (d) => d.map((x) => x + 1) },
   ];
+  if (LANG === "en") ASKS.forEach((q, i) => { q.text = EN.asks[i]; });
   let askLast = -1;
   function newChallenge() {
     // 1〜8 の ちがう すうじ（1 を たして も 1けた）。はじめ から ならんで いる もの は さける
@@ -5961,7 +6009,7 @@
     pinAnswer = ASKS[k].ans(d).join("");
     $("pinQ").textContent = d.join(" ");
     // せまい がめん で おりかえす とき は「してください」の まえ で
-    $("pinTask").innerHTML = `${ASKS[k].text}<span>してください</span>`;
+    $("pinTask").innerHTML = LANG === "en" ? ASKS[k].text : `${ASKS[k].text}<span>してください</span>`;
   }
 
   async function parentGate(next, backTo) {
@@ -5986,11 +6034,11 @@
     const forgot = isAsk(pinMode);
     const len = forgot ? pinAnswer.length : PIN_LEN;
     $("pinLead").innerHTML = {
-      enter: "保護者用の暗証番号を入力してください",
-      new1: "保護者用の暗証番号（4けた）を決めてください",
-      new2: "確認のため、もう一度入力してください",
-      forgot: "暗証番号を決め直すには、<br>次の問題に答えてください",
-      setup: "保護者用の暗証番号を決める前に、<br>次の問題に答えてください",
+      enter: t("pin.enter", "保護者用の暗証番号を入力してください"),
+      new1: t("pin.new1", "保護者用の暗証番号（4けた）を決めてください"),
+      new2: t("pin.new2", "確認のため、もう一度入力してください"),
+      forgot: t("pin.forgotLead", "暗証番号を決め直すには、<br>次の問題に答えてください"),
+      setup: t("pin.setup", "保護者用の暗証番号を決める前に、<br>次の問題に答えてください"),
     }[pinMode];
     $("pinQ").hidden = $("pinTask").hidden = !forgot;
     // ばんごう は ●● で かくす。かくにん の こたえ は みえて よい
@@ -6001,7 +6049,7 @@
     const locked = pinLocked();
     $("pinPad").querySelectorAll("button").forEach((b) => { b.disabled = locked; });
     $("pinMsg").className = "pin-msg" + (pinNote && !pinNote.startsWith("⚠") && !locked ? " ok" : "");
-    $("pinMsg").textContent = locked ? `${PIN_TRIES}回まちがえたので、${Math.ceil(wait / 1000)}秒待ってから入力してください` : pinNote;
+    $("pinMsg").textContent = locked ? t("pin.locked", `${PIN_TRIES}回まちがえたので、${Math.ceil(wait / 1000)}秒待ってから入力してください`, { n: PIN_TRIES, s: Math.ceil(wait / 1000) }) : pinNote;
     clearInterval(pinTimer);
     if (locked) pinTimer = setInterval(() => { if (Date.now() >= (loadLock().until || 0)) pinNote = ""; renderPin(); }, 1000);
   }
@@ -6024,22 +6072,22 @@
     if (isAsk(pinMode)) {
       if (pinInput !== pinAnswer) {
         const left = countFail();
-        openPin(pinMode, left ? `⚠ ちがいます。新しい問題にかえました（あと${left}回まちがえると、1分待ちます）` : "");
+        openPin(pinMode, left ? t("pin.wrongQ", `⚠ ちがいます。新しい問題にかえました（あと${left}回まちがえると、1分待ちます）`, { n: left }) : "");
         return;
       }
       saveLock(calmLock(lock));
-      if (pinMode === "setup") openPin("new1", "確認できました。4けたの番号を決めてください");
-      else openPin("new1", "新しい暗証番号を決めてください（記録はそのままです）");
+      if (pinMode === "setup") openPin("new1", t("pin.okSetup", "確認できました。4けたの番号を決めてください"));
+      else openPin("new1", t("pin.okForgot", "新しい暗証番号を決めてください（記録はそのままです）"));
       return;
     }
     if (pinMode === "new1") {
-      if (weakPin(pinInput)) { openPin("new1", "⚠ かんたんすぎる番号は使えません（同じ数字や 1234 のような並び）"); return; }
+      if (weakPin(pinInput)) { openPin("new1", t("pin.weak", "⚠ かんたんすぎる番号は使えません（同じ数字や 1234 のような並び）")); return; }
       pinFirst = pinInput;
       openPin("new2", "");
       return;
     }
     if (pinMode === "new2") {
-      if (pinInput !== pinFirst) { openPin("new1", "⚠ 1回目と2回目がちがいました。最初から入力してください"); return; }
+      if (pinInput !== pinFirst) { openPin("new1", t("pin.mismatch", "⚠ 1回目と2回目がちがいました。最初から入力してください")); return; }
       const salt = Array.from(crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(8)) : [rand(0, 255)], (b) => b.toString(16)).join("");
       saveLock({ ...calmLock(loadLock()), salt, hash: await pinHash(pinInput, salt) });
       unlockParent();
@@ -6052,7 +6100,7 @@
       return;
     }
     const left = countFail();
-    openPin("enter", left ? `⚠ 暗証番号がちがいます（あと${left}回まちがえると、1分待ちます）` : "");
+    openPin("enter", left ? t("pin.wrong", `⚠ 暗証番号がちがいます（あと${left}回まちがえると、1分待ちます）`, { n: left }) : "");
   }
   function unlockParent() {
     parentUnlocked = true;
@@ -6103,7 +6151,8 @@
     if (!p) return;
     try {
       const r = await p.checkBiometry();
-      bioName = r && r.isAvailable ? BIO_NAMES[r.biometryType] || "生体認証" : "";
+      // えいご は Touch ID・Face ID の なまえ だけ（3〜5 は Android の なまえ）
+      bioName = r && r.isAvailable ? (LANG === "en" ? ({ 1: "Touch ID", 2: "Face ID" })[r.biometryType] || t("bio.generic", "") : BIO_NAMES[r.biometryType] || "生体認証") : "";
     } catch (e) { bioName = ""; }
   }
   async function bioAuth(reason) {
@@ -6113,25 +6162,25 @@
       // ネイティブ の なまえ は internalAuthenticate（authenticate() は JS の ぶひん を いれた とき だけ ある）
       const p = bioPlugin();
       const auth = (p.authenticate || p.internalAuthenticate).bind(p);
-      await auth({ reason, cancelTitle: "暗証番号を使う", iosFallbackTitle: "", allowDeviceCredential: false });
+      await auth({ reason, cancelTitle: t("bio.usePin", "暗証番号を使う"), iosFallbackTitle: "", allowDeviceCredential: false });
       return true;
     } catch (e) { return false; }
   }
-  extraUnlocks.push(async () => !!bioName && !!loadLock().bio && !!loadLock().hash && bioAuth("「おうちのかたへ」を開きます"));
+  extraUnlocks.push(async () => !!bioName && !!loadLock().bio && !!loadLock().hash && bioAuth(t("bio.open", "「おうちのかたへ」を開きます")));
 
   function renderBio(note = "") {
     $("bioCard").hidden = !bioName;
     if (!bioName) return;
     const on = !!loadLock().bio;
     document.querySelectorAll(".bio-name").forEach((e) => { e.textContent = bioName; });
-    $("bioState").textContent = note || (on ? `今はオン：${bioName}で開けます（だめなときは暗証番号）` : "今はオフ：暗証番号で開きます");
-    $("bioToggle").textContent = on ? `${bioName}を使わない` : `${bioName}を使う`;
+    $("bioState").textContent = note || (on ? t("bio.on", `今はオン：${bioName}で開けます（だめなときは暗証番号）`, { b: bioName }) : t("bio.off", "今はオフ：暗証番号で開きます"));
+    $("bioToggle").textContent = on ? t("bio.stop", `${bioName}を使わない`, { b: bioName }) : t("bio.start", `${bioName}を使う`, { b: bioName });
   }
   $("bioToggle").addEventListener("click", async () => {
     if (loadLock().bio) { saveLock({ ...loadLock(), bio: undefined }); renderBio(); return; }
     // オン に する まえ に、いま ここ に いる おうちのかた で とおる か ためす
-    if (await bioAuth(`${bioName}で「おうちのかたへ」を開けるようにします`)) { saveLock({ ...loadLock(), bio: true }); renderBio(); }
-    else renderBio(`${bioName}で確認できなかったので、オフのままです`);
+    if (await bioAuth(t("bio.enable", `${bioName}で「おうちのかたへ」を開けるようにします`, { b: bioName }))) { saveLock({ ...loadLock(), bio: true }); renderBio(); }
+    else renderBio(t("bio.failed", `${bioName}で確認できなかったので、オフのままです`, { b: bioName }));
   });
   checkBio();
 

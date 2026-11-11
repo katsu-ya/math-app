@@ -73,13 +73,15 @@ public class KeisanStorePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
-    // ねだん の ひょうじ（App Store に とうろく した もの）
+    // ねだん の ひょうじ（App Store に とうろく した もの）と、App Store の くに（"JPN"・"USA" など。ISO 3166-1 alpha-3）。
+    // くに は とくしょうほう の ひょうき を だす か どうか に つかう（ことば では なく ストア の くに で きめる）
     @objc func getProducts(_ call: CAPPluginCall) {
         Task {
             do {
                 let products = try await Product.products(for: [Self.trialID, Self.monthlyID])
                 let list = products.map { ["id": $0.id, "displayPrice": $0.displayPrice, "displayName": $0.displayName] }
-                call.resolve(["products": list])
+                let storefront = await Storefront.current?.countryCode ?? ""
+                call.resolve(["products": list, "storefront": storefront])
             } catch {
                 call.reject(error.localizedDescription, "failed")
             }
