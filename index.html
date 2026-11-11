@@ -1797,9 +1797,9 @@
     </div>
     </div>
     <div class="rp-card set-card" id="voiceCard">
-      <h3>よみあげ の こえ</h3>
-      <select class="voice-select" id="voiceSelect" aria-label="よみあげ の こえ"></select>
-      <button class="set-try" id="voiceTry">🔊 ためしに きく</button>
+      <h3 data-i18n="voice.title">よみあげ の こえ</h3>
+      <select class="voice-select" id="voiceSelect" aria-label="よみあげ の こえ" data-i18n-aria="voice.title"></select>
+      <button class="set-try" id="voiceTry" data-i18n="voice.try">🔊 ためしに きく</button>
       <p class="set-note" id="voiceNote"></p>
     </div>
     </div>
@@ -4451,16 +4451,35 @@
     if (/eloquence|compact/i.test(n)) s -= 30;                  // きかい っぽい こえ
     return s;
   }
-  // アプリ では インターネット を つかう こえ は つかわない（もんだいぶん も そと に おくらない）
-  const jaVoices = () => canSpeak
-    ? speechSynthesis.getVoices().filter((v) => /^ja([-_]|$)/i.test(v.lang) && (!isNativeApp || v.localService))
-      .sort((x, y) => voiceScore(y) - voiceScore(x))
-    : [];
+  // えいご の こえ：くに に あう こえ ほど たかい てん に する（CA は US、AU は GB を つぎ に する）
+  const EN_REGION_ORDER = { US: ["US"], CA: ["CA", "US"], GB: ["GB"], AU: ["AU", "GB"] }[REGION] || ["US"];
+  const enRegionOf = (v) => (String(v.lang).match(/^en[-_]([A-Za-z]{2})/i) || [])[1]?.toUpperCase() || "";
+  // こども が ききとりにくい おもしろ こえ（Mac・iPhone の「Bells」「Zarvox」など）は いちらん に ださない。
+  // たんまつ の ことば が にほんご だと なまえ が「ベル」「ささやき声」に なる ので、voiceURI と にほんご の なまえ でも しらべる
+  const isNoveltyVoice = (v) => /\b(albert|bad ?news|bahh|bells|boing|bubbles|cellos|deranged|good ?news|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox)\b/i.test(`${v.name} ${v.voiceURI}`) ||
+    /ささやき|オルガン|スーパースター|トリノイド|^ベル$|道化|震え|バブル|ボイン|グッドニュース|バッドニュース|チェロ|錯乱|ヒステリー|アルバート|ザーボックス|ばぁ|バー$/.test(v.name);
+  function enVoiceScore(v) {
+    const i = EN_REGION_ORDER.indexOf(enRegionOf(v));
+    let s = voiceScore(v) + (i === 0 ? 40 : i === 1 ? 20 : 0);
+    if (/samantha|ava|allison|susan|tom|nathan|zoe|evan|daniel|kate|serena|oliver|stephanie|jamie|karen|lee|matilda/i.test(v.name)) s += 15;
+    if (/eddy|flo|reed|rocko|sandy|shelley|grandma|grandpa|junior|ralph|fred|kathy/i.test(v.name)) s -= 40; // くせ の ある こえ
+    return s;
+  }
+  // つかう ことば の こえ。アプリ では インターネット を つかう こえ は つかわない（もんだいぶん も そと に おくらない）
+  const langVoices = () => !canSpeak ? [] : LANG === "en"
+    ? speechSynthesis.getVoices().filter((v) => /^en([-_]|$)/i.test(v.lang) && !isNoveltyVoice(v) && (!isNativeApp || v.localService))
+      .sort((x, y) => enVoiceScore(y) - enVoiceScore(x))
+    : speechSynthesis.getVoices().filter((v) => /^ja([-_]|$)/i.test(v.lang) && (!isNativeApp || v.localService))
+      .sort((x, y) => voiceScore(y) - voiceScore(x));
+  // えらんだ こえ は ことば ごと に べつ に ほぞん する（にほんご：voice、えいご：voiceEn）
+  const VOICE_SETTING = LANG === "en" ? "voiceEn" : "voice";
   // せってい で えらんだ こえ。なければ いちばん しぜん な こえ
   function pickVoice() {
-    const voices = jaVoices();
-    return voices.find((v) => v.voiceURI === settings.voice) || voices[0] || null;
+    const voices = langVoices();
+    return voices.find((v) => v.voiceURI === settings[VOICE_SETTING]) || voices[0] || null;
   }
+  // こえ が ない とき の ことば の なまえ（"ja-JP"・"en-GB" など）
+  const SPEECH_LANG = LANG === "en" ? `en-${EN_REGION_ORDER[0]}` : "ja-JP";
 
   let guideSpeaking = false; // はじめて ガイド を よみあげ ちゅう
   let speechRun = 0; // とめる たび に ふやして、のこって いる よみあげ を すすめない
@@ -4477,13 +4496,15 @@
   function speakText(text, onDone = () => {}) {
     stopSpeech();
     const run = speechRun;
-    const parts = text.match(/[^。！？]+[。！？]?/g) || [];
+    // えいご は「. ! ?」の あと で わける（とじる「”」は まえ の ぶん に つける）
+    const parts = (LANG === "en" ? text.match(/[^.!?]+(?:[.!?]+["”’)]*)?/g) : text.match(/[^。！？]+[。！？]?/g)) || [];
     const voice = pickVoice();
     const say = (i) => {
       if (run !== speechRun) return;
       if (i >= parts.length) return onDone();
+      if (LANG === "en" && !/[\p{L}\p{N}]/u.test(parts[i])) return say(i + 1); // くぎり の きごう だけ の ところ は よまない
       const u = new SpeechSynthesisUtterance(parts[i].trim());
-      u.lang = voice ? voice.lang : "ja-JP";
+      u.lang = voice ? voice.lang : SPEECH_LANG;
       if (voice) u.voice = voice;
       u.rate = SPEECH_RATE;
       u.pitch = SPEECH_PITCH;
@@ -4499,7 +4520,7 @@
     if (!speechOn() || !p || !p.story) return;
     if ($("speakBtn").classList.contains("speaking")) return stopSpeech(); // よんで いる とき に おすと とまる
     const c = speechCall();
-    speakText((c ? `${c}、もんだい だよ。` : "") + p.speech, () => $("speakBtn").classList.remove("speaking"));
+    speakText((c ? t("speech.call", `${c}、もんだい だよ。`, { c }) : "") + p.speech, () => $("speakBtn").classList.remove("speaking"));
     $("speakBtn").classList.add("speaking");
   }
   // とけい：こたえる まえ は もんだい を、こたえた あと は ただしい じこく を よむ
@@ -4510,7 +4531,8 @@
     if (!speechOn() || !p || !p.clock) return;
     if (btn.classList.contains("speaking")) return stopSpeech();
     const c = answered ? "" : speechCall();
-    speakText(answered ? `こたえ は ${timeYomi(p.ah, p.am, clockLevel === 1)} です。` : (c ? `${c}、もんだい だよ。` : "") + p.speech,
+    speakText(answered ? t("speech.clockAns", `こたえ は ${timeYomi(p.ah, p.am, clockLevel === 1)} です。`, { time: `${p.ah}:${String(p.am).padStart(2, "0")}` })
+      : (c ? t("speech.call", `${c}、もんだい だよ。`, { c }) : "") + p.speech,
       () => btn.classList.remove("speaking"));
     btn.classList.add("speaking");
   }
@@ -4532,7 +4554,15 @@
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* ほぞん できなくても つづける */ }
   }
   // こえ の なまえ を みじかく する（「Microsoft Nanami Online (Natural) - Japanese (Japan)」→「Nanami Online (Natural)」）
-  const voiceLabel = (v) => v.name.replace(/^Microsoft\s+/i, "").replace(/\s*[-–]\s*Japanese.*$/i, "");
+  const voiceLabel = (v) => LANG === "en" ? enVoiceLabel(v) : v.name.replace(/^Microsoft\s+/i, "").replace(/\s*[-–]\s*Japanese.*$/i, "");
+  // えいご の こえ は くに を みじかく つける（「Samantha（US）」）。なまえ に くに が ある とき は つけない
+  const EN_REGION_NAME = { US: "US", GB: "UK", AU: "Australia", CA: "Canada", IE: "Ireland", IN: "India", ZA: "South Africa", NZ: "New Zealand", SG: "Singapore" };
+  function enVoiceLabel(v) {
+    // 「Eddy (英語（イギリス）)」「Daniel (Enhanced)」の ような うしろ の（）は、ことば の なまえ の とき だけ けす
+    const n = v.name.replace(/^Microsoft\s+/i, "").replace(/\s*[-–]\s*English.*$/i, "").replace(/\s*\((English|英語).*\)$/i, "");
+    const r = enRegionOf(v);
+    return /\b(US|UK|English)\b/.test(n) || !r ? n : `${n} (${EN_REGION_NAME[r] || r})`;
+  }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---- おと と もじ（こうかおん・よみあげ の オン/オフ、もじ の おおきさ）----
@@ -4574,7 +4604,7 @@
     const c = callName();
     $("setName").innerHTML = c ? esc(c) : `<small style="margin:0">${t("set.noName", "まだ ありません")}</small>`;
     const sel = $("voiceSelect");
-    const voices = jaVoices();
+    const voices = langVoices();
     sel.disabled = $("voiceTry").disabled = !voices.length;
     if (!canSpeak || !voices.length) {
       sel.innerHTML = "<option>—</option>";
@@ -4584,34 +4614,34 @@
         setTimeout(() => { if ($("settings").classList.contains("active")) renderSettings(); }, 500);
       }
       $("voiceNote").textContent = canSpeak
-        ? "日本語の声が見つかりません。端末の設定で日本語の読み上げ音声を追加すると使えるようになります。"
-        : isNativeApp ? "この端末では読み上げが使えません。" : "このブラウザでは読み上げが使えません。";
+        ? t("voice.none", "日本語の声が見つかりません。端末の設定で日本語の読み上げ音声を追加すると使えるようになります。")
+        : isNativeApp ? t("voice.noDevice", "この端末では読み上げが使えません。") : t("voice.noBrowser", "このブラウザでは読み上げが使えません。");
       return;
     }
     // 🌐 は インターネット を つかう こえ（なまえ は よまない）
     const mark = (v) => (voiceScore(v) >= 60 ? " ★" : "") + (v.localService ? "" : " 🌐");
-    sel.innerHTML = `<option value="">おまかせ（${esc(voiceLabel(voices[0]))}${mark(voices[0])}）</option>` +
+    sel.innerHTML = `<option value="">${t("voice.auto", `おまかせ（${esc(voiceLabel(voices[0]))}${mark(voices[0])}）`, { v: esc(voiceLabel(voices[0])) + mark(voices[0]) })}</option>` +
       voices.map((v) => `<option value="${esc(v.voiceURI)}">${esc(voiceLabel(v))}${mark(v)}</option>`).join("");
-    sel.value = voices.some((v) => v.voiceURI === settings.voice) ? settings.voice : "";
+    sel.value = voices.some((v) => v.voiceURI === settings[VOICE_SETTING]) ? settings[VOICE_SETTING] : "";
     renderVoiceNote();
   }
   function renderVoiceNote() {
     const v = pickVoice();
     $("voiceNote").textContent =
-      "★ は自然に聞こえやすい声です。「おまかせ」では、この端末でいちばん自然な声を自動で選びます。" +
-      (isNativeApp ? "" : "🌐 はインターネットを使う声です。名前を外部に送らないため、🌐 の声では名前を読み上げません。") +
-      (callName() && v && !v.localService ? "（いま選んでいる声では名前を読み上げません。名前を呼んでほしいときは 🌐 のない声を選んでください）" : "") +
-      `使える声は${isNativeApp ? "端末" : "端末やブラウザ"}によって違います。iPhone・iPad では「設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 日本語」から、高品質な声をダウンロードできます。`;
+      t("voice.star", "★ は自然に聞こえやすい声です。「おまかせ」では、この端末でいちばん自然な声を自動で選びます。") +
+      (isNativeApp ? "" : t("voice.net", "🌐 はインターネットを使う声です。名前を外部に送らないため、🌐 の声では名前を読み上げません。")) +
+      (callName() && v && !v.localService ? t("voice.netNow", "（いま選んでいる声では名前を読み上げません。名前を呼んでほしいときは 🌐 のない声を選んでください）") : "") +
+      t("voice.more", `使える声は${isNativeApp ? "端末" : "端末やブラウザ"}によって違います。iPhone・iPad では「設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 日本語」から、高品質な声をダウンロードできます。`, { app: isNativeApp ? 1 : 0 });
   }
 
   $("voiceSelect").addEventListener("change", () => {
-    settings.voice = $("voiceSelect").value || undefined;
+    settings[VOICE_SETTING] = $("voiceSelect").value || undefined;
     saveSettings();
     renderVoiceNote();
   });
   $("voiceTry").addEventListener("click", () => {
     const c = speechCall();
-    speakText(`こんにちは${c ? `、${c}` : ""}。いっしょに ぶんしょうだい を といて みよう。りんごが さんこ、えんぴつが いっぽん あります。`);
+    speakText(t("voice.sample", `こんにちは${c ? `、${c}` : ""}。いっしょに ぶんしょうだい を といて みよう。りんごが さんこ、えんぴつが いっぽん あります。`, { c }));
   });
   // こえ の いちらん は あと から とどく ブラウザ が ある（Chrome など）
   if (canSpeak) speechSynthesis.onvoiceschanged = () => { if ($("settings").classList.contains("active")) renderSettings(); };
@@ -4798,7 +4828,8 @@
   $("guideSpeak").addEventListener("click", () => {
     if (guideSpeaking) { stopSpeech(); return; }
     // ① ② は よみかた を なおし、えもじ は よまない
-    speakText(GUIDE[guidePage].say.replace(/[①②]/g, (c) => (c === "①" ? "いち" : "に")).replace(/\p{Extended_Pictographic}/gu, ""), () => {
+    const [one, two] = LANG === "en" ? ["one", "two"] : ["いち", "に"];
+    speakText(GUIDE[guidePage].say.replace(/[①②]/g, (c) => (c === "①" ? one : two)).replace(/\p{Extended_Pictographic}/gu, ""), () => {
       guideSpeaking = false;
       $("guideSpeak").classList.remove("speaking");
     });

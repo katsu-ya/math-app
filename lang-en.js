@@ -142,6 +142,21 @@
     "set.big": "Big",
     "set.back": "Back",
 
+    // ---- よみあげ ----
+    "speech.call": "{c}, here's your problem. ",
+    "speech.clockAns": "The answer is {time}.",
+    "voice.title": "Reading voice",
+    "voice.try": "🔊 Try it",
+    "voice.auto": "Automatic ({v})",
+    "voice.sample": ({ c }) => `Hello${c ? `, ${c}` : ""}! Let's solve a word problem together. There are 3 apples and 1 pencil.`,
+    "voice.none": "No English voice was found. Add an English voice in your device settings to use read aloud.",
+    "voice.noDevice": "Read aloud isn't available on this device.",
+    "voice.noBrowser": "Read aloud isn't available in this browser.",
+    "voice.star": "★ marks voices that sound more natural. “Automatic” picks the most natural voice on this device. ",
+    "voice.net": "🌐 marks voices that use the internet. To keep your child's name private, 🌐 voices don't read the name. ",
+    "voice.netNow": "(The voice you picked won't read the name. To hear the name, pick a voice without 🌐.) ",
+    "voice.more": ({ app }) => `Available voices depend on your ${app ? "device" : "device and browser"}. On iPhone and iPad, you can download higher-quality voices in Settings → Accessibility → Spoken Content → Voices → English.`,
+
     // ---- バッジ ----
     "badges.title": "🏅 Badges",
     "badges.tab1": "Stage 1",
