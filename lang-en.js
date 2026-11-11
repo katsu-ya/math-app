@@ -82,7 +82,7 @@
     "dan.title": "✖️ Which times table?",
     "dan.lead": "Pick one",
     "dan.btn": ({ d }) => `<b>${d}</b>× table`,
-    "dan.all": "<b>🌈</b>All",
+    "dan.all": "<b>🌈</b>All 1–9",
     "dan.order": "What order?",
     "dan.seq": '<span class="mark">🔢</span>In order<small id="seqExample">3×1, 3×2…</small>',
     "dan.rand": '<span class="mark">🔀</span>Mixed up<small>any order</small>',
@@ -156,6 +156,173 @@
     "voice.net": "🌐 marks voices that use the internet. To keep your child's name private, 🌐 voices don't read the name. ",
     "voice.netNow": "(The voice you picked won't read the name. To hear the name, pick a voice without 🌐.) ",
     "voice.more": ({ app }) => `Available voices depend on your ${app ? "device" : "device and browser"}. On iPhone and iPad, you can download higher-quality voices in Settings → Accessibility → Spoken Content → Voices → English.`,
+
+    // ---- ぶんしょうだい（Word Problems）----
+    // cur：おかね の きごう（US・CA・AU は "$"、GB は "£"）。おかね は せいすう だけ
+    // なまえ は いろいろ な ルーツ の なまえ。he・she を つかわず、なまえ で よぶ
+    story: ({ cur }) => {
+      const NAMES = ["Emma", "Liam", "Noah", "Olivia", "Mateo", "Aisha", "Kenji", "Priya", "Leo", "Zoe", "Omar", "Mia", "Sofia", "Ethan", "Amara", "Lucas", "Hana", "Isla"];
+      const pick = (list) => list[Math.floor(Math.random() * list.length)];
+      const two = () => { const a = pick(NAMES); let b = pick(NAMES); while (b === a) b = pick(NAMES); return [a, b]; };
+      // 1 なら たんすう、それ いがい は ふくすう（"1 apple"・"3 apples"）
+      const cnt = (n, x, adj = "") => `${n} ${adj}${n === 1 ? x.one : x.many}`;
+      const money = (n) => `${cur}${n}`;
+      const items = [
+        { one: "apple", many: "apples", emoji: "🍎", food: true },
+        { one: "orange", many: "oranges", emoji: "🍊", food: true },
+        { one: "strawberry", many: "strawberries", emoji: "🍓", food: true },
+        { one: "cookie", many: "cookies", emoji: "🍪", food: true },
+        { one: "balloon", many: "balloons", emoji: "🎈" },
+        { one: "sticker", many: "stickers", emoji: "⭐" },
+        { one: "pencil", many: "pencils", emoji: "✏️" },
+        { one: "crayon", many: "crayons", emoji: "🖍️" },
+        { one: "flower", many: "flowers", emoji: "🌷", flower: true },
+        { one: "book", many: "books", emoji: "📕" },
+      ];
+      const coin = { one: "coin", many: "coins", emoji: "🪙" };
+      // ans：こたえ の かきかた（"12 apples"・"$12"・"4 children"）
+      const kids = (n) => `${n} ${n === 1 ? "child" : "children"}`;
+      const stories = {
+        "+": [
+          { hint: () => "“In all” means you add.",
+            text: (a, b, x) => `There are ${cnt(a, x, "big ")} and ${cnt(b, x, "small ")}. How many ${x.many} are there in all?` },
+          { hint: () => "When you get more, you add.",
+            text: (a, b, x) => { const [n] = two(); return `${n} has ${cnt(a, x)}. A friend gives ${n} ${b} more. How many ${x.many} does ${n} have now?`; } },
+          { hint: () => "When more are put in, you add.",
+            text: (a, b, x) => `A box has ${cnt(a, x)} in it. ${b} more ${b === 1 ? "is" : "are"} put in. How many ${x.many} are in the box now?` },
+          { money: true, hint: () => "To find the total cost, you add.",
+            text: (a, b) => { const [n] = two(); return `${n} buys a book for ${money(a)} and a pen for ${money(b)}. How much is that in all?`; } },
+        ],
+        "-": [
+          { hint: () => "“How many are left” means you subtract.",
+            text: (a, b, x) => { const [n] = two(); return `${n} has ${cnt(a, x)}. ${n} gives ${b} to a friend. How many ${x.many} are left?`; } },
+          { hint: () => "To find the difference, take the smaller number away from the bigger number.",
+            text: (a, b, x) => `There are ${cnt(a, x, "big ")} and ${cnt(b, x, "small ")}. What is the difference?` },
+          { hint: () => "“How many more” means you take the smaller number away from the bigger number.",
+            text: (a, b, x) => { const [n, m] = two(); return `${n} has ${cnt(a, x)}. ${m} has ${cnt(b, x)}. How many more ${x.many} does ${n} have?`; } },
+          { money: true, hint: () => "To find how much is left, you subtract.",
+            text: (a, b) => { const [n] = two(); return `${n} has ${money(a)} and spends ${money(b)} on a toy. How much money is left?`; } },
+        ],
+        "×": [
+          { only: (x) => x.food,
+            hint: (a, b) => `${a} on each plate, ${b} plates: you multiply. ${a} × ${b} or ${b} × ${a}, either order is fine!`,
+            text: (a, b, x) => `There are ${cnt(a, x)} on each plate. How many ${x.many} are on ${b} plates?` },
+          { only: (x) => !x.flower,
+            hint: (a, b) => `${a} in each bag, ${b} bags: you multiply. ${a} × ${b} or ${b} × ${a}, either order is fine!`,
+            text: (a, b, x) => `Each bag has ${cnt(a, x)}. How many ${x.many} are in ${b} bags?` },
+          { hint: (a, b) => `${a} for each friend, ${b} friends: you multiply. ${a} × ${b} or ${b} × ${a}, either order is fine!`,
+            text: (a, b, x) => { const [n] = two(); return `${n} gives ${cnt(a, x)} to each friend. How many ${x.many} does ${n} need for ${b} friends?`; } },
+          { money: true, hint: (a, b) => `${money(a)} each, ${b} of them: you multiply. Either order is fine!`,
+            text: (a, b) => `One sheet of stickers costs ${money(a)}. How much do ${b} sheets cost?` },
+        ],
+        "÷": [
+          { who: "🧒", hint: () => "Sharing equally means you divide.",
+            text: (a, b, x) => `There are ${cnt(a, x)}. ${b} children share them equally. How many ${x.many} does each child get?` },
+          { kids: true, hint: (a, b) => `To find how many groups of ${b} you can make, you divide.`,
+            text: (a, b, x) => `There are ${cnt(a, x)}. Each child gets ${b}. How many children can get ${x.many}?` },
+          { who: "👜", only: (x) => !x.flower, hint: () => "Putting the same number into each bag means you divide.",
+            text: (a, b, x) => `There are ${cnt(a, x)}. They are put equally into ${b} bags. How many ${x.many} go in each bag?` },
+          { money: true, who: "🧒", hint: () => "Sharing money equally means you divide.",
+            text: (a, b) => { const [n] = two(); return `${n} shares ${money(a)} equally among ${b} friends. How much does each friend get?`; } },
+        ],
+      };
+      // こたえ の かきかた
+      const ans = (story, n, x) => story.money ? money(n) : story.kids ? kids(n) : cnt(n, x);
+      return { items, stories, coin, ans, cur };
+    },
+    "story.pick": "① Pick the right one",
+    "story.prompt": "Pick one in ① first",
+    "story.shikiOk": "You picked the right one! Let's check the numbers.",
+    "story.right": "The right one: ",
+    "story.either": ({ b, a }) => ` (or ${b} × ${a})`,
+
+    // ---- とけい ----
+    // region：US・CA は「3 15」、GB・AU は「quarter past 3」の よみかた。ひょうじ は どちらも「3:15」
+    clock: (region) => {
+      const uk = region === "GB" || region === "AU";
+      const pad = (m) => String(m).padStart(2, "0");
+      const next = (h) => (h % 12) + 1;
+      // ひょうじ：「3 o'clock」「half past 3」（⭐ の とき）「3:15」
+      const text = (h, m, han = false) => m === 0 ? `${h} o'clock` : han && m === 30 ? `half past ${h}` : `${h}:${pad(m)}`;
+      // よみあげ
+      const say = (h, m, han = false) => {
+        if (m === 0) return `${h} o'clock`;
+        if (m === 30 && (han || uk)) return `half past ${h}`;
+        if (!uk) return `${h} ${m < 10 ? `oh ${m}` : m}`;
+        if (m === 15) return `quarter past ${h}`;
+        if (m === 45) return `quarter to ${next(h)}`;
+        const unit = (n) => n % 5 === 0 ? "" : n === 1 ? " minute" : " minutes";
+        return m < 30 ? `${m}${unit(m)} past ${h}` : `${60 - m}${unit(60 - m)} to ${next(h)}`;
+      };
+      const mins = (n) => `${n} ${n === 1 ? "minute" : "minutes"}`;
+      // もんだい：[ひょうじ, よみあげ]
+      const question = ({ kind, h, m, d, ah, am, han }) => {
+        if (d) {
+          const span = mins(Math.abs(d));
+          if (kind === "set") {
+            const w = d > 0 ? "later" : "earlier";
+            return [`It's ${text(h, m)} now. Set the hands to ${span} ${w}.`, `It's ${say(h, m)} now. Set the hands to ${span} ${w}.`];
+          }
+          const q = d > 0 ? `What time will it be in ${span}?` : `What time was it ${span} ago?`;
+          return [`The clock shows ${text(h, m)}. ${q}`, `The clock shows ${say(h, m)}. ${q}`];
+        }
+        if (kind === "set") return [`Set the hands to ${text(ah, am, han)}.`, `Set the hands to ${say(ah, am, han)}.`];
+        return ["What time does this clock show?", "What time does this clock show?"];
+      };
+      // まちがえた とき の ヒント
+      const hints = ({ h, m, d, ah, am, ans, level }) => {
+        const out = [];
+        if (d) {
+          out.push(`From ${text(h, m)}, move the long hand ${mins(Math.abs(d))} ${d > 0 ? "forward" : "back"} to get ${ans}.` +
+            (ah !== h ? ` When the long hand passes 12, the hour ${d > 0 ? "goes up" : "goes back"} by 1.` : ""));
+        }
+        out.push(am === 0 ? `The short hand points to ${ah}, so the hour is ${ah}.`
+          : `The short hand is between ${ah} and ${next(ah)}, so the hour is ${ah}.`);
+        if (am === 0) out.push("The long hand points to 12, so it's o'clock.");
+        else if (am % 5 === 0) out.push(`The long hand points to ${am / 5}, so it's ${mins(am)}` + (level === 1 ? " (30 minutes is “half past”)." : "."));
+        else {
+          const base5 = am - (am % 5);
+          out.push(`The long hand is ${am % 5} small ${am % 5 === 1 ? "mark" : "marks"} past ${base5 ? `${base5} (the ${base5 / 5})` : "12"}, so it's ${mins(am)}.`);
+        }
+        return out;
+      };
+      return { text, say, question, hints, minShort: (n) => `${n} min` };
+    },
+    "clock.legendH": "● short hand (hour)",
+    "clock.legendM": "● long hand (minutes)",
+    "clock.hour": "hour",
+    "clock.min": "minutes",
+    "clock.hourBack": "◀ 1 hour",
+    "clock.hourFwd": "1 hour ▶",
+    "clock.mine": "Your answer: ",
+    "clock.ans": "Answer: ",
+
+    // ---- ひっさん（Columns）----
+    places: ["ones", "tens", "hundreds", "thousands"],
+    "hs.memoAria": "{pn} carry box",
+    // まちがえた くらい の ヒント（index.html の hissanHint と おなじ わけかた）。しき は「＋ − × ＝」で かく（おりかえさない ため）
+    hsHint: ({ op, pn, ak, bk, c, want, mine, top, outer, last }) => {
+      const P = pn.charAt(0).toUpperCase() + pn.slice(1);
+      if (op === "+") {
+        if (outer) return `Write the carried 1 in the ${pn} place.`;
+        if (c && mine === (ak + bk) % 10) return `${P}: did you add the carried 1? ${ak} ＋ ${bk} ＋ 1 ＝ ${ak + bk + 1}`;
+        return `${P}: ${ak} ＋ ${bk}${c ? " ＋ 1 (carried)" : ""} ＝ ${ak + bk + c}` +
+          (ak + bk + c >= 10 ? `. Write ${want} and carry the 1 to the next place.` : "");
+      }
+      if (op === "-") {
+        if (top < bk) {
+          if (ak === 0 && c) return `${P}: you can't borrow from 0, so it borrows 10 from the next place too. After lending 1, the 0 becomes 9. 9 − ${bk} ＝ ${want}`;
+          if (mine === Math.abs(top - bk)) return `${P}: you can't take ${bk} away from ${top}. Borrow 10 from the next place: ${top + 10} − ${bk} ＝ ${want}`;
+          return `${P}: borrow 10 from the next place: ${top + 10} − ${bk} ＝ ${want}`;
+        }
+        if (c && mine === ak - bk) return `${P}: this place lent 10 to the place next to it, so ${ak} is now ${top}. ${top} − ${bk} ＝ ${want}`;
+        return `${P}: ${top} − ${bk} ＝ ${want}`;
+      }
+      if (outer) return `Write the carried ${c} in the ${pn} place.`;
+      if (c && mine === (ak * bk) % 10) return `${P}: did you add the carried ${c}? ${ak} × ${bk} ＋ ${c} ＝ ${ak * bk + c}`;
+      return `${P}: ${ak} × ${bk}${c ? ` ＋ ${c} (carried)` : ""} ＝ ${ak * bk + c}` +
+        (ak * bk + c >= 10 && !last ? `. Write ${want} and carry the ${Math.floor((ak * bk + c) / 10)}.` : "");
+    },
 
     // ---- バッジ ----
     "badges.title": "🏅 Badges",

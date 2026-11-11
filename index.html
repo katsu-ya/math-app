@@ -1165,6 +1165,11 @@
   }
   .dan-grid .dan-all { background-color: var(--main); color: var(--on-main); --sh: var(--sh-main); }
   .dan-grid .dan-all b { font-size: 26px; line-height: 1.3; }
+  /* えいご は 10・11・12 の ひょう が ふえる ので 7れつ（2だん の まま） */
+  @media (min-width: 600px) {
+    .dan-grid.dan-grid-en { grid-template-columns: repeat(7, 1fr); gap: 8px; }
+    .dan-grid.dan-grid-en button b { font-size: 30px; }
+  }
   .c-order { background-color: var(--minus); color: var(--on-minus); --sh: var(--sh-minus); }
   .c-order small { display: block; font-size: 16px; }
   .dan-info { text-align: center; font-size: 20px; font-weight: bold; color: var(--main-text); margin-top: 16px; min-height: 1.4em; }
@@ -1692,6 +1697,9 @@
       <button data-dan="7" data-i18n="dan.btn" data-i18n-d="7"><b>7</b>のだん</button>
       <button data-dan="8" data-i18n="dan.btn" data-i18n-d="8"><b>8</b>のだん</button>
       <button data-dan="9" data-i18n="dan.btn" data-i18n-d="9"><b>9</b>のだん</button>
+      <button data-dan="10" data-i18n="dan.btn" data-i18n-d="10" hidden></button>
+      <button data-dan="11" data-i18n="dan.btn" data-i18n-d="11" hidden></button>
+      <button data-dan="12" data-i18n="dan.btn" data-i18n-d="12" hidden></button>
       <button data-dan="all" class="dan-all" data-i18n="dan.all"><b>🌈</b>ぜんぶ</button>
     </div>
 
@@ -1976,7 +1984,7 @@
       <!-- とけい の え -->
       <div class="clock-card" id="clockCard" hidden>
         <div class="clock-face" id="clockFace"></div>
-        <div class="clock-legend"><span class="lg-h">● みじかい はり（じ）</span><span class="lg-m">● ながい はり（ふん）</span></div>
+        <div class="clock-legend"><span class="lg-h" data-i18n="clock.legendH">● みじかい はり（じ）</span><span class="lg-m" data-i18n="clock.legendM">● ながい はり（ふん）</span></div>
       </div>
 
       <div class="card" id="answerCard">
@@ -1992,11 +2000,11 @@
       <div class="clock-q"><p id="clockQ"></p><button class="speak" id="clockSpeak" aria-label="よみあげる" data-i18n-aria="quiz.speak">🔊</button></div>
       <div class="clock-choices" id="clockChoices"></div>
       <div class="clock-input" id="clockInput">
-        <button class="ci-box" data-f="h" id="ciH" aria-label="じ">？</button><span>じ</span>
-        <button class="ci-box" data-f="m" id="ciM" aria-label="ふん">？</button><span>ふん</span>
+        <button class="ci-box" data-f="h" id="ciH" aria-label="じ" data-i18n-aria="clock.hour">？</button><span id="ciHUnit">じ</span>
+        <button class="ci-box" data-f="m" id="ciM" aria-label="ふん" data-i18n-aria="clock.min">？</button><span id="ciMUnit">ふん</span>
       </div>
       <div class="clock-steps" id="clockSteps">
-        <button class="st-h" data-d="-60">◀ 1じかん</button><button class="st-h" data-d="60">1じかん ▶</button>
+        <button class="st-h" data-d="-60" data-i18n="clock.hourBack">◀ 1じかん</button><button class="st-h" data-d="60" data-i18n="clock.hourFwd">1じかん ▶</button>
         <button class="st-m" data-d="-1" id="stMinus"></button><button class="st-m" data-d="1" id="stPlus"></button>
       </div>
       <div class="clock-result" id="clockResult" aria-live="polite" hidden></div>
@@ -2004,7 +2012,7 @@
 
     <!-- ぶんしょうだい の しき を えらぶ -->
     <div class="shiki-box" id="shikiBox" hidden>
-      <p class="shiki-label">① しき を えらぼう</p>
+      <p class="shiki-label" data-i18n="story.pick">① しき を えらぼう</p>
       <div class="shiki" id="shikiChoices"></div>
     </div>
 
@@ -2468,6 +2476,9 @@
     ],
   };
 
+  // えいご の ぶんしょうだい（lang-en.js）。なまえ・もの・おかね（US・CA・AU は $、GB は £）
+  const STORY_EN = LANG === "en" ? EN.story({ cur: REGION === "GB" ? "£" : "$" }) : null;
+
   const PIC_MAX = 30; // これ より おおい ときは え を はぶく
   function storyPicture(story, a, b, x) {
     const e = (n) => x.emoji.repeat(n);
@@ -2497,9 +2508,10 @@
   // base：つかう かず（にがて もんだい の とき に わたす）。なければ ここ で つくる
   function makeStoryProblem(base = pick(makeProblem, storyOk)) {
     const p = base;
-    const stories = STORIES[op];
+    const stories = (STORY_EN ? STORY_EN.stories : STORIES)[op];
     const story = stories[rand(0, stories.length - 1)];
-    const x = pick(() => ITEMS[rand(0, ITEMS.length - 1)], (it) => !story.only || story.only(it));
+    const items = STORY_EN ? STORY_EN.items : ITEMS;
+    const x = pick(() => items[rand(0, items.length - 1)], (it) => !story.only || story.only(it));
     const html = story.text(p.a, p.b, x);
     // しき の えらびかた：たし・ひき・かけ（わりざん の とき は ひき・かけ・わり）
     const ops = op === "÷" ? ["-", "×", "÷"] : ["+", "-", "×"];
@@ -2508,9 +2520,12 @@
       ...p,
       story: true,
       html,
-      speech: toSpeech(html),
-      pic: storyPicture(story, p.a, p.b, x),
+      speech: STORY_EN ? html.replace(/<[^>]+>/g, "") : toSpeech(html),
+      pic: storyPicture(story, p.a, p.b, story.money ? STORY_EN.coin : x),
       unit: story.unit || x.unit,
+      ansText: STORY_EN ? STORY_EN.ans(story, p.ans, x) : "", // えいご の こたえ の かきかた（"12 apples"・"$12"）
+      unitPre: STORY_EN && story.money ? STORY_EN.cur : "",   // えいご の こたえ の らん の まえ と うしろ
+      unitEn: STORY_EN && !story.money ? (story.kids ? "children" : x.many) : "",
       hint: story.hint(p.a, p.b),
       options: ops.map((o) => ({ op: o, text: o === "-" ? `${big} ${SYM[o]} ${small}` : `${p.a} ${SYM[o]} ${p.b}` })),
     };
@@ -2605,9 +2620,15 @@
   const funWord = (m) => [0, 1, 3, 4, 6, 8].includes(m % 10) ? "ぷん" : "ふん";
   const minText = (m) => `${m}${funWord(m)}`;
   const HOUR_YOMI = ["", "いちじ", "にじ", "さんじ", "よじ", "ごじ", "ろくじ", "しちじ", "はちじ", "くじ", "じゅうじ", "じゅういちじ", "じゅうにじ"];
-  // 3じ・3じはん（レベル1）・3じ15ふん
-  const timeText = (h, m, han = false) => m === 0 ? `${h}じ` : han && m === 30 ? `${h}じはん` : `${h}じ${minText(m)}`;
-  const timeYomi = (h, m, han = false) => HOUR_YOMI[h] + (m === 0 ? "" : han && m === 30 ? "はん" : countYomi(m, "ふん"));
+  // えいご の とけい の ことば（lang-en.js）。ひょうじ は「3:15」、よみかた は くに で かわる
+  const CLOCK_EN = LANG === "en" ? EN.clock(REGION) : null;
+  // えいご の「いれる」は「3 : 15」の かたち（「じ」「ふん」の かわり）
+  if (CLOCK_EN) { $("ciHUnit").textContent = ":"; $("ciMUnit").textContent = ""; }
+  // 3じ・3じはん（レベル1）・3じ15ふん（えいご：3 o'clock・half past 3・3:15）
+  const timeText = (h, m, han = false) => CLOCK_EN ? CLOCK_EN.text(h, m, han)
+    : m === 0 ? `${h}じ` : han && m === 30 ? `${h}じはん` : `${h}じ${minText(m)}`;
+  const timeYomi = (h, m, han = false) => CLOCK_EN ? CLOCK_EN.say(h, m, han)
+    : HOUR_YOMI[h] + (m === 0 ? "" : han && m === 30 ? "はん" : countYomi(m, "ふん"));
   // じこく を d ふん ずらす（12じ の つぎ は 1じ）
   function shiftTime(h, m, d) {
     const t = ((((h % 12) * 60 + m + d) % 720) + 720) % 720;
@@ -2661,7 +2682,9 @@
     const ans = timeText(ah, am, han);
     const after = d > 0 ? "ご" : "まえ";
     let q, speech;
-    if (clockLevel === 4) {
+    if (CLOCK_EN) {
+      [q, speech] = CLOCK_EN.question({ kind, h, m, d, ah, am, han });
+    } else if (clockLevel === 4) {
       const span = minText(Math.abs(d)), spanYomi = countYomi(Math.abs(d), "ふん");
       q = kind === "set"
         ? `いま ${timeText(h, m)}。${span}${after} に はり を あわせよう。`
@@ -2717,6 +2740,7 @@
 
   // まちがえた とき の よみかた の ヒント
   function clockHints(p) {
+    if (CLOCK_EN) return CLOCK_EN.hints({ ...p, level: clockLevel });
     const { h, m, d, ah, am } = p;
     const out = [];
     if (d) {
@@ -3934,7 +3958,7 @@
     const p = problems[index];
     if (!p.story) { $("question").textContent = `${p.text} ＝`; return; }
     const o = p.options.find((x) => x.op === pickedOp);
-    $("question").innerHTML = o ? `${o.text} ＝` : '<span class="prompt">① の しき を えらんでね</span>';
+    $("question").innerHTML = o ? `${o.text} ＝` : `<span class="prompt">${t("story.prompt", "① の しき を えらんでね")}</span>`;
     $("shikiChoices").querySelectorAll("button").forEach((b) => b.classList.toggle("selected", b.dataset.op === pickedOp));
   }
 
@@ -3951,7 +3975,9 @@
   function renderInput() {
     const p = problems[index];
     const box = $("answerBox");
-    box.innerHTML = (input === "" ? "？" : input) + (p.story ? `<small>${unitWord(p.unit)}</small>` : "");
+    // えいご は おかね なら まえ に「$」「£」、それ いがい は うしろ に「apples」「children」
+    if (p.story && LANG === "en") box.innerHTML = (p.unitPre ? `<small>${p.unitPre}</small>` : "") + (input === "" ? "？" : input) + (p.unitEn ? `<small>${p.unitEn}</small>` : "");
+    else box.innerHTML = (input === "" ? "？" : input) + (p.story ? `<small>${unitWord(p.unit)}</small>` : "");
     box.classList.toggle("empty", input === "");
     $("checkBtn").disabled = !answered && (input === "" || (p.story && !pickedOp));
   }
@@ -4027,7 +4053,8 @@
       if (!p.correct) return; // まちがい でも もんだいすう の バッジ は しらべる
       g.xp += XP_PER_CORRECT;
       if (!g.ops.includes(op)) g.ops.push(op);
-      if (op === "×" && playLevel()[0] === "1" && !g.kuku.includes(p.text)) g.kuku.push(p.text);
+      // くく（1〜9 の だん）だけ を かぞえる。えいご の 10〜12 の ひょう は いれない
+      if (op === "×" && playLevel()[0] === "1" && p.a <= 9 && p.b <= 9 && !g.kuku.includes(p.text)) g.kuku.push(p.text);
       if (p.story) g.story++;
       if (p.weak) g.fixes++;
     });
@@ -4042,10 +4069,12 @@
       sparkle(r);
     } else if (p.story) {
       // ただしい しき と かんがえかた を みせる
-      const right = `${p.options.find((o) => o.op === op).text} ＝ ${p.ans}${unitWord(p.unit)}`;
-      r.innerHTML = `${MARK_NG}ざんねん…<div class="explain">` +
-        (p.shikiOk ? "しき は あってるよ！ けいさん を たしかめよう。" : `<div class="hint">💡 ${p.hint}</div>`) +
-        `<div>ただしい しき：<b>${right}</b></div></div>`;
+      const right = LANG === "en"
+        ? `${p.options.find((o) => o.op === op).text} = ${p.ansText}` + (op === "×" ? t("story.either", "", { a: p.a, b: p.b }) : "")
+        : `${p.options.find((o) => o.op === op).text} ＝ ${p.ans}${unitWord(p.unit)}`;
+      r.innerHTML = `${MARK_NG}${NG_WORD()}<div class="explain">` +
+        (p.shikiOk ? t("story.shikiOk", "しき は あってるよ！ けいさん を たしかめよう。") : `<div class="hint">💡 ${p.hint}</div>`) +
+        `<div>${t("story.right", "ただしい しき：")}<b>${right}</b></div></div>`;
       r.className = "result ng pop";
       playBubu();
     } else {
@@ -4090,7 +4119,7 @@
   // W：こたえ の マス の かず（うえ の かず の けた ＋ 1。マス の かず で こたえ の けた が わからない ように）
   // ans・memo：ひだり から じゅん の マス。cur：いま いれる こたえ の マス。memoAt：えらんだ メモ の マス（-1 は なし）
   let hs = { W: 0, ans: [], memo: [], cur: 0, memoAt: -1 };
-  const PLACE_KANA = ["いち の くらい", "じゅう の くらい", "ひゃく の くらい", "せん の くらい"];
+  const PLACE_KANA = LANG === "en" ? EN.places : ["いち の くらい", "じゅう の くらい", "ひゃく の くらい", "せん の くらい"];
   const hsCol = (k) => hs.W - 1 - k; // くらい k の マス の ばしょ
 
   function showHissanProblem(p) {
@@ -4112,7 +4141,7 @@
     const ansDigits = String(p.ans).padStart(W, " ");
     let html =
       '<div class="hs-row"><span></span>' + cells((i, k) => `<span class="hs-m">${hsMemoOk(p, k)
-        ? `<button class="hs-memo${hs.memoAt === i ? " cur" : ""}" data-m="${i}" aria-label="${PLACE_KANA[k]} の メモ"${answered ? " disabled" : ""}>${hs.memo[i]}</button>` : ""}</span>`) + "</div>" +
+        ? `<button class="hs-memo${hs.memoAt === i ? " cur" : ""}" data-m="${i}" aria-label="${t("hs.memoAria", `${PLACE_KANA[k]} の メモ`, { pn: PLACE_KANA[k] })}"${answered ? " disabled" : ""}>${hs.memo[i]}</button>` : ""}</span>`) + "</div>" +
       '<div class="hs-row"><span></span>' + cells((i, k) => `<span class="hs-d${p.op === "-" && hs.memo[i] ? " cut" : ""}">${num(p.a, i, k)}</span>`) + "</div>" +
       `<div class="hs-row"><span class="hs-d hs-sign">${p.op === "-" ? "−" : p.op === "+" ? "＋" : "×"}</span>` + cells((i, k) => `<span class="hs-d">${num(p.b, i, k)}</span>`) + "</div>" +
       `<div class="hs-line" style="width:calc(var(--cell) * ${W + 1})"></div>` +
@@ -4172,6 +4201,10 @@
     const ak = digit(p.a, k), bk = p.op === "×" ? p.b : digit(p.b, k), c = cin[k];
     const want = digit(p.ans, k);
     const mine = Number(hs.ans[hsCol(k)]);
+    if (LANG === "en") {
+      return EN.hsHint({ op: p.op, pn, ak, bk, c, want, mine, top: ak - c,
+        outer: k >= keta(p.op === "+" ? Math.max(p.a, p.b) : p.a), last: k >= keta(p.a) - 1 });
+    }
     if (p.op === "+") {
       if (k >= keta(Math.max(p.a, p.b))) return `${pn} に、くりあがった 1 を かこう。`;
       if (c && mine === (ak + bk) % 10) return `${pn}：くりあがった 1 を たした かな？ ${ak} ＋ ${bk} ＋ 1 ＝ ${ak + bk + 1}`;
@@ -4227,7 +4260,7 @@
       playPinpon();
       sparkle(r);
     } else {
-      r.innerHTML = `<div class="hs-ng pop">${MARK_NG}${NG_WORD()} ${ANS_IS()}<b>${p.ans}</b></div>` +
+      r.innerHTML = `<div class="hs-ng pop">${MARK_NG}${NG_WORD()} ${ANS_IS()}${LANG === "en" ? " " : ""}<b>${p.ans}</b></div>` +
         // しき（12 − 7 ＝ 5 など）は とちゅう で おりかえさない
         `<p class="hs-hint">💡 ${hissanHint(p, p.places[0]).replace(/\d+(?: [＋−×] \d+)+ ＝ \d+/g, '<span class="nowrap">$&</span>')}</p>`;
       playBubu();
@@ -4269,8 +4302,9 @@
       clockT = clockLevel === 4 ? toMin(p.h, p.m) : 0;
       if (clockT === toMin(p.ah, p.am)) clockT = 6 * 60;
       setHands(face, clockT);
-      $("stMinus").textContent = `◀ ${minText(clockStep())}`;
-      $("stPlus").textContent = `${minText(clockStep())} ▶`;
+      const step = CLOCK_EN ? CLOCK_EN.minShort(clockStep()) : minText(clockStep());
+      $("stMinus").textContent = `◀ ${step}`;
+      $("stPlus").textContent = `${step} ▶`;
       $("checkBtn").disabled = false;
     } else {
       setHands(face, toMin(p.h, p.m));
@@ -4407,7 +4441,7 @@
     } else {
       r.innerHTML = `<div class="cr-title pop">${MARK_NG}${NG_WORD()}</div><div class="cr-body">` +
         `<div class="cr-clock">${clockSvg(clockLevel <= 2)}</div>` +
-        `<div>${p.kind === "set" ? "" : `<div class="cr-mine">きみ の こたえ：${p.mine}</div>`}<div class="cr-ans">こたえ：<b>${p.ans}</b></div>` +
+        `<div>${p.kind === "set" ? "" : `<div class="cr-mine">${t("clock.mine", "きみ の こたえ：")}${p.mine}</div>`}<div class="cr-ans">${t("clock.ans", "こたえ：")}<b>${p.ans}</b></div>` +
         `<ul class="cr-hints">${clockHints(p).map((x) => `<li>${x}</li>`).join("")}</ul></div></div>`;
       setHands(r.querySelector(".cr-clock"), toMin(p.ah, p.am));
       playBubu();
@@ -4531,7 +4565,7 @@
     if (!speechOn() || !p || !p.clock) return;
     if (btn.classList.contains("speaking")) return stopSpeech();
     const c = answered ? "" : speechCall();
-    speakText(answered ? t("speech.clockAns", `こたえ は ${timeYomi(p.ah, p.am, clockLevel === 1)} です。`, { time: `${p.ah}:${String(p.am).padStart(2, "0")}` })
+    speakText(answered ? t("speech.clockAns", `こたえ は ${timeYomi(p.ah, p.am, clockLevel === 1)} です。`, { time: timeYomi(p.ah, p.am, clockLevel === 1) })
       : (c ? t("speech.call", `${c}、もんだい だよ。`, { c }) : "") + p.speech,
       () => btn.classList.remove("speaking"));
     btn.classList.add("speaking");
@@ -4845,7 +4879,13 @@
 
   // ---- かけざん：なんの だん？（えらんだ だん と だしかた は ブラウザ に ほぞん）----
   // えらべる の は 1つ の だん か ぜんぶ（まえ に いくつ も えらんで いたら さいしょ の 1つ に する）
-  let danPicked = Array.isArray(settings.dans) ? DANS.filter((d) => settings.dans.includes(d)) : [];
+  // えらべる だん。えいご だけ 10・11・12 の ひょう を たす（どの だん も ×1〜×9。「ぜんぶ」と バッジ は 1〜9 の まま）
+  const DAN_CHOICES = LANG === "en" ? [...DANS, 10, 11, 12] : DANS;
+  if (LANG === "en") {
+    document.querySelectorAll('#danChoices [data-dan="10"], #danChoices [data-dan="11"], #danChoices [data-dan="12"]').forEach((b) => { b.hidden = false; });
+    $("danChoices").classList.add("dan-grid-en");
+  }
+  let danPicked = Array.isArray(settings.dans) ? DAN_CHOICES.filter((d) => settings.dans.includes(d)) : [];
   if (danPicked.length > 1 && danPicked.length < DANS.length) danPicked = danPicked.slice(0, 1);
   if (settings.danOrder === "rand") danOrder = "rand";
 
