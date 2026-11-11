@@ -696,6 +696,18 @@
     "legal.fail": ({ title, file }) => `<p>Couldn't load the ${title}.</p><p>The same content is at katsu-ya.github.io/keisan-renshu/${file}.</p>`,
     "legal.sub": "For Parents",
 
+    // ---- さいしょ に ひらいた とき の、おうちのかた むけ の せつめい ----
+    "wl.title": "For Parents",
+    "wl.lead": "Thank you for downloading Tamago Math.<br>It's an app for practicing math with your child, a little each day, in a fun way.",
+    "wl.trial": "<b>Try it free for 30 days.</b><br>You won't be charged automatically when the trial ends.",
+    "wl.price": ({ price, known }) => (known ? `To keep using it after that: <b>${price}</b>.` : "To keep using it after that: <b>a monthly subscription</b> (the price is shown before you pay).") +
+      " Cancel any time (iPhone/iPad Settings → your name → Subscriptions).",
+    "wl.privacy": "No ads. Records and names are saved only on this device.",
+    "wl.taste": "Even before the trial starts, your child can try <b>one round (10 problems)</b>.",
+    "wl.note": "Start the trial from “For Parents” (behind the parent passcode).",
+    "wl.trialBtn": "Set up the trial",
+    "wl.later": "Later",
+
     // ---- おうちのかたへ：ことば ----
     "parent.langNote": "“Auto” shows the app in Japanese when your iPhone or iPad is set to Japanese, and in English otherwise. Changing this takes you back to the start screen.",
     "parent.langAuto": "Auto",

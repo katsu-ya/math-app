@@ -1759,20 +1759,20 @@
   <!-- さいしょ に ひらいた とき の、おうちのかた むけ の せつめい（ストア版 の おためし の まえ に 1かい だけ。かう ボタン は おかない） -->
   <section id="welcome" class="screen">
     <div class="wl-pic" id="welcomePic" aria-hidden="true"></div>
-    <h1>おうちのかたへ</h1>
+    <h1 data-i18n="wl.title">おうちのかたへ</h1>
     <div class="wl-card">
-      <p class="wl-lead">ダウンロードいただき、ありがとうございます。<br>お子さまと一緒に、計算の練習を楽しく続けるアプリです。</p>
+      <p class="wl-lead" data-i18n="wl.lead">ダウンロードいただき、ありがとうございます。<br>お子さまと一緒に、計算の練習を楽しく続けるアプリです。</p>
       <ul class="wl-list">
-        <li><span>🎁</span><div><b>30日間 無料でお試しできます</b>（0円）。<br>お試しが終わっても、自動で課金されることはありません。</div></li>
-        <li><span>🗓️</span><div>続けて使うときは <b>月額300円（税込）</b>。いつでも解約できます（iPhone・iPad の「設定」→ 自分の名前 →「サブスクリプション」）。</div></li>
-        <li><span>🔒</span><div>広告はありません。記録や名前は、この端末の中だけに保存します。</div></li>
-        <li><span>✏️</span><div>お試しを始める前でも、お子さまは<b>1回（10問）</b>だけ練習を体験できます。</div></li>
+        <li><span>🎁</span><div data-i18n="wl.trial"><b>30日間 無料でお試しできます</b>（0円）。<br>お試しが終わっても、自動で課金されることはありません。</div></li>
+        <li><span>🗓️</span><div id="welcomePrice">続けて使うときは <b>月額300円（税込）</b>。いつでも解約できます（iPhone・iPad の「設定」→ 自分の名前 →「サブスクリプション」）。</div></li>
+        <li><span>🔒</span><div data-i18n="wl.privacy">広告はありません。記録や名前は、この端末の中だけに保存します。</div></li>
+        <li><span>✏️</span><div data-i18n="wl.taste">お試しを始める前でも、お子さまは<b>1回（10問）</b>だけ練習を体験できます。</div></li>
       </ul>
-      <p class="wl-note">お試しは「おうちのかたへ」（保護者用の暗証番号の先）から始めます。</p>
+      <p class="wl-note" data-i18n="wl.note">お試しは「おうちのかたへ」（保護者用の暗証番号の先）から始めます。</p>
     </div>
     <div class="wl-btns">
-      <button class="big-btn" id="welcomeTrial">お試しの準備をする</button>
-      <button class="big-btn home-btn" id="welcomeLater">あとで</button>
+      <button class="big-btn" id="welcomeTrial" data-i18n="wl.trialBtn">お試しの準備をする</button>
+      <button class="big-btn home-btn" id="welcomeLater" data-i18n="wl.later">あとで</button>
     </div>
   </section>
 
@@ -3794,7 +3794,7 @@
     if (id === "start") renderGreet();
     if (id === "name") { renderName(); $("nameInput").focus(); }
     if (id === "guide") renderGuide();
-    if (id === "welcome") $("welcomePic").innerHTML = buddySvg(1);
+    if (id === "welcome") { $("welcomePic").innerHTML = buddySvg(1); renderWelcomePrice(); }
     if (id === "privacy") renderPrivacy();
     else if (guideSpeaking) stopSpeech();
     window.scrollTo(0, 0);
@@ -4852,6 +4852,11 @@
     saveAccess({ ...loadAccess(), welcomed: dateKey(new Date()) });
   }
   const needWelcome = () => accessState().state === "before" && !welcomed();
+  // ① の ねだん の ぎょう（にほんご で 日本 の ストア なら いま まで と おなじ「月額300円（税込）」）
+  function renderWelcomePrice() {
+    const price = priceText();
+    $("welcomePrice").innerHTML = t("wl.price", `続けて使うときは <b>${price}</b>。いつでも解約できます（iPhone・iPad の「設定」→ 自分の名前 →「サブスクリプション」）。`, { price, known: !!storeInfo.price });
+  }
   // ① の あと（または ① が いらない とき）の つづき
   function continueFirstRun() {
     firstRunPending = false;
@@ -5584,6 +5589,7 @@
       saveAccess({ ...loadAccess(), store: storeInfo });
       $("tokushohoCard").hidden = !(isNativeApp && showTokushoho());
       if ($("parent").classList.contains("active")) renderPlan();
+      if ($("welcome").classList.contains("active")) renderWelcomePrice();
     } catch (e) { /* わからない とき は まえ の まま */ }
   }
   refreshProducts();
