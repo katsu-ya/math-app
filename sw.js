@@ -9,6 +9,7 @@ const FILES = [
   "./manifest.webmanifest",
   "./lang-en.js",             // えいご の もじ
   "./legal/privacy.html",     // おうちのかたへ の なか で よむ
+  "./legal/en/privacy.html",  // おなじ（えいご）
   "./legal/tokushoho.html",   // おうちのかたへ の なか で よむ（アプリ だけ）
   "./icons/icon.svg",
   "./icons/icon-192.png",

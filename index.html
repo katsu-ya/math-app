@@ -5042,11 +5042,12 @@
   $("parentBack").addEventListener("click", () => { if (firstRunPending) continueFirstRun(); else show("start"); });
 
   // ---- プライバシーポリシー ----
-  // ほんぶん は legal/privacy.html だけ に かく（tools/publish-legal.sh で こうかい する もの と おなじ）。
+  // ほんぶん は legal/privacy.html（えいご は legal/en/privacy.html）だけ に かく（tools/publish-legal.sh で こうかい する もの と おなじ）。
   // そと へ でる ところ を つくらない ため、リンク は もじ だけ に する
   // よむ ぶんしょ：privacy（プライバシーポリシー）か tokushoho（とくてい しょうとりひき ほう に もとづく ひょうき）
   const LEGAL_DOCS = {
-    privacy: { title: t("legal.privacy", "プライバシーポリシー"), file: "privacy.html" },
+    // えいご は legal/en/ の えいご の ほんぶん
+    privacy: { title: t("legal.privacy", "プライバシーポリシー"), file: LANG === "en" ? "en/privacy.html" : "privacy.html" },
     tokushoho: { title: "特定商取引法に基づく表記", head: '<span class="nb">特定商取引法に</span><span class="nb">基づく表記</span>', file: "tokushoho.html" },
   };
   let legalDoc = "privacy";
