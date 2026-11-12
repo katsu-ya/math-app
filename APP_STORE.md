@@ -353,6 +353,15 @@ The app is in Japanese. Text for children is written in hiragana.
 - キャッチコピーや順番は `tools/screenshots/compose.py` の `SLIDES`、撮る画面は `tools/screenshots/capture.js` で変えます。アプリにない機能は書かないでください。
 - 画面の作りを変えると、iPad の切りとる範囲（`compose.py` の `crop_box`）や、自動の操作（`capture.js`）を直す必要があることがあります。撮れた画像を必ず見て確かめてください。
 
+- **英語（1.2 から）**：ことばを書くと、`出力先/ことば/` に作ります。
+  ```
+  ! tools/screenshots/make-screenshots.sh ~/Desktop/keisan-screenshots ja en-US en-GB
+  ```
+  - `en-US` は English (U.S.)・English (Canada)、`en-GB` は English (U.K.)・English (Australia) に入れます（カレンダーの週の始まり〈日曜／月曜〉と、コピーの math／maths がちがう）。
+  - 英語の画面は、開発用の切りかえ（`?lang=` と同じしくみ）で英語にし、子どもの名前は「Sam」にします。キャッチコピーは `compose.py` の `SLIDES_EN`（値段は書かない）。
+  - 文章題の画面でお金の問題（$・£）が出たときは、撮り直します（ほかの国の画像に使えないため）。九九の画面は、英語では「4」を選びます（7列の右はしだと、選んだ印が切れるため）。
+  - ことばごとにアプリを作り直すので、3つの言語で30分ほどかかります。
+
 ### 4-1-b. 手で撮るとき
 
 下の 4-2〜4-4 の手順で撮ります。

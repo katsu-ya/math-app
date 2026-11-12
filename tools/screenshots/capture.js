@@ -32,16 +32,27 @@
         await startCalc("+", "1e");
         for (let i = 0; i < 10; i++) { await answer(true); await wait(700); }
         await wait(1500); await shot("02-levelup"); break;
-      case 3: scrollTo($("startBtn"), 80); await wait(500); await shot("03-calendar"); break;
+      case 3:
+        // iPad は カレンダー の ところ だけ を きりとる。カレンダー が 5ぎょう の つき（にちようび はじまり など）は
+        // した の「せってい・おうちのかたへ」が きりとる はんい に はいって とちゅう で きれる ので、かくす
+        if (innerWidth >= 900) document.querySelector(".start-links").style.visibility = "hidden";
+        scrollTo($("startBtn"), 80); await wait(500); await shot("03-calendar"); break;
       case 4:
         click(sel('#modeChoices [data-mode="story"]')); await wait(200);
         click(sel('#opChoices [data-op="×"]')); await wait(200);
         click(sel('#levelChoices [data-level="1e"]')); await wait(200);
-        click($("startBtn")); await wait(1200); await shot("04-story"); break;
+        click($("startBtn")); await wait(1200);
+        // えいご の おかね の もんだい（$・£）は ほか の くに の がぞう に つかえない ので、でたら やりなおす
+        for (let i = 0; i < 20 && /[$£]/.test($("storyText").textContent); i++) {
+          click($("quitBtn")); await wait(300); click($("dialogOk")); await wait(500);
+          click($("startBtn")); await wait(1200);
+        }
+        await shot("04-story"); break;
       case 5:
         click(sel('#modeChoices [data-mode="calc"]')); await wait(200);
         click(sel('#opChoices [data-op="×"]')); await wait(800);
-        click(sel('#danChoices [data-dan="7"]')); await wait(500); await shot("05-dan"); break;
+        // えいご は 7れつ で 7 が みぎ の はし に くる ので、まんなか の 4 を えらぶ（はし だと おおきく なった ところ が きれる）
+        click(sel(`#danChoices [data-dan="${document.documentElement.lang === "en" ? 4 : 7}"]`)); await wait(500); await shot("05-dan"); break;
       case 6: // とけい（5ふん きざみ・4つ から えらぶ）
         click(sel('#modeChoices [data-mode="clock"]')); await wait(300);
         click(sel('#clockKindChoices [data-kind="choose"]')); await wait(200);

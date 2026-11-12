@@ -1,11 +1,12 @@
 # とった がめん から、キャッチコピー いり の App Store よう の がぞう を つくる。
-# つかいかた：python3 tools/screenshots/compose.py とった がめん の フォルダ でる フォルダ
+# つかいかた：python3 tools/screenshots/compose.py とった がめん の フォルダ でる フォルダ [ことば]（ja・en-US・en-GB。ない とき は ja）
 #   とった がめん の フォルダ には iphone/・ipad/ が あり、その なか に 01-start.png など が ある（make-screenshots.sh が つくる）
 # ひつよう な もの：Google Chrome、Python の Pillow
 import os, subprocess, sys, tempfile
 from PIL import Image
 
 RAW, OUT = sys.argv[1], sys.argv[2]
+LANG = sys.argv[3] if len(sys.argv) > 3 else "ja"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ICON = os.path.join(ROOT, "icons", "icon-512.png")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -24,6 +25,25 @@ SLIDES = [
     ("09", "08-result", "10もんの ふりかえりで<br>まちがいも わかる", "まちがえた もんだいは こたえを ひょうじ"),
     ("10", None, "にがてが わかる<br>学習レポート", "おうちのかた むけ（暗証番号で保護）"),
 ]
+# えいご の キャッチコピー（アメリカ むけ。イギリス むけ は M() で math → maths に する）。
+# ねだん は かかない（くに ごと に ちがう）。せかす ことば・「Free」だけ を めだたせる かきかた は しない
+SLIDES_EN = [
+    ("01", "01-start", "Try it free for 30 days", "Ad-free {math} practice for kids"),
+    ("02", "02-levelup", "Watch your buddy grow!", "Earn XP with every right answer"),
+    ("03", "03-calendar", "Fill the calendar<br>with flowers", "A circle for 10 problems, a flower for 20"),
+    ("04", "04-story", "Word problems and<br>times tables too", "Add, subtract, multiply and divide"),
+    ("05", "05-dan", "Pick a times table", "In order or mixed up, from 1 to 12"),
+    ("06", "06-clock", "Learn to tell the time", "Even move the clock hands yourself"),
+    ("07", "11-hissan", "Column {math},<br>step by step", "With little boxes for carrying"),
+    ("08", "07-correct", "A happy ding for<br>every right answer", "Praise with your child's name"),
+    ("09", "08-result", "Check every answer<br>after 10 problems", "Missed problems show the right answer"),
+    ("10", None, "A learning report<br>for parents", "Find tricky areas (passcode protected)"),
+]
+PILLS = {"ja": ["広告なし", "外部リンクなし", "データは端末の中だけ"], "en": ["No ads", "No outside links", "Data stays on your device"]}
+if LANG != "ja":
+    M = "maths" if LANG == "en-GB" else "math"
+    SLIDES = [(no, name, t.replace("{math}", M), sub.replace("{math}", M)) for no, name, t, sub in SLIDES_EN]
+FONT = '"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif' if LANG == "ja" else '"Arial Rounded MT Bold","Hiragino Maru Gothic ProN",sans-serif'
 REPORT = {"iphone": "10-report-weak", "ipad": "10-report-weak"}
 SIZE = {"iphone": (1206, 2622), "ipad": (2064, 2752)}  # iPhone は App Store Connect の「Dynamic Island 搭載 iPhone（中型）」の おおきさ
 # きりとる はんい（ひだり, うえ, みぎ, した）。iPhone は うえ の とけい の ひょうじ を、
@@ -50,17 +70,17 @@ def html(dev, title, sub, shot, sw, sh_, first):
     k = W / 1320 if dev == "iphone" else W / 1500  # もじ の おおきさ の きじゅん
     pills = ""
     if first:
-        pills = '<div class="pills"><span>広告なし</span><span>外部リンクなし</span><span>データは端末の中だけ</span></div>'
+        pills = '<div class="pills">' + "".join(f"<span>{x}</span>" for x in PILLS["ja" if LANG == "ja" else "en"]) + "</div>"
     icon = f'<img class="icon" src="file://{ICON}">' if first else ""
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;width:{W}px;height:{H}px;overflow:hidden}}
 body{{background:radial-gradient(ellipse at 50% 18%,#fffbe0 0%,#fff0a0 45%,#ffd94a 100%);
-  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;color:#7a3e00;position:relative}}
+  font-family:{FONT};color:#7a3e00;position:relative}}
 .dots{{position:absolute;inset:0;background-image:radial-gradient(circle,#ffffffaa {8*k:.0f}px,transparent {9*k:.0f}px);
   background-size:{180*k:.0f}px {180*k:.0f}px;background-position:{40*k:.0f}px {60*k:.0f}px;opacity:.6}}
 .head{{position:absolute;left:0;right:0;top:{(90 if not first else 60)*k:.0f}px;text-align:center;padding:0 {50*k:.0f}px}}
 .icon{{width:{150*k:.0f}px;height:{150*k:.0f}px;border-radius:{34*k:.0f}px;box-shadow:0 {8*k:.0f}px {20*k:.0f}px #c9900033;margin-bottom:{18*k:.0f}px}}
-h1{{margin:0;font-size:{96*k:.0f}px;line-height:1.25;font-weight:800;letter-spacing:.02em;
+h1{{margin:0;font-size:{(96 if LANG == "ja" else 88)*k:.0f}px;line-height:1.25;font-weight:800;letter-spacing:.02em;
   paint-order:stroke fill;-webkit-text-stroke:{14*k:.0f}px #fff;text-shadow:0 {6*k:.0f}px 0 #ffc94d}}
 p{{margin:{22*k:.0f}px 0 0;font-size:{50*k:.0f}px;font-weight:700;color:#8a5a12}}
 .pills{{margin-top:{26*k:.0f}px;display:flex;gap:{16*k:.0f}px;justify-content:center;flex-wrap:wrap}}
