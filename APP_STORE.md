@@ -553,3 +553,287 @@ The app is in Japanese. Text for children is written in hiragana.
 4. バージョン 1.0 のページ ★：スクリーンショット、説明文・キーワード・サポート URL など（1章）、「App 内課金とサブスクリプション」で①②を選ぶ、App Review に関する情報（2章のメモ・連絡先）、App のプライバシー（3-1）、年齢制限（3-2）、キッズカテゴリ（3-3）、著作権
 5. 「審査用に追加」→「審査へ提出」
 6. ステップ10：公開の日に、Web 版に終了の案内を出す
+
+---
+
+## 7. 1.2（英語版）の App Store の情報（2026-11-13 に下書き）
+
+計画は `CLAUDE.local.md` の「1.2（英語版）の計画」。言語の追加は、App Store Connect の「App 情報」と「バージョン」のページで、右上の言語から「English (U.S.)」「English (U.K.)」「English (Australia)」「English (Canada)」を足します。
+
+| 言語 | 中身 | 使う国 |
+|---|---|---|
+| English (U.S.) | 下の「アメリカ向け」（math） | アメリカ |
+| English (Canada) | 「アメリカ向け」と同じ | カナダ |
+| English (U.K.) | 下の「イギリス向け」（maths・practise） | イギリス |
+| English (Australia) | 「イギリス向け」と同じ | オーストラリア |
+
+### 7-0. 英語の URL
+
+| 用途 | URL |
+|---|---|
+| プライバシーポリシー URL（英語の4つの言語） | https://katsu-ya.github.io/keisan-renshu/en/privacy.html |
+| サポート URL（英語の4つの言語） | https://katsu-ya.github.io/keisan-renshu/en/support.html |
+
+- 公開は `tools/publish-legal.sh`（審査に出す前。公開の日に「Effective」「Last updated」と日本語のプライバシーポリシーの改定日を、その日に直す）。
+
+### 7-1. 名前・サブタイトル
+
+| 項目 | 文字 | 文字数 |
+|---|---|---|
+| アプリ名（4つの言語とも） | **Tamago Math: Times Tables** | 25 |
+| サブタイトル（アメリカ向け） | **Ad-free math practice for kids** | 30 |
+| サブタイトル（イギリス向け） | **No-ads maths practice for kids** | 30 |
+| ホーム画面の名前 | Tamago Math（アプリの中の `en.lproj/InfoPlist.strings`） | — |
+
+- **名前と商標の確認**（2026-11-13 にウェブで調べた）：「Tamago Math」という名前のアプリは見つからなかった。App Store の「Tamago」は卵をたたくゲームなどで、学習アプリではない。アメリカの商標では、「TAMAGO」の入ったものはレストラン（区分43）のものだけが見つかり、ソフトウェア（区分9）のものは見つからなかった。
+- **★申請の前に、各国の公式のデータベースで「TAMAGO」「TAMAGO MATH」を区分9・41で確かめる**：アメリカ（USPTO Trademark Search）、イギリス（UKIPO）、オーストラリア（IP Australia）、カナダ（Canadian Trademarks Database）。バンダイの「TAMAGOTCHI」とは別の言葉だが、似ていると言われないかも見ておく（たまごの絵・名前の出し方を、たまごっちに似せない）。
+- App Store Connect でアプリ名を入れたときに「すでに使われている」と出ないかも確かめる。
+
+### 7-2. プロモーションテキスト（170文字まで）
+
+アメリカ向け（168文字）：
+```
+Try it free for 30 days, no automatic charge. No ads; records stay on your device. Practice math, times tables, word problems, column math and clocks with an egg buddy.
+```
+イギリス向け（170文字）：
+```
+Try it free for 30 days, no automatic charge. No ads; records stay on your device. Practise maths, times tables, word problems, column maths and clocks with an egg buddy.
+```
+
+### 7-3. 説明文（4000文字まで）
+
+- 値段は書かない（国ごとにちがい、App Store の「App 内課金」の欄とアプリの中に出るため。値段を変えても説明文を直さなくてよい）。自動更新の説明は入れる（ガイドライン 3.1.2）。
+- あおる言葉や、ほかのアプリの名前は入れていない。
+
+アメリカ向け（3903文字）：
+```
+A math practice app for elementary school kids.
+Practice addition, subtraction, times tables, division, word problems, column math and telling the time, a little each day, with an egg buddy that grows as your child learns.
+
+■ TRY IT FREE FOR 30 DAYS
+- Start the free trial from the parent area. Every feature is free for 30 days.
+- The trial costs nothing, and you won't be charged automatically when it ends.
+- To keep using the app after that, subscribe monthly. The price for your country is shown in the app and by Apple before you pay.
+- Before starting the trial, your child can try one round (10 problems).
+- You can also subscribe right away without the trial (the trial is for first-time users only).
+- Without a trial or subscription, records (character, badges, calendar and learning report) are never deleted, and you can always view them and make backups.
+
+■ FOR PARENTS: MADE TO BE SAFE
+- No ads.
+- Starting the trial, subscribing and cancelling are only inside the parent area, which opens with a parent passcode. The screens your child uses have no purchase prompts and no links to other websites.
+- Records and names are saved only on your device and are never sent anywhere.
+- No analytics and no tracking.
+- Works without an internet connection.
+
+■ WHAT'S INSIDE
+[Numbers]
+- Choose addition, subtraction, multiplication or division, at 4 levels (1 and 2 digits).
+- Times tables: pick a table (1 to 12) and practice in order or mixed up.
+- Problems your child missed before come back now and then.
+
+[Word problems]
+- Short stories with everyday things (apples, stickers, money and more). Your child picks the right operation, then the answer.
+- Pictures help with counting, and the problem can be read aloud (using voices on your device).
+
+[Column math]
+- Addition and subtraction with 2 and 3 digits, and multiplication (2-digit × 1-digit and 3-digit × 1-digit).
+- Enter the answer in lined-up boxes, starting from the ones, just like on paper.
+- Small boxes for carried and borrowed numbers (optional).
+- If a place is wrong, it's highlighted with a helpful hint.
+
+[Clock]
+- Read the clock and pick from 4 answers, type the time, or move the hands yourself.
+- 4 levels: o'clock and half past, 5 minutes, 1 minute, and minutes later/earlier.
+
+[Keep going, a little each day]
+- Right answers earn XP, and the egg buddy hatches and grows.
+- Lots of badges to collect (with secret badges to discover).
+- The calendar shows a circle for 10 problems in a day and a flower for 20.
+
+[For Parents]
+- Learning report: activity, accuracy by type and by times table, common mistakes, and column places that need practice.
+- Near the end of the trial, a 30-day look back (problems solved, accuracy changes, tricky areas that improved).
+- Backups to move records to a new device.
+- The parent area is protected by a passcode. Face ID / Touch ID can also be used (off by default).
+
+■ FOR KIDS
+- Simple English and big buttons. A large-text option is available.
+- Also available in Japanese (follows your device language, or choose in the parent area).
+
+■ PRICE AND AUTO-RENEWAL
+- 30-Day Free Trial: free (first-time users only, once). No automatic charge when it ends.
+- Monthly subscription: all features, renews automatically every month. The price for your country is shown before you subscribe.
+- Payment is charged to your Apple ID when you confirm the purchase.
+- The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period.
+- Manage or cancel in iPhone/iPad Settings → your name → Subscriptions, or in the app: For Parents → Manage or cancel.
+- Family Sharing is supported.
+
+Terms of Use (Apple's standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://katsu-ya.github.io/keisan-renshu/en/privacy.html
+```
+
+イギリス向け（3907文字。math → maths、practice（動詞）→ practise、elementary school kids → primary school children だけがちがう）：
+```
+A maths practice app for primary school children.
+Practise addition, subtraction, times tables, division, word problems, column maths and telling the time, a little each day, with an egg buddy that grows as your child learns.
+
+■ TRY IT FREE FOR 30 DAYS
+- Start the free trial from the parent area. Every feature is free for 30 days.
+- The trial costs nothing, and you won't be charged automatically when it ends.
+- To keep using the app after that, subscribe monthly. The price for your country is shown in the app and by Apple before you pay.
+- Before starting the trial, your child can try one round (10 problems).
+- You can also subscribe right away without the trial (the trial is for first-time users only).
+- Without a trial or subscription, records (character, badges, calendar and learning report) are never deleted, and you can always view them and make backups.
+
+■ FOR PARENTS: MADE TO BE SAFE
+- No ads.
+- Starting the trial, subscribing and cancelling are only inside the parent area, which opens with a parent passcode. The screens your child uses have no purchase prompts and no links to other websites.
+- Records and names are saved only on your device and are never sent anywhere.
+- No analytics and no tracking.
+- Works without an internet connection.
+
+■ WHAT'S INSIDE
+[Numbers]
+- Choose addition, subtraction, multiplication or division, at 4 levels (1 and 2 digits).
+- Times tables: pick a table (1 to 12) and practise in order or mixed up.
+- Problems your child missed before come back now and then.
+
+[Word problems]
+- Short stories with everyday things (apples, stickers, money and more). Your child picks the right operation, then the answer.
+- Pictures help with counting, and the problem can be read aloud (using voices on your device).
+
+[Column maths]
+- Addition and subtraction with 2 and 3 digits, and multiplication (2-digit × 1-digit and 3-digit × 1-digit).
+- Enter the answer in lined-up boxes, starting from the ones, just like on paper.
+- Small boxes for carried and borrowed numbers (optional).
+- If a place is wrong, it's highlighted with a helpful hint.
+
+[Clock]
+- Read the clock and pick from 4 answers, type the time, or move the hands yourself.
+- 4 levels: o'clock and half past, 5 minutes, 1 minute, and minutes later/earlier.
+
+[Keep going, a little each day]
+- Right answers earn XP, and the egg buddy hatches and grows.
+- Lots of badges to collect (with secret badges to discover).
+- The calendar shows a circle for 10 problems in a day and a flower for 20.
+
+[For Parents]
+- Learning report: activity, accuracy by type and by times table, common mistakes, and column places that need practice.
+- Near the end of the trial, a 30-day look back (problems solved, accuracy changes, tricky areas that improved).
+- Backups to move records to a new device.
+- The parent area is protected by a passcode. Face ID / Touch ID can also be used (off by default).
+
+■ FOR KIDS
+- Simple English and big buttons. A large-text option is available.
+- Also available in Japanese (follows your device language, or choose in the parent area).
+
+■ PRICE AND AUTO-RENEWAL
+- 30-Day Free Trial: free (first-time users only, once). No automatic charge when it ends.
+- Monthly subscription: all features, renews automatically every month. The price for your country is shown before you subscribe.
+- Payment is charged to your Apple ID when you confirm the purchase.
+- The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period.
+- Manage or cancel in iPhone/iPad Settings → your name → Subscriptions, or in the app: For Parents → Manage or cancel.
+- Family Sharing is supported.
+
+Terms of Use (Apple's standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://katsu-ya.github.io/keisan-renshu/en/privacy.html
+```
+
+### 7-4. キーワード（100文字まで）
+
+- アプリ名・サブタイトルの言葉（math・maths・times tables・practice・kids）は入れていない。
+- アメリカ向け（99文字。学年は grade）：`multiplication,addition,subtraction,division,word problems,clock,grade 1,grade 2,grade 3,homeschool`
+- イギリス向け（100文字。学年は year、KS1 は Key Stage 1）：`multiplication,addition,subtraction,division,word problems,clock,year 2,year 3,year 4,homeschool,KS1`
+
+### 7-5. このバージョンの新機能（1.2）
+
+日本語：
+```
+・英語に対応しました（iPhone・iPad の言語が英語のときは英語で表示します）。これまでお使いのご家庭は、日本語のままです。「おうちのかたへ」の「言語 / Language」で切りかえられます
+・そのほか、細かな改善をしました
+```
+英語（4つの言語）：
+```
+- Tamago Math is now available in English! It follows your device language, and you can also change it in For Parents → Language.
+- Word problems with everyday things and money, times tables up to 12, and clocks with o'clock, half past and quarter past.
+- Read aloud with English voices.
+```
+
+### 7-6. App 内課金の英語（下の文は、表示名30文字・説明45文字以内。上限は入力欄で確かめる）
+
+App 内課金とサブスクリプション グループのページで、言語「English (U.S.)」「English (U.K.)」「English (Australia)」「English (Canada)」を足し、同じ文を入れる。
+
+| 項目 | 30日間 無料お試し | 月額 |
+|---|---|---|
+| 表示名 | 30-Day Free Trial | Tamago Math Monthly |
+| 説明 | Free for 30 days. No automatic charge. | All features. Renews every month. |
+| サブスクリプション グループの表示名 | — | Tamago Math |
+
+- `ios/App/Keisan.storekit` にも英語（en_US）の名前を入れてある（30-Day Free Trial / Monthly Plan）。表示名は App Store Connect の方が使われる。
+
+### 7-7. 価格と配信状況
+
+- **配信する国**：「価格および配信状況」で、日本に **アメリカ・イギリス・カナダ・オーストラリア** を足す。EU の国は選ばない（EU の「トレーダーの登録（DSA）」はいらない）。
+- **月額の価格**（サブスクリプションの「価格」→ 国ごとに手で変える）：日本 300円（今のまま）、アメリカ **$1.99**、イギリス **£1.99**、カナダ **CA$2.99**、オーストラリア **A$2.99**。★入れる前に、App Store Connect が自動で出す換算の値段も見て、最終に決める。
+- **0円のお試し**：4つの国でも 0 になっているか確かめる（今は「すべての国と地域」で0円）。
+- **税**：アメリカで売るので、「契約・税・口座」でアメリカの税の書類（W-8BEN）が出してあるか確かめる。4つの国の消費税・売上税は Apple が集めて納める。
+- アプリの中の値段は StoreKit から受け取るので、価格を変えてもアプリを直す必要はない。
+
+### 7-8. 審査メモ（1.2・英語。4000文字まで・3282文字）
+
+```
+Thank you for reviewing this update.
+
+WHAT'S NEW IN 1.2
+- The app is now in English and Japanese. It follows the device language (Japanese -> Japanese, otherwise English).
+  It can also be changed in the parent area ("言語 / Language") or in Settings -> Apps -> Tamago Math -> Language.
+- Families who used the app before keep Japanese.
+- English content: word problems, times tables 1-12, clock (o'clock / half past / quarter past), column math.
+- English privacy policy and support pages.
+
+ABOUT THE APP (unchanged)
+Math practice for elementary school children (Kids category, ages 6-8).
+- No ads, no analytics/tracking, no third-party payment SDKs. No sign-in or demo account needed.
+- No network requests of its own. All data is stored only on the device.
+- Children's screens have no external links and no purchase prompts.
+
+IN-APP PURCHASES (StoreKit 2 only, inside the parent area behind the parental gate)
+- "30-Day Free Trial" (non-consumable, price 0): a time-limited free trial (Guideline 3.1.1), 30 days from the purchase.
+  It never charges and never converts to a subscription. First-time users only (hidden for an Apple ID that has subscribed before).
+- "Monthly" (auto-renewable): all features. The price shown in the app comes from StoreKit (displayPrice).
+- Before the trial starts, one 10-question practice session is available as a taste.
+- Without trial/subscription, practice is locked, but records can still be viewed and backed up.
+  The child's screen only says "Ask your grown-up". Tapping it opens the parental gate; it never shows prices or purchase buttons.
+- "Your plan" shows the period, price, auto-renewal and how to cancel, with links to the privacy policy and the Terms of Use
+  (Apple's standard EULA, after a confirmation). The Japanese commercial disclosure is shown only for the Japan storefront.
+- It also has "Restore purchases" and "Manage or cancel".
+- In the parent area only, the app may call Apple's rating prompt (requestReview) once per version.
+
+HOW TO TEST THE PURCHASES (sandbox, English device)
+1. On first launch, tap "Set up the trial" on the page for parents.
+   Otherwise, tap "For Parents" at the bottom of the start screen.
+2. Pass the parental gate (below). The first card, "Your plan", has:
+   - "Start the 30-day free trial": after confirming, it shows "Free trial: 30 days left".
+   - "Subscribe for ... a month": a smaller button, shown before and during the trial.
+   The trial is tied to the Apple ID; to test again, clear the sandbox purchase history.
+
+PARENTAL GATE
+The first time, five digits are shown with an instruction, for example
+"Type the digits above from largest to smallest" (3 7 1 5 2 -> 75321).
+Other instructions: smallest to largest, reverse order, only the 1st/3rd/5th digits, the last three digits reversed,
+each digit plus one. A wrong answer shows a new question.
+Then choose any 4-digit passcode (not too simple, e.g. 7391) and enter it twice.
+If you forget it, tap "Forgot passcode" and answer a new question.
+On a Japanese device the instructions are in Japanese: 降 = descending, 昇 = ascending, 逆 = reverse,
+奇 = 1st/3rd/5th digits, 末 = last three reversed, 各 = add 1 to each digit.
+
+Face ID is OFF by default (a parent can turn it on). The device passcode is not accepted (children may know it).
+```
+
+### 7-9. そのほか（1.2 で確かめること）
+
+- **年齢制限レーティング・キッズの年齢帯**：内容は変えていないので、今のまま（4+、6〜8歳）。質問が新しくなっていたら答え直す。
+- **App のプライバシー**：「データの収集なし」のまま（言語の設定や、App Store の値段・国は端末の中だけ）。
+- **スクリーンショット**：英語の4つの言語に英語の画像を入れる（ステップ10）。
+- **App 内課金の審査用スクリーンショット**：英語の「Your plan」を撮ったものを足してもよい（必須ではない）。
+- **英語の声**：TestFlight で、英語の iPhone の声が自然か確かめる。
