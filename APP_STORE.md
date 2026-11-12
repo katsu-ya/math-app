@@ -846,3 +846,79 @@ Face ID is OFF by default (a parent can turn it on). The device passcode is not 
 - **スクリーンショット**：英語の4つの言語に英語の画像を入れる（ステップ10）。
 - **App 内課金の審査用スクリーンショット**：英語の「Your plan」を撮ったものを足してもよい（必須ではない）。
 - **英語の声**：TestFlight で、英語の iPhone の声が自然か確かめる。
+
+---
+
+## 8. 1.2（英語版）の申請前のチェックリスト（2026-11-13）
+
+文章は 7章、課金の英語は 7-6、価格と配信地域は 7-7、審査メモは 7-8 にあります。上から順に進めて、終わったら [x] にします。
+
+### 8-1. TestFlight で確かめる（ビルド 1.2 (5)）
+
+- [ ] TestFlight にビルド 1.2 (5) が届いた（App Store Connect の処理が終わるまで 5〜30分）
+- [ ] **日本語の iPhone**：今までどおり日本語。前から使っている記録がそのまま（入れ直さずにアップデートで確かめる）
+- [ ] **英語の iPhone（新しく入れる）**：最初の説明・ガイド・はじめの画面・問題・保護者画面が英語
+- [ ] **英語の読み上げの声**が自然か（せっていの「Reading voice」で選べるか、ガイドの「Read to me」）
+- [ ] 英語の文章題・Times Tables（10〜12）・時計・筆算
+- [ ] 保護者画面の「言語 / Language」で日本語と英語を切りかえられる
+- [ ] **Sandbox（英語の端末）**：「Start the 30-day free trial」→ 0円の確認 → 「Free trial: 30 days left」。「Subscribe for … a month」に App Store の値段が出る。「Restore purchases」「Manage or cancel」
+- [ ] Sandbox のテスターの国を**アメリカ**にしたとき：特定商取引法に基づく表記が出ない／**日本**のとき：出る（App Store Connect の「ユーザとアクセス → Sandbox」でテスターの国を選ぶ）
+- [ ] 英語の「Read the privacy policy」で英語の本文が出る（アプリの中のファイルなので、公開の前でも読める）
+
+### 8-2. 名前と商標（7-1）
+
+- [ ] USPTO・UKIPO・IP Australia・CIPO で「TAMAGO」「TAMAGO MATH」（区分9・41）を検索して、ぶつかるものがない
+- [ ] App Store Connect でアプリ名「Tamago Math: Times Tables」を入れて、「すでに使われている」と出ない
+
+### 8-3. App Store Connect：アプリ・バージョン
+
+- [ ] 「App Store」タブで、新しいバージョン **1.2** を作り、ビルド **1.2 (5)** を選ぶ
+- [ ] 日本語の「このバージョンの新機能」を 7-5 の日本語にする（日本語のほかの文章と画像は、そのままでよい）
+- [ ] 右上の言語から、英語の4つを足す：
+
+| 言語 | 名前・サブタイトル・プロモーション・説明文・キーワード（7-1〜7-4） | 新機能（7-5） | スクリーンショット（iPhone・iPad） |
+|---|---|---|---|
+| English (U.S.) | アメリカ向け | 英語 | `~/Desktop/keisan-screenshots/en-US/iphone`・`ipad` |
+| English (Canada) | アメリカ向け | 英語 | `en-US` と同じ |
+| English (U.K.) | イギリス向け（maths） | 英語 | `~/Desktop/keisan-screenshots/en-GB/iphone`・`ipad` |
+| English (Australia) | イギリス向け（maths） | 英語 | `en-GB` と同じ |
+
+- [ ] 4つの言語とも、「サポート URL」は `https://katsu-ya.github.io/keisan-renshu/en/support.html`
+- [ ] 「App 情報」で、4つの言語の「プライバシーポリシー URL」は `https://katsu-ya.github.io/keisan-renshu/en/privacy.html`（日本語はそのまま）
+- [ ] 画像は iPhone が 1206×2622（10枚）、iPad が 2064×2752（10枚）。ファイル名の番号の順に並べる（`ja/` は 1.1 と同じ内容なので、入れかえなくてよい）
+- [ ] 「App 情報」のカテゴリ（教育・キッズ 6〜8歳）と年齢制限レーティング（4+）は変えない。質問が新しくなっていたら答え直す
+- [ ] 「App のプライバシー」は「データの収集なし」のまま
+
+### 8-4. App 内課金とサブスクリプション（7-6）
+
+- [ ] 「30日間 無料お試し」に英語の4つの言語：表示名 `30-Day Free Trial`、説明 `Free for 30 days. No automatic charge.`
+- [ ] 「月額」に英語の4つの言語：表示名 `Tamago Math Monthly`、説明 `All features. Renews every month.`
+- [ ] サブスクリプション グループに英語の4つの言語：表示名 `Tamago Math`
+- [ ] 新しい課金は作らない（製品 ID は今のまま。審査に一緒に出すものもない）
+
+### 8-5. 価格と配信状況（7-7）
+
+- [ ] 「契約・税・口座」で、アメリカの税の書類（W-8BEN）が「有効」になっている
+- [ ] 月額の価格：日本 300円（そのまま）、アメリカ $1.99、イギリス £1.99、カナダ CA$2.99、オーストラリア A$2.99（自動の換算も見て、最終に決める）
+- [ ] 0円のお試しが、4つの国でも 0（無料）になっている
+- [ ] アプリの「価格および配信状況」で、日本に **アメリカ・イギリス・カナダ・オーストラリア** を足す（EU の国は選ばない）
+
+### 8-6. 審査メモ（7-8）
+
+- [ ] 「App Review に関する情報 → メモ」を、7-8 の英文（1.2）に入れかえる
+- [ ] 連絡先（名前・電話・メール）がそのまま入っている
+
+### 8-7. 申請の日
+
+- [ ] **英語のページを公開する**（私が行う。実行する前に確認する）
+  1. `legal/en/privacy.html` の「Effective」「Last updated」、`legal/en/support.html` の「Last updated」、`legal/privacy.html` の「改定日」を、その日の日付にしてコミット
+  2. `tools/publish-legal.sh` で `katsu-ya.github.io/keisan-renshu/` に公開（日本語のプライバシーポリシーの追記も、ここで一緒に公開される）
+  3. 1〜2分後に、4つの URL（`en/privacy.html`・`en/support.html`・`privacy.html`・`support.html`）が開けることを確かめる
+- [ ] 1.2 の「審査用に追加」→「審査に提出」
+- [ ] 「バージョンのリリース」は「手動でリリース」がおすすめ（審査が通ったあと、自分のタイミングで出せる）
+
+### 8-8. 公開のあと
+
+- [ ] App Store で、4つの国の英語のページと、日本語のページを見て確かめる（名前・画像・値段）
+- [ ] `english` ブランチを `ios-app` にまとめる（Web 版の `main` には入れない）
+- [ ] `CLAUDE.local.md` の「進み具合」に公開の日を書き、iCloud Drive の控え（`math-app-private/CLAUDE.local.md`）も新しくする
