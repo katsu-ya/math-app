@@ -1,10 +1,14 @@
 {
   "appPolicies" : {
     "eula" : "",
-    "policies" : [ ]
+    "policies" : [
+
+    ]
   },
   "identifier" : "6B1C2F0A",
-  "nonRenewingSubscriptions" : [ ],
+  "nonRenewingSubscriptions" : [
+
+  ],
   "products" : [
     {
       "displayPrice" : "0",
@@ -15,6 +19,11 @@
           "description" : "30日間、すべての機能を無料で使えます。終わっても自動で課金されません。",
           "displayName" : "30日間 お試し",
           "locale" : "ja"
+        },
+        {
+          "description" : "Use every feature free for 30 days. You won't be charged automatically when it ends.",
+          "displayName" : "30-Day Free Trial",
+          "locale" : "en_US"
         }
       ],
       "productID" : "jp.katsuya.keisanrenshu.trial30",
@@ -24,31 +33,64 @@
   ],
   "settings" : {
     "_applicationInternalID" : "",
+    "_askToBuyEnabled" : false,
+    "_billingGracePeriodEnabled" : false,
+    "_billingIssuesEnabled" : false,
     "_developerTeamID" : "",
+    "_disableDialogs" : false,
     "_failTransactionsEnabled" : false,
     "_locale" : "ja",
+    "_renewalBillingIssuesEnabled" : false,
     "_storefront" : "JPN",
-    "_storeKitErrors" : [ ]
+    "_storeKitErrors" : [
+
+    ],
+    "_timeRate" : 0
   },
+  "subscriptionBundleGroups" : [
+
+  ],
   "subscriptionGroups" : [
     {
       "id" : "6B1C2F02",
-      "localizations" : [ ],
+      "localizations" : [
+
+      ],
       "name" : "けいさん れんしゅう",
       "subscriptions" : [
         {
-          "adHocOffers" : [ ],
-          "codeOffers" : [ ],
+          "adHocOffers" : [
+
+          ],
+          "billingPlans" : [
+            {
+              "billingPlanType" : "BILLED_UPFRONT",
+              "commitmentDisplayPrice" : "300",
+              "displayPrice" : "300",
+              "internalID" : "535763DD",
+              "isEnabled" : true
+            }
+          ],
+          "codeOffers" : [
+
+          ],
           "displayPrice" : "300",
           "familyShareable" : true,
           "groupNumber" : 1,
           "internalID" : "6B1C2F03",
-          "introductoryOffer" : null,
+          "introductoryOffers" : [
+
+          ],
           "localizations" : [
             {
               "description" : "すべての機能を使えます。1か月ごとに自動で更新されます。",
               "displayName" : "月額プラン",
               "locale" : "ja"
+            },
+            {
+              "description" : "Use every feature. Renews automatically every month.",
+              "displayName" : "Monthly Plan",
+              "locale" : "en_US"
             }
           ],
           "productID" : "jp.katsuya.keisanrenshu.monthly",
@@ -56,13 +98,18 @@
           "referenceName" : "月額プラン",
           "subscriptionGroupID" : "6B1C2F02",
           "type" : "RecurringSubscription",
-          "winbackOffers" : [ ]
+          "winbackOffers" : [
+
+          ]
         }
       ]
     }
   ],
+  "subscriptionSuiteGroups" : [
+
+  ],
   "version" : {
-    "major" : 4,
-    "minor" : 0
+    "major" : 6,
+    "minor" : 3
   }
 }

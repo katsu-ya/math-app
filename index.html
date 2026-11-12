@@ -5804,7 +5804,8 @@
     if (!entries.length) return { error: "broken" };
     const set = entries.find(([k]) => k === SETTINGS_KEY);
     const name = cleanName(set && JSON.parse(set[1]).name);
-    return { entries, saved: d.saved, who: name && name + honorOf(set && JSON.parse(set[1]).honor) };
+    // えいご では よびかた（さん・くん）を つけない
+    return { entries, saved: d.saved, who: name && (LANG === "en" ? name : name + honorOf(set && JSON.parse(set[1]).honor)) };
   }
 
   const jpDate = (v) => { const d = new Date(v); return LANG === "en" ? EN.date(d, REGION, true) : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; };
@@ -5915,7 +5916,7 @@
     }
     const about = [b.who && t("bk.whose", `${b.who}の記録`, { who: b.who }), b.saved && !isNaN(new Date(b.saved)) && t("bk.savedOn", `${jpDate(b.saved)}に保存`, { d: jpDate(b.saved) })]
       .filter(Boolean).join(t("rp.sep", "・"));
-    if (!(await askDialog(t("bk.overwrite", "いまの きろくは うわがきされます。よろしいですか？"), { sub: about ? `（${about}）` : "", ok: t("bk.load", "よみこむ"), cancel: t("bk.stop", "やめる") }))) return;
+    if (!(await askDialog(t("bk.overwrite", "いまの きろくは うわがきされます。よろしいですか？"), { sub: about ? (LANG === "en" ? `(${about})` : `（${about}）`) : "", ok: t("bk.load", "よみこむ"), cancel: t("bk.stop", "やめる") }))) return;
     // しらべおわった ファイル だけ を かきこむ。かきこめなかったら もと に もどす
     const before = Object.keys(localStorage).filter((k) => k.startsWith(STORE_PREFIX) && !DEVICE_KEYS.includes(k)).map((k) => [k, localStorage.getItem(k)]);
     try {

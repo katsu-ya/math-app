@@ -11,10 +11,6 @@
   const MON = MONTHS.map((m) => m.slice(0, 3));
 
   window.KEISAN_EN = {
-    // ---- つき の なまえ（ほか の ところ でも つかう）----
-    months: MONTHS,
-    monthsShort: MON,
-
     // ---- はじめ の がめん ----
     "start.title": "🧮 Tamago Math",
     "start.ask": "🏠 Ask your grown-up",
@@ -88,7 +84,7 @@
     "dan.rand": '<span class="mark">🔀</span>Mixed up<small>any order</small>',
     "dan.seqEx": ({ d }) => `${d}×1, ${d}×2…`,
     "dan.pick": "Pick a times table",
-    "dan.info": ({ list, all, n }) => `${all ? "All tables" : list.map((d) => `${d}× table`).join(", ")} (${n} problems)`,
+    "dan.info": ({ list, all, n }) => `${all ? "All 1–9 tables" : list.map((d) => `${d}× table`).join(", ")} (${n} problems)`,
     "dan.start": "Start!",
     "dan.back": "Back",
     "dan.foot": "For 2-digit multiplying, tap “Back” and pick how hard.",
@@ -414,8 +410,8 @@
     "quiz.answerIs": "The answer is",
     "quiz.next": "Next question ▶",
     "quiz.result": "See results ▶",
-    "quiz.autoNext": "Here comes the next one…",
-    "quiz.autoResult": "Getting your results…",
+    "quiz.autoNext": "Next one…",
+    "quiz.autoResult": "Your results…",
     "quiz.quitAsk": "Stop here?",
     "quiz.quitSub": "The problems you've done so far are saved",
     "quiz.quitOk": "Stop",
