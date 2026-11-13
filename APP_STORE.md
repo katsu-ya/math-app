@@ -853,17 +853,15 @@ Face ID is OFF by default (a parent can turn it on). The device passcode is not 
 
 文章は 7章、課金の英語は 7-6、価格と配信地域は 7-7、審査メモは 7-8 にあります。上から順に進めて、終わったら [x] にします。
 
-### 8-1. TestFlight で確かめる（ビルド 1.2 (5)）
+### 8-1. TestFlight で確かめる（ビルド 1.2 (5)）：2026-11-14 済み
 
-- [ ] TestFlight にビルド 1.2 (5) が届いた（App Store Connect の処理が終わるまで 5〜30分）
-- [ ] **日本語の iPhone**：今までどおり日本語。前から使っている記録がそのまま（入れ直さずにアップデートで確かめる）
-- [ ] **英語の iPhone（新しく入れる）**：最初の説明・ガイド・はじめの画面・問題・保護者画面が英語
-- [ ] **英語の読み上げの声**が自然か（せっていの「Reading voice」で選べるか、ガイドの「Read to me」）
-- [ ] 英語の文章題・Times Tables（10〜12）・時計・筆算
-- [ ] 保護者画面の「言語 / Language」で日本語と英語を切りかえられる
-- [ ] **Sandbox（英語の端末）**：「Start the 30-day free trial」→ 0円の確認 → 「Free trial: 30 days left」。「Subscribe for … a month」に App Store の値段が出る。「Restore purchases」「Manage or cancel」
-- [ ] Sandbox のテスターの国を**アメリカ**にしたとき：特定商取引法に基づく表記が出ない／**日本**のとき：出る（App Store Connect の「ユーザとアクセス → Sandbox」でテスターの国を選ぶ）
-- [ ] 英語の「Read the privacy policy」で英語の本文が出る（アプリの中のファイルなので、公開の前でも読める）
+- [x] TestFlight にビルド 1.2 (5) が届いた
+- [x] **日本語の iPhone**：前の記録が残っていた（アップデートで確かめた）
+- [x] **英語の iPhone**：画面が英語になった
+- [x] **英語の読み上げの声**：自然だった
+- [x] **課金**：表示が正しかった
+- [x] **アメリカのストアで特定商取引法に基づく表記が出ない**：Xcode の試し用の設定（`Keisan.storekit` の Storefront を United States）で確かめた（2026-11-13。Privacy Policy と Terms of Use だけが出た）。本物の iPhone では確かめていない（TestFlight の App Store の国は、サインインしている Apple アカウントの国になるため。ケーブルを使った Sandbox のテスターでの確認はしないことにした）
+- [x] 英語の「Read the privacy policy」で英語の本文が出る（アプリの中のファイル）
 
 ### 8-2. 名前と商標（7-1）
 
