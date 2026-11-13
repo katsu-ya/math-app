@@ -866,6 +866,8 @@ Face ID is OFF by default (a parent can turn it on). The device passcode is not 
 ### 8-2. 名前と商標（7-1）
 
 - [ ] USPTO・UKIPO・IP Australia・CIPO で「TAMAGO」「TAMAGO MATH」（区分9・41）を検索して、ぶつかるものがない
+  - 検索するところ：アメリカ https://tmsearch.uspto.gov/ ・イギリス https://trademarks.ipo.gov.uk/ipo-tmtext ・オーストラリア https://search.ipaustralia.gov.au/trademarks/search/quick ・カナダ https://ised-isde.canada.ca/cipo/trademark-search/srch
+  - 2026-11-14 にウェブで調べた結果：「TAMAGO」だけの区分9・41の登録は見つからなかった。「TAMAGO」を含むものは、アメリカの食べ物（TAMAGO JAPAN EGG・TAMAGO PAN など）だけ。**バンダイの「TAMAGOTCHI」**はイギリスで区分28・41（データベースによっては9も）に登録があり、ほかの3つの国にもあると思われる。言葉は別だが、似ているかどうかは法律の判断なので、心配なら申請の前に弁理士に相談する。アプリでは、たまごっちを思わせる見せ方（機械の形・「育てるペット」を強く打ち出すなど）をしない
 - [ ] App Store Connect でアプリ名「Tamago Math: Times Tables」を入れて、「すでに使われている」と出ない
 
 ### 8-3. App Store Connect：アプリ・バージョン
