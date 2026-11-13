@@ -764,7 +764,7 @@ Privacy Policy: https://katsu-ya.github.io/keisan-renshu/en/privacy.html
 英語（4つの言語）：
 ```
 - Tamago Math is now available in English! It follows your device language, and you can also change it in For Parents → Language.
-- Word problems with everyday things and money, times tables up to 12, and clocks with o'clock, half past and quarter past.
+- Word problems with everyday things and money, times tables from 1 to 12, and clocks with o'clock, half past and quarter past.
 - Read aloud with English voices.
 ```
 
