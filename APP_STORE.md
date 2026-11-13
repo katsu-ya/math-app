@@ -910,7 +910,7 @@ Face ID is OFF by default (a parent can turn it on). The device passcode is not 
 
 ### 8-7. 申請の日
 
-- [ ] **英語のページを公開する**（私が行う。実行する前に確認する）
+- [x] **英語のページを公開する**：2026-11-14 に公開した（4つの URL が開け、中身が legal/ と同じことを確かめた。GitHub Pages の公開の作業が GitHub 側の一時的なエラーで1回失敗したので、もう一度動かした）
   1. `legal/en/privacy.html` の「Effective」「Last updated」、`legal/en/support.html` の「Last updated」、`legal/privacy.html` の「改定日」を、その日の日付にしてコミット
   2. `tools/publish-legal.sh` で `katsu-ya.github.io/keisan-renshu/` に公開（日本語のプライバシーポリシーの追記も、ここで一緒に公開される）
   3. 1〜2分後に、4つの URL（`en/privacy.html`・`en/support.html`・`privacy.html`・`support.html`）が開けることを確かめる
