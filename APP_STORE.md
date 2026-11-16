@@ -920,5 +920,5 @@ Face ID is OFF by default (a parent can turn it on). The device passcode is not 
 ### 8-8. 公開のあと
 
 - [ ] App Store で、4つの国の英語のページと、日本語のページを見て確かめる（名前・画像・値段）
-- [ ] `english` ブランチを `ios-app` にまとめる（Web 版の `main` には入れない）
-- [ ] `CLAUDE.local.md` の「進み具合」に公開の日を書き、iCloud Drive の控え（`math-app-private/CLAUDE.local.md`）も新しくする
+- [x] `english` ブランチを `ios-app` にまとめた（2026-11-17。早送りでまとめた。Web 版の `main` には入れていない）
+- [x] `CLAUDE.local.md` の「進み具合」に公開の日を書き、iCloud Drive の控え（`math-app-private/CLAUDE.local.md`）も新しくした（2026-11-17）
