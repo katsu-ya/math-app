@@ -383,6 +383,12 @@
 
   /* おうちのかたへ（ほごしゃ むけ の がくしゅう レポート） */
   .start-links { align-self: center; display: flex; gap: 8px; margin-top: 20px; }
+  /* Web版 の おわり の おしらせ */
+  .start-links { flex-wrap: wrap; justify-content: center; }
+  .end-note { flex-basis: 100%; text-align: center; font-size: 14px; color: #8a5a12; margin: 4px 0 0; }
+  .end-card ol { margin: 4px 0 8px; padding-left: 1.4em; }
+  .end-card h4 { margin: 10px 0 4px; }
+  .end-url span { user-select: all; -webkit-user-select: all; word-break: break-all; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
   .parent-link {
     background: none;
     color: #666;
@@ -1076,6 +1082,7 @@
     .calendar { margin-top: 8px; padding: 10px 12px 8px; --cell: 30px; }
 
     .start-links { margin-top: 2px; }
+    .end-note { flex-basis: auto; margin: 0 0 0 12px; font-size: 13px; }
 
     /* はじめ がめん：けいさん / ぶんしょうだい の きりかえ は ① の よこ に おく */
     .mode-row { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; }
@@ -1348,6 +1355,9 @@
     <div class="start-links">
       <button class="parent-link" id="settingsBtn">⚙️ せってい</button>
       <button class="parent-link" id="parentBtn">おうちのかたへ</button>
+      <!-- Web版 の おわり の おしらせ（もじ だけ。リンク には しない。くわしく は おうちのかたへ に かく）。
+           パソコン では リンク と おなじ ぎょう に ならべて、たかさ を ふやさない -->
+      <p class="end-note">📢 おうちのかたへ：この Web版は <b>12月18日</b> で おわります（くわしくは「おうちのかたへ」に あります）</p>
     </div>
   </section>
 
@@ -1508,6 +1518,20 @@
   <!-- おうちのかたへ（がくしゅう レポート） -->
   <section id="parent" class="screen">
     <h1>おうちのかたへ<small>学習レポート</small></h1>
+
+    <!-- Web版 の おわり の おしらせ。App Store の アドレス は もじ だけ（リンク に しない。ながおし で コピー できる） -->
+    <div class="rp-card st-card end-card">
+      <h3>Web版の終了のお知らせ</h3>
+      <p class="st-due">この Web版は <b>2026年12月18日（金）</b>で終了します。これまでご利用いただき、ありがとうございました。</p>
+      <p><b>iPhone・iPad の方</b>は、App Store のアプリ「<b>たまごと けいさん れんしゅう</b>」をご利用ください（30日間 無料でお試しでき、そのあとは月額300円（税込）です）。App Store で「たまごと けいさん れんしゅう」と検索すると見つかります。</p>
+      <p class="end-url">App Store のアドレス：<span>https://apps.apple.com/jp/app/id6828301989</span></p>
+      <h4>記録の移し方</h4>
+      <ol>
+        <li>この画面の下の「記録の保存」で「💾 きろくを ほぞん」を押し、ファイルを保存します（iPhone・iPad は「"ファイル"に保存」→ iCloud Drive がおすすめです）。</li>
+        <li>アプリ版を入れ、「おうちのかたへ」→「📂 きろくを よみこむ」で、そのファイルを選びます。名前・キャラクター・バッジ・カレンダー・学習レポートが、そのまま続きから使えます。</li>
+      </ol>
+      <p class="st-note">終了の日までは、これまでどおり Web版を使えます。終了の日のあとは、このページは開けなくなります。記録のファイルは、終了の日より前に保存してください。</p>
+    </div>
 
     <div class="rp-card">
       <h3>取り組み</h3>
