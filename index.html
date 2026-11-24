@@ -514,7 +514,6 @@
   .pin-task { margin: 0 0 2px; font-size: 18px; font-weight: bold; line-height: 1.5; }
   .pin-task[hidden] { display: none; }
   .pin-task span { display: inline-block; }
-  .bio-state { font-weight: bold; }
   /* ごりよう の プラン */
   .plan-card { border: 3px solid #ffe08a; }
   .plan-card .plan-state { font-size: 20px; font-weight: bold; color: var(--main-text); margin: 0 0 6px; }
@@ -1909,13 +1908,6 @@
         <div class="st-result" id="stResult" hidden></div>
         <p class="st-note" id="stBackupNote"></p>
       </div>
-    </div>
-
-    <div class="rp-card st-card" id="bioCard" hidden>
-      <h3 data-i18n="parent.bioTitle"><span class="bio-name">Face ID</span>で開く</h3>
-      <p data-i18n="parent.bioText">オンにすると、「おうちのかたへ」を暗証番号のかわりに<span class="bio-name">Face ID</span>で開けます。お子さまの顔や指紋もこの端末に登録されているときは、オフのままにしてください（お子さまが開けてしまいます）。</p>
-      <p class="bio-state" id="bioState"></p>
-      <button id="bioToggle"></button>
     </div>
 
     <div class="rp-card st-card">
@@ -3788,7 +3780,7 @@
     if (id === "finish" || id === "dan") renderAccessGate();
     if (id === "dan") renderDan();
     if (id === "badges") renderBadges();
-    if (id === "parent") { renderPlan(); renderReview(); renderReport(); renderStorage(); renderBackup(); renderBio(); renderLang(); $("tokushohoCard").hidden = !(isNativeApp && showTokushoho()); }
+    if (id === "parent") { renderPlan(); renderReview(); renderReport(); renderStorage(); renderBackup(); renderLang(); $("tokushohoCard").hidden = !(isNativeApp && showTokushoho()); }
     if (id === "settings") renderSettings();
     if (id === "pin") renderPin();
     if (id === "start") renderGreet();
@@ -5957,8 +5949,6 @@
   // guide は こども も みる が、おうちのかたへ から みなおした とき に レポート へ もどれる ように いれて おく
   //（はじめて ひらいた とき は もともと かぎ が かかって いる）
   const PARENT_SCREENS = ["parent", "name", "pin", "guide", "privacy"];
-  // ストア版 で Face ID / Touch ID を つかう とき は、ここ に「true を かえす と ひらく」関数 を たす
-  const extraUnlocks = [];
   let parentUnlocked = false;
   let pinMode = "enter"; // enter: いれる  new1 / new2: きめる  forgot / setup: おとな か どうか の かくにん
   // おとな か どうか を たしかめる とき（わすれた とき と、はじめて きめる とき）
@@ -6022,9 +6012,6 @@
 
   async function parentGate(next, backTo) {
     if (parentUnlocked) { next(); return; }
-    for (const f of extraUnlocks) {
-      try { if (await f()) { parentUnlocked = true; next(); return; } } catch (e) { /* つかえなければ ばんごう で */ }
-    }
     pinNext = next;
     pinBackTo = backTo;
     // はじめて の とき も、こども が かって に きめない ように、さき に おとな か どうか を たしかめる
@@ -6072,8 +6059,10 @@
     else saveLock({ ...lock, fails });
     return fails >= PIN_TRIES ? 0 : PIN_TRIES - fails;
   }
-  // まちがい の かず を けして、ほか（ばんごう・Face ID の せってい）は のこす
+  // まちがい の かず を けして、ほか（ばんごう）は のこす
   const calmLock = ({ fails, until, ...rest }) => rest;
+  // 1.2 まで の Face ID の せってい（bio）は もう つかわない ので けす
+  if ("bio" in loadLock()) { const { bio, ...rest } = loadLock(); saveLock(rest); }
 
   async function pinDone() {
     const lock = loadLock();
@@ -6141,56 +6130,6 @@
   });
   $("pinForgot").addEventListener("click", () => openPin("forgot", ""));
   $("pinBack").addEventListener("click", () => { pinNext = null; show(pinBackTo); });
-
-  // ---- Face ID / Touch ID（ストア版）----
-  // @aparajita/capacitor-biometric-auth を いれる と つかえる。たんまつ に こども の かお や ゆび も
-  // とうろく されて いる こと が ある ので、おうちのかた が オン に した とき だけ つかう。
-  // オン・オフ は この たんまつ だけ の もの なので LOCK_KEY に いれる（バックアップ には はいらない）
-  const BIO_NAMES = { 1: "Touch ID", 2: "Face ID", 3: "指紋認証", 4: "顔認証", 5: "虹彩認証" };
-  let bioName = ""; // つかえない とき は ""
-  function bioPlugin() {
-    const cap = window.Capacitor;
-    if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return null;
-    const p = cap.Plugins || {};
-    return p.BiometricAuthNative || p.BiometricAuth || null;
-  }
-  async function checkBio() {
-    const p = bioPlugin();
-    if (!p) return;
-    try {
-      const r = await p.checkBiometry();
-      // えいご は Touch ID・Face ID の なまえ だけ（3〜5 は Android の なまえ）
-      bioName = r && r.isAvailable ? (LANG === "en" ? ({ 1: "Touch ID", 2: "Face ID" })[r.biometryType] || t("bio.generic", "") : BIO_NAMES[r.biometryType] || "生体認証") : "";
-    } catch (e) { bioName = ""; }
-  }
-  async function bioAuth(reason) {
-    try {
-      // たんまつ の パスコード は こども が しって いる こと も ある ので つかわない。
-      // iosFallbackTitle を "" に して「パスワードを入力」の ボタン も だささない（だめ なら アプリ の 暗証番号 へ）
-      // ネイティブ の なまえ は internalAuthenticate（authenticate() は JS の ぶひん を いれた とき だけ ある）
-      const p = bioPlugin();
-      const auth = (p.authenticate || p.internalAuthenticate).bind(p);
-      await auth({ reason, cancelTitle: t("bio.usePin", "暗証番号を使う"), iosFallbackTitle: "", allowDeviceCredential: false });
-      return true;
-    } catch (e) { return false; }
-  }
-  extraUnlocks.push(async () => !!bioName && !!loadLock().bio && !!loadLock().hash && bioAuth(t("bio.open", "「おうちのかたへ」を開きます")));
-
-  function renderBio(note = "") {
-    $("bioCard").hidden = !bioName;
-    if (!bioName) return;
-    const on = !!loadLock().bio;
-    document.querySelectorAll(".bio-name").forEach((e) => { e.textContent = bioName; });
-    $("bioState").textContent = note || (on ? t("bio.on", `今はオン：${bioName}で開けます（だめなときは暗証番号）`, { b: bioName }) : t("bio.off", "今はオフ：暗証番号で開きます"));
-    $("bioToggle").textContent = on ? t("bio.stop", `${bioName}を使わない`, { b: bioName }) : t("bio.start", `${bioName}を使う`, { b: bioName });
-  }
-  $("bioToggle").addEventListener("click", async () => {
-    if (loadLock().bio) { saveLock({ ...loadLock(), bio: undefined }); renderBio(); return; }
-    // オン に する まえ に、いま ここ に いる おうちのかた で とおる か ためす
-    if (await bioAuth(t("bio.enable", `${bioName}で「おうちのかたへ」を開けるようにします`, { b: bioName }))) { saveLock({ ...loadLock(), bio: true }); renderBio(); }
-    else renderBio(t("bio.failed", `${bioName}で確認できなかったので、オフのままです`, { b: bioName }));
-  });
-  checkBio();
 
   // オフライン でも つかえる ように する。あたらしい バージョン が とどいたら おしらせ を だす
   // アプリ では ファイル が アプリ の なか に ある ので いらない（アップデート は ストア から とどく）

@@ -453,8 +453,6 @@
     "parent.backupText": "Saves everything (name, character, XP, badges, calendar, learning report and settings) into one file. Use it when you change devices<span id=\"stBackupWeb\"> or add the app to your Home Screen</span>.",
     "parent.backupBtn": "💾 Save records",
     "parent.restoreBtn": "📂 Load records",
-    "parent.bioTitle": "Open with <span class=\"bio-name\">Face ID</span>",
-    "parent.bioText": "When this is on, you can open “For Parents” with <span class=\"bio-name\">Face ID</span> instead of the passcode. If your child's face or fingerprint is also registered on this device, leave it off (your child could open it).",
     "parent.guideTitle": "Getting-started guide",
     "parent.guideText": "The character's how-to guide that appears the first time the app opens. You can watch it again with your child.",
     "parent.guideBtn": "▶ Watch the guide",
@@ -674,17 +672,6 @@
     "pin.mismatch": "⚠ The two entries didn't match. Please start again.",
     "pin.wrong": ({ n }) => `⚠ Wrong passcode (after ${n} more ${n === 1 ? "mistake" : "mistakes"}, you'll need to wait 1 minute).`,
     "pin.locked": ({ n, s }) => `${n} wrong tries. Please wait ${s} seconds, then try again.`,
-
-    // ---- Face ID・Touch ID ----
-    "bio.generic": "biometrics",
-    "bio.usePin": "Use passcode",
-    "bio.open": "Open “For Parents”",
-    "bio.on": ({ b }) => `On: you can open it with ${b} (or the passcode if that fails)`,
-    "bio.off": "Off: opens with the passcode",
-    "bio.stop": ({ b }) => `Stop using ${b}`,
-    "bio.start": ({ b }) => `Use ${b}`,
-    "bio.enable": ({ b }) => `Allow ${b} to open “For Parents”`,
-    "bio.failed": ({ b }) => `${b} couldn't confirm it, so it's still off`,
 
     // ---- プライバシーポリシー の がめん ----
     "legal.privacy": "Privacy Policy",

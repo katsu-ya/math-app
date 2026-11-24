@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- プライバシー マニフェスト：データ は あつめない・トラッキング しない。
-     りゆう が いる API：UserDefaults（Preferences と Face ID の ぶひん）、ファイル の ひづけ（Filesystem の ぶひん） -->
+     りゆう が いる API：UserDefaults（Preferences の ぶひん）、ファイル の ひづけ（Filesystem の ぶひん） -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>

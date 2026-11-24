@@ -1,3 +1,2 @@
-/* えいご の とき の ホーム がめん の なまえ と、Face ID の せつめい */
+/* えいご の とき の ホーム がめん の なまえ */
 "CFBundleDisplayName" = "Tamago Math";
-"NSFaceIDUsageDescription" = "Face ID is used to confirm a parent when opening “For Parents”.";
