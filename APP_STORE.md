@@ -6,7 +6,8 @@ Bundle ID：`jp.katsuya.keisanrenshu`
 
 > App Store Connect の項目名や質問は変わることがあります。入力するときは、画面の説明と最新の「App Review ガイドライン」（1.3 キッズカテゴリ、5.1.4 子ども）を確かめてください。
 > 「★要決定」は、あなたが決める項目です。
-> 料金を書く文章（説明文・プロモーションテキスト・スクリーンショット）は、App Store Connect に登録する価格（月額300円）と食いちがわないようにしてください。価格を変えたら、ここと `index.html` の `PRICE_TEXT`、`legal/support.html`、`legal/tokushoho.html` も直します。
+> **スクリーンショットには、値段にふれる言葉（無料・お試し・円・Free・trial など）を入れない**（ガイドライン 2.3.7。2026-11-25 に同じシリーズの「にっぽん ちず たんけん」が「無料」で却下された。1.3 で直した。9章）。
+> 料金を書く文章（説明文・プロモーションテキスト）は、App Store Connect に登録する価格（月額300円）と食いちがわないようにしてください。価格を変えたら、ここと `index.html` の `PRICE_TEXT`、`legal/support.html`、`legal/tokushoho.html` も直します。
 
 ---
 
@@ -48,9 +49,11 @@ Bundle ID：`jp.katsuya.keisanrenshu`
 
 ### サブタイトル（30文字まで）
 
-**広告なし｜計算・九九・筆算・時計**（16文字）
+**広告なしの計算練習｜九九・筆算・時計**（18文字。1.3 から）
 
-ほかの案：
+- 1.0〜1.2 は「広告なし｜計算・九九・筆算・時計」（16文字）。漢字の「計算練習」で検索すると下のほうに出ていた（ひらがなの「けいさんれんしゅう」では上に出る）ので、「計算練習」をひと続きで入れた（2026-11-25 に決めた）。キーワードは変えない（サブタイトルの言葉は、キーワードに書かなくても検索の対象になる）。
+
+ほかの案（1.0 のとき）：
 - 広告なし｜たし算・ひき算・九九・時計（19文字）
 - 広告なしの算数ドリル 筆算・時計も（17文字）
 
@@ -113,7 +116,7 @@ Bundle ID：`jp.katsuya.keisanrenshu`
 ・記録のバックアップ（機種変更のときに引き継げます）
 ・お子さまの名前とよびかたの設定
 ・プライバシーポリシーと特定商取引法に基づく表記も、アプリの中で読めます
-・保護者向けの画面は、保護者用の暗証番号で守られています。Face ID・Touch ID でも開けます（最初はオフ）
+・保護者向けの画面は、大人向けの確認問題と保護者用の暗証番号（4けた）で守られています
 
 ■ お子さまに
 ・表示はひらがな中心で、低学年でも読みやすくしています
@@ -152,6 +155,15 @@ Bundle ID：`jp.katsuya.keisanrenshu`
 - 「無料」「人気」など中身と関係ない言葉や、ほかのアプリの名前は入れません。
 - 1.0 で使ったキーワード：`算数,計算,九九,足し算,引き算,掛け算,割り算,文章題,筆算,時計,ドリル,小学生,知育`
 
+### このバージョンの新機能（1.3・4000文字まで）
+
+```
+・「おうちのかたへ」は、保護者用の暗証番号で開くようにしました（Face ID・Touch ID は使わなくなりました）。暗証番号をお忘れのときは、暗証番号の画面の「暗証番号をわすれた」から決め直せます
+・そのほか、細かな改善をしました
+```
+
+- 英語は 9-3。
+
 ### このバージョンの新機能（1.1・4000文字まで）
 
 ```
@@ -173,7 +185,7 @@ Bundle ID：`jp.katsuya.keisanrenshu`
 | App 内課金 | 30日間 無料お試し（0円・非消耗型）、月額300円（自動更新サブスクリプション） |
 | 著作権 | © 2026 katsu-ya |
 | コンテンツ配信権 | 第三者のコンテンツは使っていない（絵・音・キャラクターはすべて自作。STORE_CHECK 5章） |
-| バージョン | 1.0（2026-11 に公開）→ 1.1（5-2） |
+| バージョン | 1.0（2026-11 に公開）→ 1.1（5-2）→ 1.2（英語版・7章）→ 1.3（9章） |
 | サインインが必要か | 不要（アカウントなし） |
 
 ### 1-2. App 内課金の登録内容（ステップ8で App Store Connect に入れる）
@@ -257,8 +269,8 @@ A wrong answer shows a new question. Then choose any 4-digit PIN (e.g. 1234) and
 twice; from then on the parent area opens with this PIN. If you forget it, tap
 "暗証番号をわすれた" (Forgot PIN) and answer a new question.
 
-FACE ID is OFF by default (parent can turn it on). The device passcode is not accepted
-(children may know it); if Face ID fails, the app's PIN screen is shown.
+The parental gate uses only the adult question and the 4-digit PIN. Face ID, Touch ID and
+the device passcode are not used.
 
 The app is in Japanese. Text for children is written in hiragana.
 ```
@@ -269,7 +281,7 @@ The app is in Japanese. Text for children is written in hiragana.
 - 確認問題の指示は、見分けるための漢字1文字（降・昇・逆・奇・末・各）を書きそえた（1.0 の審査で「月額が見つからない」と言われたときの返信と同じ）。
 - 保護者画面は、はじめの画面のいちばん下の「おうちのかたへ」から開く。
 - 最初は大人向けの確認問題に答えてから、好きな4けたの暗証番号を2回入れて決める。
-- Face ID は最初はオフ。端末のパスコードは使わない。
+- 保護者確認は、確認問題と4けたの暗証番号だけ。Face ID・Touch ID・端末のパスコードは使わない（1.3 から。9章）。
 - 連絡先（App Review 用の名前・電話・メール）は、App Store Connect の同じ画面に入力する（★要入力。公開はされない）。
 
 ---
@@ -285,10 +297,9 @@ The app is in Japanese. Text for children is written in hiragana.
 
 これで「データの収集なし」と表示されます。理由は次のとおりです。
 - 名前・記録・設定は端末の中だけにあり、開発者にも第三者にも送りません。Apple の定義では、端末の外に送らないデータは「収集」に当たりません。
-- 広告・解析ツール・トラッキングの部品は入っていません。入れている部品は、Face ID（`@aparajita/capacitor-biometric-auth`）、ファイルの保存と共有（`@capacitor/filesystem`・`@capacitor/share`）、端末の中への保存（`@capacitor/preferences`）、アプリの状態（`@capacitor/app`）だけで、どれも外部に送信しません。
+- 広告・解析ツール・トラッキングの部品は入っていません。入れている部品は、ファイルの保存と共有（`@capacitor/filesystem`・`@capacitor/share`）、端末の中への保存（`@capacitor/preferences`）、アプリの情報（`@capacitor/app`。評価のお願いでバージョンを調べる）だけで、どれも外部に送信しません。
 - 読み上げは、アプリでは端末の中の声だけを使います（STORE_CHECK 2-4）。
 - 購入（お試し・月額）は Apple の StoreKit だけで行い、開発者のサーバーや外部の課金サービスは使いません。アプリが受け取るのは、端末の中での「お試しを始めた日・登録中かどうか」だけで、開発者には送りません。購入の履歴は Apple が扱うもので、開発者が「収集」するデータには当たりません（★申告するときに、App Store Connect の質問の説明を確かめてください）。
-- Face ID の顔のデータは iOS が持っていて、アプリは「通ったかどうか」しか受け取りません。
 
 ### 3-2. 年齢制限レーティング
 
@@ -345,9 +356,10 @@ The app is in Japanese. Text for children is written in hiragana.
 
 見本の記録（今日の日付）を作り、iPhone 18 Pro Max と iPad Pro 13-inch (M5) で画面を自動で撮ります。そのあと、キャッチコピー入りの画像10枚を `~/Desktop/keisan-screenshots/iphone/`・`ipad/` に作ります（10分ほど）。
 
-- ファイル名の番号が、App Store Connect に並べる順番です：01 はじめの画面「30日間 無料で ためせる」（広告なし・外部リンクなし・データは端末の中だけ）／02 レベルアップ／03 カレンダー／04 文章題／05 九九の段／06 とけい／07 ひっさん／08 正解／09 ふりかえり／10 学習レポート
-- 撮るときは、開発用の切りかえで「お試し中（残り20日）」にしています（シミュレーターには App Store の購入がないため）。「開発用：…」の表示は写りません。
-- **2026-10-30 に撮り直した（ステップ9）**：「追加の課金なし」をやめ、1枚目を「30日間 無料で ためせる」に。とけい・ひっさんを足し、「おおきな ボタンで こたえよう」は外した（10枚まで）。画像には料金を書いていない（ストアの表示と食いちがわないように）。
+- ファイル名の番号が、App Store Connect に並べる順番です：01 はじめの画面「たまごと いっしょに けいさん れんしゅう」（広告なし・外部リンクなし・データは端末の中だけ）／02 レベルアップ／03 カレンダー／04 文章題／05 九九の段／06 とけい／07 ひっさん／08 正解／09 ふりかえり／10 学習レポート
+- 撮るときは、開発用の切りかえで「登録中」にしています（シミュレーターには App Store の購入がないため）。保護者画面の「ご利用のプラン」・ふりかえり・特商法の欄と、バックアップのお知らせの「ご利用のプランは…戻ります」の文は隠します（画面に「お試し」や値段・買い物の言葉が出ないように）。「開発用：…」の表示も写りません。
+- **2026-11-26 に撮り直した（1.3）**：ガイドライン 2.3.7 に合わせて、1枚目の「30日間 無料で ためせる」をやめた（英語の「Try it free for 30 days」と、サブの「Ad-free」も）。撮ったあと、文字認識（macOS の Vision）と目で、60枚に値段・課金の言葉がないことを確かめた。**撮り直したら、毎回この確かめをする**。
+- 2026-10-30 に撮り直した（ステップ9）：「追加の課金なし」をやめ、1枚目を「30日間 無料で ためせる」に（1.3 でやめた）。とけい・ひっさんを足し、「おおきな ボタンで こたえよう」は外した（10枚まで）。画像には料金を書いていない（ストアの表示と食いちがわないように）。
 - 終わると、シミュレーターにはふつうのアプリが入り直します。時計の表示（9:41）を戻すときは `xcrun simctl status_bar booted clear`。
 - 画像は GitHub に上げません（出力先はリポジトリの外）。
 - キャッチコピーや順番は `tools/screenshots/compose.py` の `SLIDES`、撮る画面は `tools/screenshots/capture.js` で変えます。アプリにない機能は書かないでください。
@@ -392,7 +404,7 @@ The app is in Japanese. Text for children is written in hiragana.
 | 7 | バッジ一覧か、レベルアップ | 続けたくなるしかけ | |
 | 8 | おうちのかたへ（学習レポート） | 保護者が様子を見られる | グラフに数字が入った状態 |
 
-- App Store の画像には、文字（例：「広告なし・データは端末の中だけ」）を入れた画像を使うこともできます。そのまま撮った画面だけでもかまいません。入れるなら、1枚目か最後に「広告なし・30日間 無料でためせる」などを大きく書いた画像を作るのがおすすめです。料金を画像に書くときは、ストアの表示（月額300円）と食いちがわないようにします。「課金なし」とは書かないでください。
+- App Store の画像には、文字（例：「広告なし・データは端末の中だけ」）を入れた画像を使うこともできます。そのまま撮った画面だけでもかまいません。**値段にふれる言葉（無料・お試し・円・課金なし・Free・trial など）は、画像に書かないでください**（ガイドライン 2.3.7）。
 - 画面の中身と違う機能を書いたり、ほかの端末（Android など）の枠を使ったりしないでください。
 
 ### 4-4. 見本の記録
@@ -420,7 +432,7 @@ The app is in Japanese. Text for children is written in hiragana.
 | ~~A~~ | ~~アプリの中からプライバシーポリシーを見られるようにする~~ → **した**（2026-10-28）。「おうちのかたへ」→「▶ プライバシーポリシーを読む」で、`legal/privacy.html` の本文をアプリの中で読める（リンクにしない） | 高 |
 | ~~B~~ | ~~問い合わせのメールアドレスを決めて、`legal/privacy.html`・`legal/support.html` に入れる~~ → **した**（katsu.rx.101@gmail.com） | 高 |
 | ~~C~~ | ~~`Info.plist` に `ITSAppUsesNonExemptEncryption = NO` を書く~~ → **した**（2026-10-28。暗証番号のハッシュは暗号化に当たらない） | 中 |
-| D | 実機で確かめる：Face ID・Touch ID、バックアップの保存と読みこみ（STORE_CHECK 3-4）、アップデートしても記録が残るか（2-5） | **高** |
+| D | 実機で確かめる：バックアップの保存と読みこみ（STORE_CHECK 3-4）、アップデートしても記録が残るか（2-5）（Face ID は 1.3 でなくした） | **高** |
 | ~~E~~ | ~~Apple Developer Program に登録し、App Store Connect でアプリを作る。署名（Team）を選び、アップロード~~ → **した**（2026-10-30。アップロードは `tools/upload-testflight.sh`。8-7） | 高 |
 | F | Web 版をどうするか → **決めた**（2026-10-28）：App Store 版の公開の日に、Web 版の「おうちのかたへ」に終了の案内を出す（ステップ10）。Android の家庭のため、Google Play 版を出すまでは Web 版を残す | 中 |
 | ~~G~~ | ~~App 内課金を2つ登録する・有料アプリ契約・口座・税・お試し・登録・復元・解約の確認~~ → **した**（2026-10-30。TestFlight の実機で確かめた。8-6） | 高 |
@@ -663,7 +675,7 @@ Practice addition, subtraction, times tables, division, word problems, column ma
 - Learning report: activity, accuracy by type and by times table, common mistakes, and column places that need practice.
 - Near the end of the trial, a 30-day look back (problems solved, accuracy changes, tricky areas that improved).
 - Backups to move records to a new device.
-- The parent area is protected by a passcode. Face ID / Touch ID can also be used (off by default).
+- The parent area is protected by a question for grown-ups and a 4-digit passcode.
 
 ■ FOR KIDS
 - Simple English and big buttons. A large-text option is available.
@@ -730,7 +742,7 @@ Practise addition, subtraction, times tables, division, word problems, column ma
 - Learning report: activity, accuracy by type and by times table, common mistakes, and column places that need practice.
 - Near the end of the trial, a 30-day look back (problems solved, accuracy changes, tricky areas that improved).
 - Backups to move records to a new device.
-- The parent area is protected by a passcode. Face ID / Touch ID can also be used (off by default).
+- The parent area is protected by a question for grown-ups and a 4-digit passcode.
 
 ■ FOR KIDS
 - Simple English and big buttons. A large-text option is available.
@@ -788,7 +800,7 @@ App 内課金とサブスクリプション グループのページで、言語
 - **税**：アメリカで売るので、「契約・税・口座」でアメリカの税の書類（W-8BEN）が出してあるか確かめる。4つの国の消費税・売上税は Apple が集めて納める。
 - アプリの中の値段は StoreKit から受け取るので、価格を変えてもアプリを直す必要はない。
 
-### 7-8. 審査メモ（1.2・英語。4000文字まで・3282文字）
+### 7-8. 審査メモ（1.2・英語。4000文字まで・3307文字。1.3 では 9-4 の 263文字を上に足して 3571文字）
 
 ```
 Thank you for reviewing this update.
@@ -836,7 +848,7 @@ If you forget it, tap "Forgot passcode" and answer a new question.
 On a Japanese device the instructions are in Japanese: 降 = descending, 昇 = ascending, 逆 = reverse,
 奇 = 1st/3rd/5th digits, 末 = last three reversed, 各 = add 1 to each digit.
 
-Face ID is OFF by default (a parent can turn it on). The device passcode is not accepted (children may know it).
+The parental gate uses only the question for grown-ups and the 4-digit passcode. Face ID, Touch ID and the device passcode are not used.
 ```
 
 ### 7-9. そのほか（1.2 で確かめること）
@@ -922,3 +934,67 @@ Face ID is OFF by default (a parent can turn it on). The device passcode is not 
 - [ ] App Store で、4つの国の英語のページと、日本語のページを見て確かめる（名前・画像・値段）
 - [x] `english` ブランチを `ios-app` にまとめた（2026-11-17。早送りでまとめた。Web 版の `main` には入れていない）
 - [x] `CLAUDE.local.md` の「進み具合」に公開の日を書き、iCloud Drive の控え（`math-app-private/CLAUDE.local.md`）も新しくした（2026-11-17）
+
+---
+
+## 9. 1.3 の申請（2026-11-25 に決めた）
+
+同じシリーズの「にっぽん ちず たんけん」1.0 (2) が、2026-11-25 に App Review で次の2つの指摘で却下された。けいさんアプリにも同じところがあったので、1.3 で直す（見本：chiri-app の `5ace2e4`）。上から順に進めて、終わったら [x] にする。
+
+- **Guideline 1.3（キッズカテゴリの保護者確認）**：Face ID・Touch ID は不十分 → 部品ごとなくし、大人向けの確認問題と4けたの暗証番号だけにした。1.2 まで Face ID をオンにしていた家庭も、暗証番号は Face ID をオンにする前に決めているので、そのまま開ける（オン・オフの設定は、開いたときに消す）
+- **Guideline 2.3.7（スクリーンショットの値段の言葉）**：「無料」も値段の話として扱われる → 1枚目のコピーを変え、撮るときの状態を「登録中」にした（4-0）。説明文・プロモーションテキストの「30日間無料」の説明は、そのままでよい
+- あわせて、日本語のサブタイトルに「計算練習」を入れる（9-1）
+
+### 9-1. サブタイトル（日本語だけ）
+
+| | 文字 | 文字数 |
+|---|---|---|
+| 1.2 まで | 広告なし｜計算・九九・筆算・時計 | 16 |
+| **1.3 から** | **広告なしの計算練習｜九九・筆算・時計** | 18 |
+
+- 英語のサブタイトル（7-1）は変えない。キーワード（1章・7-4）も変えない。
+
+### 9-2. スクリーンショット
+
+- 出力先：`~/Desktop/keisan-screenshots-1.3/`（`ja/`・`en-US/`・`en-GB/` の `iphone/`・`ipad/`。各10枚）。前の画像（`~/Desktop/keisan-screenshots/`）は残してある
+- 1枚目：日本語「たまごと いっしょに けいさん れんしゅう」（サブ：こうこく なし・あんしんの けいさん れんしゅう）、英語「Practice math with your egg buddy」（サブ：Safe math practice with no ads）。イギリス向けは maths
+- 2026-11-26：60枚を文字認識（macOS の Vision・日本語と英語）と目で確かめ、値段・課金の言葉（無料・お試し・円・料金・課金・購入・登録・月額・プラン・free・trial・price・$・£ など）が1つもないことを確かめた
+
+### 9-3. このバージョンの新機能（1.3）
+
+日本語は1章の「このバージョンの新機能（1.3）」。英語（4つの言語）：
+```
+• "For Parents" now opens with the parent passcode only (Face ID and Touch ID are no longer used). If you forgot the passcode, tap "Forgot passcode" on the passcode screen to choose a new one.
+• Other small improvements.
+```
+
+### 9-4. 審査メモ
+
+7-8 の英文（「PARENTAL GATE」の最後の行は 1.3 用に直した）の、いちばん上に次を足す：
+```
+CHANGES IN 1.3
+- Guideline 1.3: Face ID and Touch ID have been removed. The parental gate is now only
+  the question for grown-ups and the 4-digit passcode.
+- Guideline 2.3.7: The screenshots no longer contain any words about price (such as
+  "free" or "trial").
+```
+
+### 9-5. 申請前のチェックリスト
+
+- [ ] TestFlight でビルド 1.3 を確かめる：アップデートで前の記録が残る／1.2 で Face ID をオンにしていた iPhone でも、暗証番号の画面になって開ける／保護者画面に Face ID の欄がない／日本語・英語
+- [ ] **プライバシーポリシーとサポートを公開する（申請の前）**
+  1. 公開する日が 2026-11-26 でなければ、`legal/privacy.html` の「改定日」、`legal/support.html` の「最終更新日」、`legal/en/privacy.html`・`legal/en/support.html` の「Last updated」をその日にしてコミット
+  2. `tools/publish-legal.sh` で公開
+  3. 1〜2分後に、4つの URL（`privacy.html`・`support.html`・`en/privacy.html`・`en/support.html`）が開けて、Face ID の説明が新しくなっていることを確かめる
+- [ ] App Store Connect で新しいバージョン **1.3** を作り、ビルドを選ぶ
+- [ ] **日本語**：サブタイトル（9-1）、新機能（1章）、説明文の「保護者向けの画面は、大人向けの確認問題と…」の行（1章）、スクリーンショット（`ja/iphone`・`ja/ipad` を全部入れかえる）
+- [ ] **English (U.S.)・(Canada)**：新機能（9-3）、説明文の「The parent area is protected by a question for grown-ups…」の行（7-3）、スクリーンショット（`en-US/`）
+- [ ] **English (U.K.)・(Australia)**：同じく。スクリーンショットは `en-GB/`
+- [ ] 審査メモ（9-4）
+- [ ] 「審査用に追加」→「審査に提出」。「バージョンのリリース」は「手動でリリース」
+
+### 9-6. 公開のあと
+
+- [ ] App Store で、日本語と英語のページ（サブタイトル・画像）を見て確かめる
+- [ ] 2〜4週間たったら、App Store Connect の「App 分析」で、App Store の検索から見つかった数を 1.3 の前とくらべる（「計算練習」で検索したときの順位も見る）
+- [ ] `CLAUDE.local.md` の「次のアップデートで直すこと」を済みにし、iCloud Drive の控え（`math-app-private/CLAUDE.local.md`）も新しくする

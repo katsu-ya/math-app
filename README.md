@@ -355,19 +355,14 @@ https://katsu-ya.github.io/math-app/ をホーム画面に追加すると、ア�
 
 1. 暗証番号の画面で「暗証番号をわすれた」を押します。
 2. 確認問題に答えます。
-3. 新しい暗証番号を決めます（2回入力）。子どもの記録と、Face ID の設定はそのまま残ります。
+3. 新しい暗証番号を決めます（2回入力）。子どもの記録はそのまま残ります。
 
-### Face ID・Touch ID で開く（アプリ版）
+### Face ID・Touch ID は使わない
 
-アプリ版（Capacitor）では、「おうちのかたへ」を暗証番号のかわりに Face ID・Touch ID（Android では指紋認証・顔認証）で開けるようにできます。
+保護者の確認は、大人向けの確認問題と4けたの暗証番号だけです。**Face ID・Touch ID・端末のパスコードは使いません**（キッズカテゴリでは、保護者の確認に Face ID・Touch ID は不十分とされているため。App Review ガイドライン 1.3）。
 
-- 最初は**オフ**です。保護者が「おうちのかたへ」の「Face IDで開く」で「Face IDを使う」を押すと、その場で一度 Face ID の確認をして、通ったときだけオンになります。
-- お子さまの顔や指紋もこの端末に登録されているときは、お子さまが開けてしまうので、オフのままにしてください。
-- オンのときに Face ID が通らなかったり「暗証番号を使う」を押したりしたときは、いつもの暗証番号の画面になります。端末のパスコードでは開きません（お子さまが知っていることがあるため）。
-- オン・オフはこの端末だけの設定です（暗証番号と同じ場所に保存し、バックアップには入りません）。
-- Web 版（ブラウザ・ホーム画面に追加）では使えないので、この項目は表示されません。
-- Face ID の画面には「Face IDをやり直す」と「暗証番号を使う」だけが出ます。iPhone の「パスワードを入力」（端末のパスコード）のボタンは出しません（`allowDeviceCredential: false` と `iosFallbackTitle: ""`）。Face ID が何度も通らずロックされたときも、端末のパスコードではなく、アプリの暗証番号の画面になります。
-- 部品（プラグイン）は `@aparajita/capacitor-biometric-auth` です。iOS の `Info.plist` に `NSFaceIDUsageDescription` を書いてあります。`index.html` は部品の JavaScript を読みこまず、`Capacitor.Plugins.BiometricAuthNative` の `checkBiometry()` と `internalAuthenticate()`（ネイティブ側の名前）を直接使います。別の部品にするときは、`index.html` の `bioPlugin()`・`checkBio()`・`bioAuth()` を直します。
+- 1.2 までは、保護者がオンにしたときに Face ID・Touch ID でも開けました。1.3 でなくしました（部品の `@aparajita/capacitor-biometric-auth` と `NSFaceIDUsageDescription` も外しました）。
+- 1.2 で Face ID をオンにしていた端末では、オン・オフの設定（`keisan-renshu-lock` の `bio`）が残っています。アプリを開いたときに消します。暗証番号は Face ID をオンにする前に必ず決めているので、そのまま開けます。
 
 ## おうちのかたへ（学習レポート）
 
@@ -564,12 +559,12 @@ Android では、Chrome とホーム画面のアプリで記録が共通なの�
 - **英語の Times Tables**：九九の画面に 10・11・12 の表を足します（どの表も ×1〜×9）。「All 1–9」と、だん マスター・くく マスターなどのバッジは 1〜9 の表だけで、10〜12 の表は「くく」の数に入れません。
 - **英語の時計**：表示は「3:15」（⭐ では「3 o'clock」「half past 3」）。読み上げは、イギリス・オーストラリアは「quarter past 3」「10 to 4」、アメリカ・カナダは「3 15」「3 oh 5」。「いれる」は「□ : □」の形です。
 - **英語の筆算**：位は ones・tens・hundreds、ヒントは carry（くり上がり）・borrow（くり下がり）で書きます。マス目と入れ方は日本語と同じです。
-- **英語の保護者画面**：大人向けのふつうの英語です。レポート・よく間違える問題（`tag.〜`）・ふりかえり・プラン・購入の知らせ・暗証番号（大人向けの確認問題も英語）・Face ID・バックアップを英語にします。日付はアメリカ・カナダが「Nov 26」、イギリス・オーストラリアが「26 Nov」。「今日やると○日連続」のお知らせは、せかす言い方なので英語では出しません。Web 版だけの案内（ブラウザの保護・ホーム画面に追加）は英語にしていません（英語はアプリ版だけ）。
+- **英語の保護者画面**：大人向けのふつうの英語です。レポート・よく間違える問題（`tag.〜`）・ふりかえり・プラン・購入の知らせ・暗証番号（大人向けの確認問題も英語）・バックアップを英語にします。日付はアメリカ・カナダが「Nov 26」、イギリス・オーストラリアが「26 Nov」。「今日やると○日連続」のお知らせは、せかす言い方なので英語では出しません。Web 版だけの案内（ブラウザの保護・ホーム画面に追加）は英語にしていません（英語はアプリ版だけ）。
 - **値段と国**：アプリは開いたときに App Store から月額の値段（`displayPrice`）と App Store の国（`Storefront.countryCode`）を受け取り、`keisan-renshu-access` の `store` に覚えます（端末だけ。オフラインでも前のものを使う）。日本語で日本の App Store（またはまだわからない）ときは今までどおり「月額300円（税込）」。ほかの国では「月額$1.99」のように App Store の値段を出します。英語は「$1.99 a month」（値段がまだわからないときは「a monthly price」）。
 - **英語のプライバシーポリシーとサポート**：`legal/en/privacy.html`・`legal/en/support.html`。英語の画面では、アプリの中で `legal/en/privacy.html` を読みこみます。`tools/publish-legal.sh` で `keisan-renshu/en/` に写します（App Store の英語の情報に載せる URL は `https://katsu-ya.github.io/keisan-renshu/en/privacy.html`・`en/support.html`）。英語のページには特定商取引法の表記へのリンクは置かず、返金は Apple（reportaproblem.apple.com）と書きます。直したら、いちばん下の「Last updated」もその日にします。
 - **最初に開いたときの説明（英語）**：流れは日本語と同じです（① 説明 → ② 保護者の確認 → ③ お試しの画面 → ④ ガイド → ⑤ なまえ。「Later」の道も同じ）。月額の行は App Store の値段で作り（日本語で日本の App Store なら今までどおり「月額300円（税込）」）、値段がまだ届いていないときは英語では「a monthly subscription (the price is shown before you pay)」と書きます。
 - **特定商取引法に基づく表記**：日本の App Store のときだけ出します（国がまだわからないときは、日本語なら出す）。言語ではなく App Store の国で決めます。
-- **ホーム画面の名前**：日本語「けいさん れんしゅう」、英語「Tamago Math」（`ios/App/App/ja.lproj`・`en.lproj` の `InfoPlist.strings`。Face ID の説明も）。
+- **ホーム画面の名前**：日本語「けいさん れんしゅう」、英語「Tamago Math」（`ios/App/App/ja.lproj`・`en.lproj` の `InfoPlist.strings`）。
 - **開発用の切りかえ**：URL に `?lang=en`・`en-GB`・`en-AU`・`en-CA`・`ja` をつけると、その言語と地域で開きます（設定は変えません。そのタブの間だけ覚えます）。`?lang=off` で元に戻ります。
 
 ## アップデート
@@ -596,8 +591,7 @@ npm run ios       # www/ を つくり、ios/ に うつして、Xcode を ひ�
 - `npm run build` は、`index.html`・`manifest.webmanifest`・`sw.js`・`icons/` を `www/` に写します。アプリが使うファイルを増やしたときは、`package.json` の `build` にも足してください。
 - `index.html` を直したら、もう一度 `npm run ios`（または `npm run build && npx cap sync ios`）をしてから Xcode で実行します。
 - Xcode で、上のデバイスの選択からシミュレーター（例：iPhone 17）を選んで ▶ を押します。
-- シミュレーターで Face ID を試すときは、メニューの「Features → Face ID → Enrolled」をオンにし、Face ID の画面が出たら「Matching Face」（通る）か「Non-matching Face」（通らない）を選びます。
-- 入れている部品：`@aparajita/capacitor-biometric-auth`（Face ID・Touch ID）、`@capacitor/filesystem` と `@capacitor/share`（バックアップの保存）、`@capacitor/app`（Face ID の部品が使う）、`@capacitor/preferences`（記録の控え）。
+- 入れている部品：`@capacitor/filesystem` と `@capacitor/share`（バックアップの保存）、`@capacitor/app`（評価のお願いで、アプリのバージョンを調べる）、`@capacitor/preferences`（記録の控え）。
 
 ### お試しと登録（ストア版）
 
