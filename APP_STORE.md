@@ -800,12 +800,12 @@ App 内課金とサブスクリプション グループのページで、言語
 - **税**：アメリカで売るので、「契約・税・口座」でアメリカの税の書類（W-8BEN）が出してあるか確かめる。4つの国の消費税・売上税は Apple が集めて納める。
 - アプリの中の値段は StoreKit から受け取るので、価格を変えてもアプリを直す必要はない。
 
-### 7-8. 審査メモ（1.2・英語。4000文字まで・3307文字。1.3 では 9-4 の 263文字を上に足して 3571文字）
+### 7-8. 審査メモ（1.2・英語。4000文字まで・3319文字。1.3 では 9-4 の 262文字を上に足して 3583文字）
 
 ```
 Thank you for reviewing this update.
 
-WHAT'S NEW IN 1.2
+ENGLISH SUPPORT (added in 1.2)
 - The app is now in English and Japanese. It follows the device language (Japanese -> Japanese, otherwise English).
   It can also be changed in the parent area ("言語 / Language") or in Settings -> Apps -> Tamago Math -> Language.
 - Families who used the app before keep Japanese.
