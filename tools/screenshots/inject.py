@@ -1,6 +1,7 @@
 # さつえい よう に www/index.html を かきかえる（npm run build の あと に つかう。もと の index.html は かえない）
 # ・ひらく たび に みほん の きろく を いれなおす（あんしょうばんごう は 2580）
-# ・おためし ちゅう（のこり 20にち）に する。かいはつ よう の「開発用：…」の ひょうじ は かくす
+# ・とうろく ちゅう に して、おうちのかたへ の「ご利用のプラン」・ふりかえり・特商法 の らん を かくす
+#  （がめん に おためし・ねだん の ことば が でない ように。ガイドライン 2.3.7）。バックアップ の「ご利用のプランは…戻ります」の ぶん も かくす。かいはつ よう の「開発用：…」の ひょうじ も かくす
 # ・シーン 7（せいかい の ひょうじ）の あいだ は つぎ の もんだい に すすまない
 # ・capture.js を いれる
 # ・ことば を えらべる（ja・en-US・en-GB。えいご は かいはつ よう の ?lang= と おなじ しくみ で きりかえ、なまえ は「Sam」）
@@ -24,10 +25,11 @@ seed = f"""<script>
   const D = {json.dumps(data, ensure_ascii=False)};
   Object.keys(localStorage).filter((k) => k.startsWith("keisan-renshu-")).forEach((k) => localStorage.removeItem(k));
   for (const [k, v] of Object.entries(D)) localStorage.setItem(k, v);
-  // シミュレーター では App Store の こうにゅう が ない ので、かいはつ よう の きりかえ で おためし ちゅう に する
-  sessionStorage.setItem("keisan-dev-access", "trial-20");
+  // シミュレーター では App Store の こうにゅう が ない ので、かいはつ よう の きりかえ で とうろく ちゅう に する
+  sessionStorage.setItem("keisan-dev-access", "subscribed");
   {"sessionStorage.setItem('keisan-dev-lang', " + json.dumps(lang) + ");" if lang != "ja" else ""}
-  document.write('<style>#devAccess{{display:none!important}}</style>');
+  // かいもの に かかわる らん も かくす（ねだん・おためし の ことば を うつさない。ガイドライン 2.3.7）
+  document.write('<style>#devAccess,#planCard,#reviewCard,#tokushohoCard,#stStatus .st-note,#stStatus .st-due{{display:none!important}}</style>');
   // シーン 8（ふりかえり）では レベルアップ の おいわい が でない ように けいけんち を へらす
   if (sessionStorage.getItem("scene") === "8") {{ const g = JSON.parse(D["keisan-renshu-growth"]); g.xp = 1500; localStorage.setItem("keisan-renshu-growth", JSON.stringify(g)); }}
 }})();

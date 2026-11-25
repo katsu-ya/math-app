@@ -12,9 +12,10 @@ ICON = os.path.join(ROOT, "icons", "icon-512.png")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # （ならぶ じゅん, もと の がめん, タイトル, サブ）。タイトル の <br> で ぎょう を かえる。
-# アプリ に ない きのう は かかない（しんさ で さしもどされる）
+# アプリ に ない きのう は かかない（しんさ で さしもどされる）。
+# ねだん に ふれる ことば（無料・お試し・円・Free・trial・$ など）は かかない（ガイドライン 2.3.7）
 SLIDES = [
-    ("01", "01-start", "30日間 無料で ためせる", "こうこく なし・あんしんの けいさん れんしゅう"),
+    ("01", "01-start", "たまごと いっしょに<br>けいさん れんしゅう", "こうこく なし・あんしんの けいさん れんしゅう"),
     ("02", "02-levelup", "キャラクターが そだつ！", "せいかい するたびに けいけんち アップ"),
     ("03", "03-calendar", "はなまる カレンダーで<br>まいにち つづく", "10もんで ○、20もんで はなまる"),
     ("04", "04-story", "文章題も 九九も<br>いろいろ れんしゅう", "たしざん・ひきざん・かけざん・わりざん"),
@@ -26,9 +27,9 @@ SLIDES = [
     ("10", None, "にがてが わかる<br>学習レポート", "おうちのかた むけ（暗証番号で保護）"),
 ]
 # えいご の キャッチコピー（アメリカ むけ。イギリス むけ は M() で math → maths に する）。
-# ねだん は かかない（くに ごと に ちがう）。せかす ことば・「Free」だけ を めだたせる かきかた は しない
+# ねだん に ふれる ことば は かかない（「Ad-free」の free も さける）。せかす ことば も かかない
 SLIDES_EN = [
-    ("01", "01-start", "Try it free for 30 days", "Ad-free {math} practice for kids"),
+    ("01", "01-start", "Practice {math} with<br>your egg buddy", "Safe {math} practice with no ads"),
     ("02", "02-levelup", "Watch your buddy grow!", "Earn XP with every right answer"),
     ("03", "03-calendar", "Fill the calendar<br>with flowers", "A circle for 10 problems, a flower for 20"),
     ("04", "04-story", "Word problems and<br>times tables too", "Add, subtract, multiply and divide"),
@@ -51,7 +52,9 @@ SIZE = {"iphone": (1206, 2622), "ipad": (2064, 2752)}  # iPhone は App Store Co
 def crop_box(dev, name, w, h):
     if dev == "iphone":
         return (0, 170, w, h)
-    boxes = {"01-start": (0, 60, w, 1720), "02-levelup": (440, 760, 1624, 1980), "03-calendar": (1100, 380, w, 1640),
+    # 01-start の した は、カレンダー が 6ぎょう の つき（イギリス むけ の げつようび はじまり など）でも
+    # いちばん した の「せってい・おうちのかたへ」が きれない ように 1800 に する
+    boxes = {"01-start": (0, 60, w, 1800), "02-levelup": (440, 760, 1624, 1980), "03-calendar": (1100, 380, w, 1640),
              "04-story": (0, 100, w, 1360), "05-dan": (330, 100, 1734, 1600), "06-quiz": (330, 100, 1734, 1800),
              "07-correct": (330, 100, 1734, 1800), "08-result": (330, 100, 1734, 1720), "10-report-weak": (360, 140, 1704, 1330),
              "06-clock": (0, 100, w, 1460), "11-hissan": (0, 100, w, 1200)}
