@@ -981,8 +981,8 @@ CHANGES IN 1.3
 
 ### 9-5. 申請前のチェックリスト
 
-- [ ] TestFlight でビルド 1.3 を確かめる：アップデートで前の記録が残る／1.2 で Face ID をオンにしていた iPhone でも、暗証番号の画面になって開ける／保護者画面に Face ID の欄がない／日本語・英語
-- [ ] **プライバシーポリシーとサポートを公開する（申請の前）**
+- [ ] TestFlight でビルド 1.3 を確かめる（2026-11-27：シミュレーターで 1.2 (5) → 1.3 (6) のアップデートを試し、記録6つと暗証番号が残り、Face ID の設定だけ消えることを確かめた。WebView の記録が消えても Preferences から戻る）：アップデートで前の記録が残る／1.2 で Face ID をオンにしていた iPhone でも、暗証番号の画面になって開ける／保護者画面に Face ID の欄がない／日本語・英語
+- [x] **プライバシーポリシーとサポートを公開する（申請の前）**：2026-11-27 に日付をその日にして（`c3353b2`）公開し、4つの URL が手元の `legal/` と同じになったことを確かめた
   1. 公開する日が 2026-11-26 でなければ、`legal/privacy.html` の「改定日」、`legal/support.html` の「最終更新日」、`legal/en/privacy.html`・`legal/en/support.html` の「Last updated」をその日にしてコミット
   2. `tools/publish-legal.sh` で公開
   3. 1〜2分後に、4つの URL（`privacy.html`・`support.html`・`en/privacy.html`・`en/support.html`）が開けて、Face ID の説明が新しくなっていることを確かめる
